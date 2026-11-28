@@ -4,91 +4,113 @@
   "files": [
     {
       "name": "home",
-      "source": "assets/regular/house.svg"
+      "source": "assets/regular/house.svg",
+      "git_blob": "2e936a922768982138e123c6b223390cf676ec49"
     },
     {
       "name": "calendar",
-      "source": "assets/regular/calendar-blank.svg"
+      "source": "assets/regular/calendar-blank.svg",
+      "git_blob": "355d17d9dcdb6048f1d17df251e58e55bf8688d8"
     },
     {
       "name": "library",
-      "source": "assets/regular/book-open.svg"
+      "source": "assets/regular/book-open.svg",
+      "git_blob": "2909321dc830018ab3e026b0b7304862e143796e"
     },
     {
       "name": "audit",
-      "source": "assets/regular/shield-warning.svg"
+      "source": "assets/regular/shield-warning.svg",
+      "git_blob": "893e0b8cfcbcb83d66a3d9a7b4334e4679b8fdaa"
     },
     {
       "name": "info",
-      "source": "assets/regular/info.svg"
+      "source": "assets/regular/info.svg",
+      "git_blob": "96369e212e83162dbeec73592b8220fb709fc980"
     },
     {
       "name": "chevron-right",
-      "source": "assets/regular/caret-right.svg"
+      "source": "assets/regular/caret-right.svg",
+      "git_blob": "d73dd5d9de441ed68d05ce97f3a714e9f3f69323"
     },
     {
       "name": "chevron-left",
-      "source": "assets/regular/caret-left.svg"
+      "source": "assets/regular/caret-left.svg",
+      "git_blob": "c68102c99751557b2777c9d243efdda603ec17f6"
     },
     {
       "name": "document",
-      "source": "assets/regular/file-text.svg"
+      "source": "assets/regular/file-text.svg",
+      "git_blob": "984fbb5c60105d3efab3ae4a30532d9f7e70e1db"
     },
     {
       "name": "search",
-      "source": "assets/regular/magnifying-glass.svg"
+      "source": "assets/regular/magnifying-glass.svg",
+      "git_blob": "2bdda58966a780a706bc622d719172899e822307"
     },
     {
       "name": "lock",
-      "source": "assets/regular/lock-simple.svg"
+      "source": "assets/regular/lock-simple.svg",
+      "git_blob": "ae560e2bf1d1916197077b7fe5b26a16de713576"
     },
     {
       "name": "ruler",
-      "source": "assets/regular/ruler.svg"
+      "source": "assets/regular/ruler.svg",
+      "git_blob": "839a58cac8d830d6eb152173780b73d64f2923c2"
     },
     {
       "name": "microscope",
-      "source": "assets/regular/microscope.svg"
+      "source": "assets/regular/microscope.svg",
+      "git_blob": "3c1ce0e6a858b929b1801205abfe0f02706303fb"
     },
     {
       "name": "archive",
-      "source": "assets/regular/archive.svg"
+      "source": "assets/regular/archive.svg",
+      "git_blob": "bb40179a97ca5e308b0a9ebd54f4b77edb6f309d"
     },
     {
       "name": "warning",
-      "source": "assets/regular/warning.svg"
+      "source": "assets/regular/warning.svg",
+      "git_blob": "1915993bba3adb77556e20c5cd33565f3f0f05cc"
     },
     {
       "name": "filter",
-      "source": "assets/regular/sliders-horizontal.svg"
+      "source": "assets/regular/sliders-horizontal.svg",
+      "git_blob": "4aa2aa34343e436010a1791329f709c3271e6a4c"
     },
     {
       "name": "close",
-      "source": "assets/regular/x.svg"
+      "source": "assets/regular/x.svg",
+      "git_blob": "2ee41d11cce14289f3b444174694acee017a4f9a"
     },
     {
       "name": "bookmark",
-      "source": "assets/regular/bookmark-simple.svg"
+      "source": "assets/regular/bookmark-simple.svg",
+      "git_blob": "8429ae980f31ab0861403238fa77206bc5053f88"
     },
     {
       "name": "flask",
-      "source": "assets/regular/flask.svg"
+      "source": "assets/regular/flask.svg",
+      "git_blob": "bf9e254c417469b3c87f0b69cda76ccd6089b185"
     },
     {
       "name": "home-fill",
-      "source": "assets/fill/house-fill.svg"
+      "source": "assets/fill/house-fill.svg",
+      "git_blob": "e656af9e1463c2a3d56bce655316a57ddbaeacdd"
     },
     {
       "name": "calendar-fill",
-      "source": "assets/fill/calendar-blank-fill.svg"
+      "source": "assets/fill/calendar-blank-fill.svg",
+      "git_blob": "bfc1e28538633bb8c2e6c6351889e8e5daf714a9"
     },
     {
       "name": "library-fill",
-      "source": "assets/fill/book-open-fill.svg"
+      "source": "assets/fill/book-open-fill.svg",
+      "git_blob": "c732c091abfeacc1f42d569733c810a15a4dc4aa"
     },
     {
       "name": "audit-fill",
-      "source": "assets/fill/shield-warning-fill.svg"
+      "source": "assets/fill/shield-warning-fill.svg",
+      "git_blob": "d87586ec1dbb761a8e9d5360c227e8a467cd7111"
     }
   ]
 }

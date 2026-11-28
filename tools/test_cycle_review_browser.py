@@ -46,6 +46,18 @@ try:
                 expect(page.locator(".snapshot-main strong")).to_have_text("1.409")
                 assert page.locator(".snapshot-action").bounding_box()["y"]+44 < 680, (width,scheme)
                 assert page.locator(".editorial-grid").bounding_box()["y"] < 700,(width,scheme)
+                assert page.locator(".editorial-grid").evaluate("(e)=>getComputedStyle(e).gap")==("8px" if width<351 else "12px" if width<680 else "16px")
+                expect(page.locator(".snapshot-feature")).to_have_css("border-radius","26px")
+                expect(page.locator(".editorial-card").first).to_have_css("border-radius","20px")
+                if scheme=="light":
+                    assert page.locator(".editorial-card").first.evaluate("(e)=>getComputedStyle(e).boxShadow")!="none"
+                else:
+                    expect(page.locator(".editorial-card").first).to_have_css("box-shadow","none")
+                if width<=390:
+                    dock=page.locator(".research-dock").bounding_box()
+                    for card in page.locator(".editorial-card").all():
+                        box=card.bounding_box()
+                        assert box["y"]+box["height"]<=dock["y"],("card obscured",width,scheme,box,dock)
                 expect(page.locator(".nav .nav-symbol")).to_have_count(4)
                 for glyph in page.locator(".nav .nav-symbol").all():
                     assert glyph.evaluate("(i)=>getComputedStyle(i).maskImage.includes('phosphor/')")
@@ -59,10 +71,18 @@ try:
                     expect(page.locator(f"#{tab}")).to_be_visible()
                     expect(page.locator(".screen:visible")).to_have_count(1)
                     expect(page.locator(f'.nav a[href="#{tab}"]')).to_have_attribute("aria-current","page")
+                    active=page.locator('.nav a[aria-current="page"] .nav-symbol')
+                    assert active.evaluate("(e)=>getComputedStyle(e).maskImage.includes('-fill.svg')")
+                    for glyph in page.locator('.nav a:not([aria-current]) .nav-symbol').all():
+                        assert glyph.evaluate("(e)=>!getComputedStyle(e).maskImage.includes('-fill.svg')")
                     page.wait_for_function("window.scrollY < 2")
                     assert page.locator(".top").bounding_box()["y"]>=0, (tab,width,scheme)
                     check_layout(page,width,scheme)
                 page.locator('.nav a[href="#history"]').click()
+                page.locator(".skip").focus()
+                page.keyboard.press("Enter")
+                expect(page.locator("#history-title")).to_be_focused()
+                assert page.evaluate("location.hash")=="#history"
                 expect(page.locator("[data-cycle]")).to_have_count(10)
                 for n in range(10):
                     b=page.locator(f'[data-cycle="{n}"]')
