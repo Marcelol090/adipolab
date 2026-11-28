@@ -19,6 +19,7 @@ on:
       - 'research-v6.css'
       - 'cycle-review.js'
       - 'assets/adipolab-v4/**'
+      - 'assets/glyphs-v7/**'
       - 'evidence-data.js'
       - '.github/workflows/evidence-integrity.yml'
   push:
@@ -31,6 +32,7 @@ on:
       - flo-design-system-assets
       - flo-editorial-research-v5
       - research-experience-v6
+      - editorial-craft-v7
       - main
     paths:
       - 'tools/**'
@@ -50,6 +52,7 @@ on:
       - 'research-v6.css'
       - 'cycle-review.js'
       - 'assets/adipolab-v4/**'
+      - 'assets/glyphs-v7/**'
       - 'evidence-data.js'
       - '.github/workflows/evidence-integrity.yml'
   workflow_dispatch:
@@ -62,6 +65,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: python3 tools/test_design_asset_manifest.py
+      - run: python3 tools/test_glyph_craft.py
       - run: python3 tools/test_audit_nutrition_source.py
       - run: python3 tools/test_nutrition_review_gate.py
       - run: python3 tools/test_export_evidence_summary.py
@@ -86,6 +90,6 @@ jobs:
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/capture_editorial_screens.py'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: research-v6-screenshots
-          path: artifacts/research-v6/*.png
+          name: editorial-craft-v7-screenshots
+          path: artifacts/editorial-craft-v7/*.png
           retention-days: 14

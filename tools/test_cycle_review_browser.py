@@ -46,9 +46,11 @@ try:
                 expect(page.locator(".snapshot-main strong")).to_have_text("1.409")
                 assert page.locator(".snapshot-action").bounding_box()["y"]+44 < 680, (width,scheme)
                 assert page.locator(".editorial-grid").bounding_box()["y"] < 700,(width,scheme)
-                expect(page.locator(".nav img.nav-art")).to_have_count(4)
-                for image in page.locator(".nav img.nav-art").all():
-                    assert image.evaluate("(i)=>i.complete && i.naturalWidth===48"), image.get_attribute("src")
+                expect(page.locator(".nav .nav-symbol")).to_have_count(4)
+                for glyph in page.locator(".nav .nav-symbol").all():
+                    assert glyph.evaluate("(i)=>getComputedStyle(i).maskImage.includes('glyphs-v7/')")
+                    assert glyph.bounding_box()["width"]==24
+                assert page.locator(".nav img").count()==0
                 for fg,bg in (("ink","bg"),("ink","paper"),("muted","bg"),("muted","paper"),("brand","paper"),("brand","bg"),("brand","active"),("muted","nav-bg"),("rose-ink","rose"),("lilac-ink","lilac"),("mint-ink","mint"),("peach-ink","peach"),("warn","warnbg")):
                     vals=page.evaluate("([a,b])=>[a,b].map(k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim())",[fg,bg])
                     assert contrast(*vals)>=4.5,(scheme,fg,bg,contrast(*vals))
