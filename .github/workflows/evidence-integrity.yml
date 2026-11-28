@@ -9,11 +9,13 @@ on:
       - 'evidence-notice.css'
       - 'index.html'
       - 'entry-design.css'
+      - 'private-chrome.css'
       - 'design-*.css'
       - 'design-*.html'
       - 'design-*.js'
       - 'cycle-review.html'
       - 'cycle-design.css'
+      - 'editorial-shell.css'
       - 'cycle-review.js'
       - 'assets/adipolab-v4/**'
       - 'evidence-data.js'
@@ -26,6 +28,7 @@ on:
       - flo-entry-assets-fix
       - flo-evidence-unification
       - flo-design-system-assets
+      - flo-editorial-research-v5
       - main
     paths:
       - 'tools/**'
@@ -35,11 +38,13 @@ on:
       - 'evidence-notice.css'
       - 'index.html'
       - 'entry-design.css'
+      - 'private-chrome.css'
       - 'design-*.css'
       - 'design-*.html'
       - 'design-*.js'
       - 'cycle-review.html'
       - 'cycle-design.css'
+      - 'editorial-shell.css'
       - 'cycle-review.js'
       - 'assets/adipolab-v4/**'
       - 'evidence-data.js'
@@ -75,3 +80,9 @@ jobs:
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_cycle_review_browser.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_private_shell.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_design_library_browser.py'
+      - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/capture_editorial_screens.py'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: editorial-v5-screenshots
+          path: artifacts/editorial-v5/*.png
+          retention-days: 14

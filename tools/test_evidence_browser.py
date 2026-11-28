@@ -27,6 +27,8 @@ try:
                 page.goto(base+"/evidence.html",wait_until="networkidle")
                 expect(page.locator("#snapshot-status")).to_contain_text("não sincronizado automaticamente")
                 expect(page.locator(".evidence-hero img")).to_be_visible()
+                expect(page.locator(".research-dock a")).to_have_count(4)
+                expect(page.locator(".research-dock a[aria-current=page]")).to_have_attribute("href","./cycle-review.html#audit")
                 assert page.locator(".evidence-hero img").evaluate("(i)=>i.complete && i.naturalWidth>0")
                 expect(page.locator("#filter-status")).to_have_text("10 de 10 seções")
                 page.locator("[data-filter='fontes']").click()

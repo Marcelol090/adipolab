@@ -1,0 +1,8 @@
+/* V5 neutral private chrome. This is deliberately limited to the outer canvas and navigation containers.
+   No clinical controls, state, tracking, measurements, meal cards or protocol logic are modified. */
+:root{--private-canvas:#fff9f8;--private-paper:#fff;--private-line:#eadfe5;--private-dock:#fff9f8}
+html.dark{--private-canvas:#19151e;--private-paper:#26202d;--private-line:#4b3c4c;--private-dock:#19151e}
+body{background:var(--private-canvas);background-attachment:fixed}
+.topbar,.topbar.scrolled{background:var(--private-paper);border-color:var(--private-line)}
+.tabbar{background:var(--private-dock);border-color:var(--private-line)}
+.tabbar-grid{background:var(--private-paper);border-color:var(--private-line)}
