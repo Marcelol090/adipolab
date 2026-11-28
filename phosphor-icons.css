@@ -1,0 +1,24 @@
+/* Phosphor Icons, MIT; unmodified original SVGs, see assets/phosphor/SOURCE.json. */
+.ui-glyph,.glyph,.evidence-section-icon{display:inline-block;flex:none;width:24px;height:24px;vertical-align:middle;background:currentColor;mask-size:contain;mask-position:center;mask-repeat:no-repeat;-webkit-mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat}
+.glyph-home,.evidence-icon-home{mask-image:url("./assets/phosphor/home.svg");-webkit-mask-image:url("./assets/phosphor/home.svg")}
+.glyph-calendar,.evidence-icon-calendar{mask-image:url("./assets/phosphor/calendar.svg");-webkit-mask-image:url("./assets/phosphor/calendar.svg")}
+.glyph-library,.evidence-icon-library{mask-image:url("./assets/phosphor/library.svg");-webkit-mask-image:url("./assets/phosphor/library.svg")}
+.glyph-audit,.evidence-icon-audit{mask-image:url("./assets/phosphor/audit.svg");-webkit-mask-image:url("./assets/phosphor/audit.svg")}
+.glyph-info,.evidence-icon-info{mask-image:url("./assets/phosphor/info.svg");-webkit-mask-image:url("./assets/phosphor/info.svg")}
+.glyph-chevron-right,.evidence-icon-chevron-right{mask-image:url("./assets/phosphor/chevron-right.svg");-webkit-mask-image:url("./assets/phosphor/chevron-right.svg")}
+.glyph-chevron-left,.evidence-icon-chevron-left{mask-image:url("./assets/phosphor/chevron-left.svg");-webkit-mask-image:url("./assets/phosphor/chevron-left.svg")}
+.glyph-ruler,.evidence-icon-ruler{mask-image:url("./assets/phosphor/ruler.svg");-webkit-mask-image:url("./assets/phosphor/ruler.svg")}
+.glyph-document,.evidence-icon-document{mask-image:url("./assets/phosphor/document.svg");-webkit-mask-image:url("./assets/phosphor/document.svg")}
+.glyph-search,.evidence-icon-search{mask-image:url("./assets/phosphor/search.svg");-webkit-mask-image:url("./assets/phosphor/search.svg")}
+.glyph-microscope,.evidence-icon-microscope{mask-image:url("./assets/phosphor/microscope.svg");-webkit-mask-image:url("./assets/phosphor/microscope.svg")}
+.glyph-archive,.evidence-icon-archive{mask-image:url("./assets/phosphor/archive.svg");-webkit-mask-image:url("./assets/phosphor/archive.svg")}
+.glyph-lock,.evidence-icon-lock{mask-image:url("./assets/phosphor/lock.svg");-webkit-mask-image:url("./assets/phosphor/lock.svg")}
+.glyph-warning,.evidence-icon-warning{mask-image:url("./assets/phosphor/warning.svg");-webkit-mask-image:url("./assets/phosphor/warning.svg")}
+.glyph-filter,.evidence-icon-filter{mask-image:url("./assets/phosphor/filter.svg");-webkit-mask-image:url("./assets/phosphor/filter.svg")}
+.glyph-close,.evidence-icon-close{mask-image:url("./assets/phosphor/close.svg");-webkit-mask-image:url("./assets/phosphor/close.svg")}
+.glyph-bookmark,.evidence-icon-bookmark{mask-image:url("./assets/phosphor/bookmark.svg");-webkit-mask-image:url("./assets/phosphor/bookmark.svg")}
+.glyph-flask,.evidence-icon-flask{mask-image:url("./assets/phosphor/flask.svg");-webkit-mask-image:url("./assets/phosphor/flask.svg")}
+.research-dock a[aria-current="page"] .glyph-home{mask-image:url("./assets/phosphor/home-fill.svg");-webkit-mask-image:url("./assets/phosphor/home-fill.svg")}
+.research-dock a[aria-current="page"] .glyph-calendar{mask-image:url("./assets/phosphor/calendar-fill.svg");-webkit-mask-image:url("./assets/phosphor/calendar-fill.svg")}
+.research-dock a[aria-current="page"] .glyph-library{mask-image:url("./assets/phosphor/library-fill.svg");-webkit-mask-image:url("./assets/phosphor/library-fill.svg")}
+.research-dock a[aria-current="page"] .glyph-audit{mask-image:url("./assets/phosphor/audit-fill.svg");-webkit-mask-image:url("./assets/phosphor/audit-fill.svg")}
