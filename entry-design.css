@@ -7,3 +7,7 @@ main{padding:24px;max-width:440px;box-shadow:0 12px 40px #6e254b16;border-radius
 .entry-links{display:grid;gap:8px;margin-top:16px}.entry-links a{display:grid;grid-template-columns:36px 1fr 14px;gap:12px;align-items:center;padding:12px;min-height:62px;border-radius:16px;color:var(--fg);background:#fae2ec;text-decoration:none}.entry-links a:nth-child(2){background:#eee8fa}.entry-links img{object-fit:contain}.entry-links strong{font-size:14px;display:block}.entry-links small{display:block;border:0;padding:0;color:var(--muted);font-size:12px}.entry-links a>span:last-child{font-size:24px;color:var(--action)}
 @media(prefers-color-scheme:dark){:root{--bg:#19151e;--surface:#26202d;--fg:#fbf1f8;--muted:#d0c1d1;--line:#4b3c4c;--action:#ffabd0;--button:#3a1d32}body{background:var(--bg) url("./assets/adipolab-v4/05-backgrounds/rose-dark.svg") center/cover fixed no-repeat}.entry-links a{background:#50283e}.entry-links a:nth-child(2){background:#392c52}}
 @media(max-width:359px){body{padding:16px}main{padding:18px}.entry-links a{gap:8px}}
+
+/* Shared token aliases */
+:root{--bg:var(--ds-bg);--surface:var(--ds-paper);--fg:var(--ds-text);--muted:var(--ds-muted);--line:var(--ds-border);--action:var(--ds-brand)}
+main{border-radius:var(--ds-radius-card)}.entry-links{gap:var(--ds-space-2)}.entry-links a{border-radius:var(--ds-radius-tile);padding:var(--ds-space-3)}.design-library-entry{font-size:13px;text-align:center}

@@ -1,0 +1,318 @@
+{
+  "version": "4.0",
+  "scope": "74 original SVG files and 4 generated WebP derivatives",
+  "assets": [
+    {
+      "path": "01-food/apple.svg",
+      "sha": "8a0586d186c861063b353da478813a728a504133"
+    },
+    {
+      "path": "01-food/avocado.svg",
+      "sha": "a34845e77813b65058a9f77fc54d00b666e08344"
+    },
+    {
+      "path": "01-food/banana.svg",
+      "sha": "89be3d2fd035cafab1dfbfffd089fc312293da17"
+    },
+    {
+      "path": "01-food/bread.svg",
+      "sha": "c6219ae4b63dd7502c61eaf113a750d65b4a0eb3"
+    },
+    {
+      "path": "01-food/broccoli.svg",
+      "sha": "97dafb37e48565207572c9b8f9c1aa65dec65827"
+    },
+    {
+      "path": "01-food/carrot.svg",
+      "sha": "9e1774b0cb2dfd3896430d7e209d3fda565616fe"
+    },
+    {
+      "path": "01-food/egg.svg",
+      "sha": "0126aeb936aad364c404dce32b980629829b9aac"
+    },
+    {
+      "path": "01-food/fish.svg",
+      "sha": "cd0c4ef4be254a4c2c32ca5e88dd8972fb7a166f"
+    },
+    {
+      "path": "01-food/orange.svg",
+      "sha": "626a9e075f325443618e1039dd6a7745ce27ebfe"
+    },
+    {
+      "path": "01-food/strawberry.svg",
+      "sha": "859b8e55ef5a15f16e97de9f7dd546164973b8c5"
+    },
+    {
+      "path": "01-food/water-glass.svg",
+      "sha": "45d0da08317d18900c60e3f7281d21f04c560250"
+    },
+    {
+      "path": "01-food/yogurt-cup.svg",
+      "sha": "1a84d1ff8a5855f48c8b55217d3d2079043e8f56"
+    },
+    {
+      "path": "02-utensils/bowl.svg",
+      "sha": "4ca23c6c1204aa48b531f7e825d3a846ca0de64e"
+    },
+    {
+      "path": "02-utensils/fork.svg",
+      "sha": "7d99ff96d7be1228c8edc53292faaca261a2d991"
+    },
+    {
+      "path": "02-utensils/kitchen-scale.svg",
+      "sha": "3ac872d0d4e8cf363c1841b30d0cb115c331fcf7"
+    },
+    {
+      "path": "02-utensils/knife.svg",
+      "sha": "bd1206907d5f04b9c04badc712fbf225b5f0bd59"
+    },
+    {
+      "path": "02-utensils/measuring-cup.svg",
+      "sha": "7c36f51cc92b6c9d3c04736ea1e11fa7c730b395"
+    },
+    {
+      "path": "02-utensils/plate.svg",
+      "sha": "ffc8eb1461f53212154715a44bdb3a472420d7a9"
+    },
+    {
+      "path": "02-utensils/spoon.svg",
+      "sha": "7d3f8c2dae08e8198ce6d9fe60320a6f43b7d7bf"
+    },
+    {
+      "path": "02-utensils/water-bottle.svg",
+      "sha": "ef7dbcdc8fe59901f066971f4a0c93291f8fab39"
+    },
+    {
+      "path": "03-glyphs/archive.svg",
+      "sha": "d1411ce858e651e2fd0c4df08b8fcc06ff78719e"
+    },
+    {
+      "path": "03-glyphs/audit.svg",
+      "sha": "ca57ed623d2ba0059182a4fcfa1a09fb05326eb7"
+    },
+    {
+      "path": "03-glyphs/bookmark.svg",
+      "sha": "f5969c210367b804bf866d8299551bb7db0d5038"
+    },
+    {
+      "path": "03-glyphs/calendar.svg",
+      "sha": "88f8da2a8ef138a3df09dd6d605a3bc5b5669900"
+    },
+    {
+      "path": "03-glyphs/chevron-left.svg",
+      "sha": "865d3b9a29baac1e73376fbeb142b52c47dcabf7"
+    },
+    {
+      "path": "03-glyphs/chevron-right.svg",
+      "sha": "21ed9d8e3b025ee320da144b2d533c388bdc659f"
+    },
+    {
+      "path": "03-glyphs/close.svg",
+      "sha": "922f2226799414a45f88c2cc542734ad2e4dd917"
+    },
+    {
+      "path": "03-glyphs/document.svg",
+      "sha": "51f523a7d951a339d3450c3441db555781763640"
+    },
+    {
+      "path": "03-glyphs/filter.svg",
+      "sha": "c9ef9a0d3a093111b6573a719e444ad759564f2c"
+    },
+    {
+      "path": "03-glyphs/flask.svg",
+      "sha": "ef4d2070955ef0344b1c5112e5c601ea66fed9f1"
+    },
+    {
+      "path": "03-glyphs/home.svg",
+      "sha": "15996ca89d434b2f6140b5da4ee31345b19ef4ac"
+    },
+    {
+      "path": "03-glyphs/info.svg",
+      "sha": "c130ea305bb531f19127787eda30ab5502b2fe39"
+    },
+    {
+      "path": "03-glyphs/library.svg",
+      "sha": "ead55b1ffb8a00595b570da07878c09999fe449f"
+    },
+    {
+      "path": "03-glyphs/lock.svg",
+      "sha": "d504c2ccd4da67855b0e1e3c03719cf0a4ac1239"
+    },
+    {
+      "path": "03-glyphs/microscope.svg",
+      "sha": "352ed4a9a807efe5dca96c8473fc86e5544c97fc"
+    },
+    {
+      "path": "03-glyphs/ruler.svg",
+      "sha": "d87f34a2f35e127782a872b487301692987ca640"
+    },
+    {
+      "path": "03-glyphs/search.svg",
+      "sha": "d860f08f33276d1990230464a77d87a2769dac49"
+    },
+    {
+      "path": "03-glyphs/warning.svg",
+      "sha": "4ffeabc871c38c7e7f1fd86ed83911df7c480a44"
+    },
+    {
+      "path": "04-cycle-identifiers/cycle-c0-archive.svg",
+      "sha": "9a8b87566198500695bfc21dfc5dff9727097d62"
+    },
+    {
+      "path": "04-cycle-identifiers/cycle-c1-archive.svg",
+      "sha": "31266b8c614e7c891b1bc0bb43ed11bd7f5ede77"
+    },
+    {
+      "path": "04-cycle-identifiers/cycle-c2-archive.svg",
+      "sha": "6c9e0729e877955f92090f32b6cf9e347be3c9e4"
+    },
+    {
+      "path": "04-cycle-identifiers/cycle-c3-archive.svg",
+      "sha": "d19dadbf091f4cd07d952c2adfb33d46afef5a84"
+    },
+    {
+      "path": "04-cycle-identifiers/cycle-c4-archive.svg",
+      "sha": "b973e6765a9be6293792d40ce86aff6f13a07906"
+    },
+    {
+      "path": "04-cycle-identifiers/cycle-c5-archive.svg",
+      "sha": "bc201111b65ec7b17be3f350d71b003ee12ce26a"
+    },
+    {
+      "path": "04-cycle-identifiers/cycle-c6-archive.svg",
+      "sha": "46fb61914d925b105c958e5b30a775d6edd81bba"
+    },
+    {
+      "path": "04-cycle-identifiers/cycle-c7-archive.svg",
+      "sha": "2a7ddbb575ab8c004a95006129ffc8601380969f"
+    },
+    {
+      "path": "04-cycle-identifiers/cycle-c8-archive.svg",
+      "sha": "f9f0ff5fbdad9c4bb819447f6c1904d476c7c693"
+    },
+    {
+      "path": "04-cycle-identifiers/cycle-c9-archive.svg",
+      "sha": "eb2688f5250cad3030b55205b7db6ebc03766e3c"
+    },
+    {
+      "path": "05-backgrounds/lavender-dark.svg",
+      "sha": "0e276424680297198fd9fc0dfb076fc76a4e5dfe"
+    },
+    {
+      "path": "05-backgrounds/lavender-light.svg",
+      "sha": "30821ed4d081079995446c349cb6f30cf0130663"
+    },
+    {
+      "path": "05-backgrounds/mint-dark.svg",
+      "sha": "0826d8ee5314b14f0a4578355a9cd5838ffe1402"
+    },
+    {
+      "path": "05-backgrounds/mint-light.svg",
+      "sha": "0ec88f186f206269b7b2a1759fc7bf50baf9ff40"
+    },
+    {
+      "path": "05-backgrounds/peach-dark.svg",
+      "sha": "705dfbf9c7a35e08ede0000996b29ba45c46209c"
+    },
+    {
+      "path": "05-backgrounds/peach-light.svg",
+      "sha": "6ef136b1275abc2cb792a7c7170168d9172b49cb"
+    },
+    {
+      "path": "05-backgrounds/rose-dark.svg",
+      "sha": "3069340179e3ee4491ecdf3837fc54ad0ebb55a0"
+    },
+    {
+      "path": "05-backgrounds/rose-light.svg",
+      "sha": "3b5de9a4a21a48a259ca037f88477fbc93d1a78f"
+    },
+    {
+      "path": "06-surfaces/button-empty.svg",
+      "sha": "f051de3e2149330e010a3acccdd7b6a059eeb32c"
+    },
+    {
+      "path": "06-surfaces/card-empty.svg",
+      "sha": "99a691fa7934872d4927d77b764da950bb309166"
+    },
+    {
+      "path": "06-surfaces/lavender-hero-dark.svg",
+      "sha": "8f1862d7d5799ed7bdbad9fa4b57990e2895de92"
+    },
+    {
+      "path": "06-surfaces/lavender-hero-light.svg",
+      "sha": "bb158b695628156a0b425b13ba4f6744e09573a7"
+    },
+    {
+      "path": "06-surfaces/mint-hero-dark.svg",
+      "sha": "934b603567c45bd73bd487d1f20a1d15d0727141"
+    },
+    {
+      "path": "06-surfaces/mint-hero-light.svg",
+      "sha": "e229ebd944160dd414c5f4bdf279ac71cc6dab85"
+    },
+    {
+      "path": "06-surfaces/nav-surface.svg",
+      "sha": "7ddddf28ae18a1d64a04877ef30a2ce36ae5a731"
+    },
+    {
+      "path": "06-surfaces/peach-hero-dark.svg",
+      "sha": "d2d7792271ba7ea91faf048dd447db939f14079d"
+    },
+    {
+      "path": "06-surfaces/peach-hero-light.svg",
+      "sha": "3c1a2ead6e3ec212baa6d25c7d5d8ef0d1f5a11a"
+    },
+    {
+      "path": "06-surfaces/rose-hero-dark.svg",
+      "sha": "525a0a564c9a2682184ed966c88e25eff01cf486"
+    },
+    {
+      "path": "06-surfaces/rose-hero-light.svg",
+      "sha": "c6706a8ebcfb838ef813f4f787f289ebf2e6ef51"
+    },
+    {
+      "path": "06-surfaces/sheet-empty.svg",
+      "sha": "098dccdcf068e6b8dd0c842a8c75e559dced419c"
+    },
+    {
+      "path": "06-surfaces/tab-empty.svg",
+      "sha": "0a5f55f2248c9c3e9fb89607acb9e759d8d21962"
+    },
+    {
+      "path": "06-surfaces/tile-empty.svg",
+      "sha": "f70c6e30d78ba968957757a373f5f93cf26b058e"
+    },
+    {
+      "path": "07-editorial/book.svg",
+      "sha": "67137ac757deefb08268fada8ea6be12596629c1"
+    },
+    {
+      "path": "07-editorial/document.svg",
+      "sha": "ce81bd60e07caf49f3c765a56bc2412088628fd5"
+    },
+    {
+      "path": "07-editorial/magnifier.svg",
+      "sha": "35dd07e2b79ea6e8e55c773ef912fcecad264cb6"
+    },
+    {
+      "path": "07-editorial/shield-attention.svg",
+      "sha": "d7eb78cc5e88ed37198f214b012e87e3e81ca738"
+    },
+    {
+      "path": "generated/audit.webp",
+      "sha": "ae116bbad8526b6e40e0e2561cac4769bd69e6b6"
+    },
+    {
+      "path": "generated/calendar.webp",
+      "sha": "328cc662944d32edaee5ffb039ae4a78559a8f83"
+    },
+    {
+      "path": "generated/home.webp",
+      "sha": "82b96d60f6a3cbfd114b414f3c206dab98941d65"
+    },
+    {
+      "path": "generated/library.webp",
+      "sha": "a4f8ac089e98faed4e67ca0bf27684e29138bba6"
+    }
+  ]
+}

@@ -9,6 +9,9 @@ on:
       - 'evidence-notice.css'
       - 'index.html'
       - 'entry-design.css'
+      - 'design-*.css'
+      - 'design-*.html'
+      - 'design-*.js'
       - 'cycle-review.html'
       - 'cycle-design.css'
       - 'cycle-review.js'
@@ -22,6 +25,7 @@ on:
       - nutrition-evidence-review
       - flo-entry-assets-fix
       - flo-evidence-unification
+      - flo-design-system-assets
       - main
     paths:
       - 'tools/**'
@@ -31,6 +35,9 @@ on:
       - 'evidence-notice.css'
       - 'index.html'
       - 'entry-design.css'
+      - 'design-*.css'
+      - 'design-*.html'
+      - 'design-*.js'
       - 'cycle-review.html'
       - 'cycle-design.css'
       - 'cycle-review.js'
@@ -46,6 +53,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 tools/test_design_asset_manifest.py
       - run: python3 tools/test_audit_nutrition_source.py
       - run: python3 tools/test_nutrition_review_gate.py
       - run: python3 tools/test_export_evidence_summary.py
@@ -66,3 +74,4 @@ jobs:
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_evidence_browser.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_cycle_review_browser.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_private_shell.py'
+      - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_design_library_browser.py'
