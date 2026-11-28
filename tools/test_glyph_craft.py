@@ -19,5 +19,5 @@ class GlyphCraft(unittest.TestCase):
   for name in ("index.html","cycle-review.html","evidence.html"):
    page=(ROOT/name).read_text().split("const encrypted=")[0]
    self.assertNotIn("/generated/",page)
-   self.assertIn('href="./design-craft.css"',page)
+   self.assertIn('href="./phosphor-icons.css"',page)
 if __name__=="__main__":unittest.main()
