@@ -1,0 +1,94 @@
+{
+  "repository": "phosphor-icons/core",
+  "commit": "2b75f3ad12b420c9504ef05df8d2564a28f8500e",
+  "files": [
+    {
+      "name": "home",
+      "source": "assets/regular/house.svg"
+    },
+    {
+      "name": "calendar",
+      "source": "assets/regular/calendar-blank.svg"
+    },
+    {
+      "name": "library",
+      "source": "assets/regular/book-open.svg"
+    },
+    {
+      "name": "audit",
+      "source": "assets/regular/shield-warning.svg"
+    },
+    {
+      "name": "info",
+      "source": "assets/regular/info.svg"
+    },
+    {
+      "name": "chevron-right",
+      "source": "assets/regular/caret-right.svg"
+    },
+    {
+      "name": "chevron-left",
+      "source": "assets/regular/caret-left.svg"
+    },
+    {
+      "name": "document",
+      "source": "assets/regular/file-text.svg"
+    },
+    {
+      "name": "search",
+      "source": "assets/regular/magnifying-glass.svg"
+    },
+    {
+      "name": "lock",
+      "source": "assets/regular/lock-simple.svg"
+    },
+    {
+      "name": "ruler",
+      "source": "assets/regular/ruler.svg"
+    },
+    {
+      "name": "microscope",
+      "source": "assets/regular/microscope.svg"
+    },
+    {
+      "name": "archive",
+      "source": "assets/regular/archive.svg"
+    },
+    {
+      "name": "warning",
+      "source": "assets/regular/warning.svg"
+    },
+    {
+      "name": "filter",
+      "source": "assets/regular/sliders-horizontal.svg"
+    },
+    {
+      "name": "close",
+      "source": "assets/regular/x.svg"
+    },
+    {
+      "name": "bookmark",
+      "source": "assets/regular/bookmark-simple.svg"
+    },
+    {
+      "name": "flask",
+      "source": "assets/regular/flask.svg"
+    },
+    {
+      "name": "home-fill",
+      "source": "assets/fill/house-fill.svg"
+    },
+    {
+      "name": "calendar-fill",
+      "source": "assets/fill/calendar-blank-fill.svg"
+    },
+    {
+      "name": "library-fill",
+      "source": "assets/fill/book-open-fill.svg"
+    },
+    {
+      "name": "audit-fill",
+      "source": "assets/fill/shield-warning-fill.svg"
+    }
+  ]
+}
