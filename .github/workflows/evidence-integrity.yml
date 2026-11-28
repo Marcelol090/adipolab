@@ -41,6 +41,7 @@ on:
       - research-workspace-craft-v8
       - research-bento-motion-v9
       - private-reading-privacy-v10
+      - private-notice-coherence
       - main
     paths:
       - 'tools/**'
