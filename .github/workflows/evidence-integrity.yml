@@ -4,14 +4,24 @@ on:
     paths:
       - 'tools/**'
       - 'evidence.html'
+      - 'cycle-review.html'
+      - 'cycle-design.css'
+      - 'cycle-review.js'
+      - 'assets/adipolab-v4/**'
       - 'evidence-data.js'
       - '.github/workflows/evidence-integrity.yml'
   push:
     branches:
       - audit-api-controls-v191
+      - cycle-review-design-flo
+      - main
     paths:
       - 'tools/**'
       - 'evidence.html'
+      - 'cycle-review.html'
+      - 'cycle-design.css'
+      - 'cycle-review.js'
+      - 'assets/adipolab-v4/**'
       - 'evidence-data.js'
       - '.github/workflows/evidence-integrity.yml'
   workflow_dispatch:
@@ -37,3 +47,4 @@ jobs:
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" -m pip install playwright==1.56.0'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" -m playwright install --with-deps chromium'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_evidence_browser.py'
+      - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_cycle_review_browser.py'
