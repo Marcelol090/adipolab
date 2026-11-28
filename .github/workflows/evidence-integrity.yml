@@ -5,6 +5,8 @@ on:
       - 'tools/**'
       - 'evidence.html'
       - 'cycle-review.html'
+      - 'cycle-design.css'
+      - 'cycle-review.js'
       - 'evidence-data.js'
       - '.github/workflows/evidence-integrity.yml'
   push:
@@ -16,6 +18,8 @@ on:
       - 'tools/**'
       - 'evidence.html'
       - 'cycle-review.html'
+      - 'cycle-design.css'
+      - 'cycle-review.js'
       - 'evidence-data.js'
       - '.github/workflows/evidence-integrity.yml'
   workflow_dispatch:
