@@ -39,6 +39,7 @@ on:
       - research-experience-v6
       - editorial-craft-v7
       - research-workspace-craft-v8
+      - research-bento-motion-v9
       - main
     paths:
       - 'tools/**'
@@ -97,10 +98,12 @@ jobs:
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_evidence_browser.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_cycle_review_browser.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_private_shell.py'
+      - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_research_motion.py'
+      - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_research_components.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_design_library_browser.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/capture_editorial_screens.py'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: research-workspace-v8-screenshots
-          path: artifacts/research-workspace-v8/*.png
+          name: research-bento-v9-screenshots
+          path: artifacts/research-bento-v9/*.png
           retention-days: 14

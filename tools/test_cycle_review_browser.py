@@ -42,6 +42,17 @@ try:
                 page.goto(base+"/cycle-review.html")
                 expect(page.locator("#overview")).to_be_visible()
                 expect(page.locator(".editorial-card")).to_have_count(2)
+                expect(page.locator(".overview-bento")).to_have_css("display","grid")
+                columns=page.locator(".overview-bento").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(/ +/).length")
+                assert columns==(4 if width<680 else 12),(width,columns)
+                if width>=680:
+                    main=page.locator(".snapshot-feature").bounding_box()
+                    cards=page.locator(".editorial-grid").bounding_box()
+                    assert main["x"]+main["width"]<cards["x"],(main,cards)
+                else:
+                    main=page.locator(".snapshot-feature").bounding_box()
+                    cards=page.locator(".editorial-grid").bounding_box()
+                    assert main["y"]+main["height"]<cards["y"],(main,cards)
                 expect(page.locator(".snapshot-action")).to_have_attribute("href","./evidence.html")
                 expect(page.locator(".snapshot-main strong")).to_have_text("1.409")
                 assert page.locator(".snapshot-action").bounding_box()["y"]+44 < 680, (width,scheme)
@@ -70,6 +81,7 @@ try:
                     page.locator(f'.nav a[href="#{tab}"]').click()
                     expect(page.locator(f"#{tab}")).to_be_visible()
                     expect(page.locator(".screen:visible")).to_have_count(1)
+                    assert page.locator(".screen:visible").get_attribute("data-entering") is None
                     expect(page.locator(f'.nav a[href="#{tab}"]')).to_have_attribute("aria-current","page")
                     active=page.locator('.nav a[aria-current="page"] .nav-symbol')
                     assert active.evaluate("(e)=>getComputedStyle(e).maskImage.includes('-fill.svg')")
