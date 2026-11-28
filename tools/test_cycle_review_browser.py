@@ -59,6 +59,19 @@ try:
                 assert page.locator(".editorial-grid").bounding_box()["y"] < 700,(width,scheme)
                 assert page.locator(".editorial-grid").evaluate("(e)=>getComputedStyle(e).gap")==("8px" if width<351 else "12px" if width<680 else "16px")
                 expect(page.locator(".snapshot-feature")).to_have_css("border-radius","26px")
+                expect(page.locator(".catalog-art .glyph-document")).to_have_count(1)
+                expect(page.locator(".editorial-emblem .ui-glyph")).to_have_count(2)
+                for glyph in page.locator(".editorial-emblem .ui-glyph").all():
+                    assert glyph.evaluate("(e)=>getComputedStyle(e).maskImage.includes('phosphor/')")
+                if width<680:
+                    titles=[e.bounding_box()["y"] for e in page.locator(".editorial-copy h3").all()]
+                    assert max(titles)-min(titles)<1,titles
+                    assert page.locator(".editorial-card").first.evaluate("(e)=>getComputedStyle(e).gridTemplateRows.startsWith('subgrid')")
+                for card in page.locator(".editorial-card,.snapshot-feature").all():
+                    assert card.evaluate("(e)=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('h2,h3,p,strong')].every(t=>{const range=document.createRange();range.selectNodeContents(t);return [...range.getClientRects()].every(b=>b.left>=r.left-1&&b.right<=r.right+1)})}"),(width,scheme)
+                for fg,bg in (("paper","brand"),):
+                    vals=page.evaluate("([a,b])=>[a,b].map(k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim())",[fg,bg])
+                    assert contrast(*vals)>=4.5,(width,scheme,fg,bg)
                 expect(page.locator(".editorial-card").first).to_have_css("border-radius","20px")
                 if scheme=="light":
                     assert page.locator(".editorial-card").first.evaluate("(e)=>getComputedStyle(e).boxShadow")!="none"

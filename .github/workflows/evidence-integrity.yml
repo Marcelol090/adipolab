@@ -45,6 +45,7 @@ on:
       - private-notice-coherence
       - evidence-reader-navigation
       - research-component-interaction
+      - document-editorial-composition
       - main
     paths:
       - 'tools/**'
