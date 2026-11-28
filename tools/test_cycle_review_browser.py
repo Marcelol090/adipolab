@@ -42,7 +42,10 @@ try:
                 page.goto(base+"/cycle-review.html")
                 expect(page.locator("#overview")).to_be_visible()
                 expect(page.locator(".editorial-card")).to_have_count(2)
-                expect(page.locator(".editorial-hero .action")).to_have_attribute("href","./evidence.html")
+                expect(page.locator(".snapshot-action")).to_have_attribute("href","./evidence.html")
+                expect(page.locator(".snapshot-main strong")).to_have_text("1.409")
+                assert page.locator(".snapshot-action").bounding_box()["y"]+44 < 680, (width,scheme)
+                assert page.locator(".editorial-grid").bounding_box()["y"] < 700,(width,scheme)
                 expect(page.locator(".nav img.nav-art")).to_have_count(4)
                 for image in page.locator(".nav img.nav-art").all():
                     assert image.evaluate("(i)=>i.complete && i.naturalWidth===48"), image.get_attribute("src")
@@ -70,6 +73,7 @@ try:
                     assert b.bounding_box()["height"]>=44
                 page.locator('.nav a[href="#interpretation"]').click()
                 expect(page.locator("#interpretation")).to_be_visible()
+                expect(page.locator(".topic-list a")).to_have_count(3)
                 page.locator("details summary").first.click()
                 expect(page.locator("details").first).to_have_attribute("open","")
                 page.go_back()

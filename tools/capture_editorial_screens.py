@@ -4,7 +4,7 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 import functools,threading
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
-out=root/"artifacts"/"editorial-v5";out.mkdir(parents=True,exist_ok=True)
+out=root/"artifacts"/"research-v6";out.mkdir(parents=True,exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(root)))
@@ -25,7 +25,8 @@ try:
                         assert page.locator(".top").bounding_box()["y"] >= 0, title
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(title,width,scheme)
                     page.screenshot(path=str(out/f"{name}-{scheme}-{title}.png"),animations="disabled")
+                    if name=="mobile": page.screenshot(path=str(out/f"{name}-{scheme}-{title}-full.png"),full_page=True,animations="disabled")
                 context.close()
         browser.close()
 finally:server.shutdown();server.server_close()
-print("Captured 24 screenshots of six real public routes at two viewport sizes and two themes.")
+print("Captured 36 screenshots of six real public routes at two viewport sizes and two themes.")

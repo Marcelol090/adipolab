@@ -16,6 +16,7 @@ on:
       - 'cycle-review.html'
       - 'cycle-design.css'
       - 'editorial-shell.css'
+      - 'research-v6.css'
       - 'cycle-review.js'
       - 'assets/adipolab-v4/**'
       - 'evidence-data.js'
@@ -29,6 +30,7 @@ on:
       - flo-evidence-unification
       - flo-design-system-assets
       - flo-editorial-research-v5
+      - research-experience-v6
       - main
     paths:
       - 'tools/**'
@@ -45,6 +47,7 @@ on:
       - 'cycle-review.html'
       - 'cycle-design.css'
       - 'editorial-shell.css'
+      - 'research-v6.css'
       - 'cycle-review.js'
       - 'assets/adipolab-v4/**'
       - 'evidence-data.js'
@@ -83,6 +86,6 @@ jobs:
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/capture_editorial_screens.py'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: editorial-v5-screenshots
-          path: artifacts/editorial-v5/*.png
+          name: research-v6-screenshots
+          path: artifacts/research-v6/*.png
           retention-days: 14
