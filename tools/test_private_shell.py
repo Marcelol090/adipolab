@@ -64,6 +64,13 @@ try:
         expect(page.locator("#adipolab-evidence-notice a[href='/evidence.html']")).to_have_attribute("href","/evidence.html")
         expect(page.locator("#adipolab-evidence-notice a[href='/cycle-review.html']")).to_be_visible()
         expect(page.locator("#key")).to_have_count(0)
+        expect(page.locator("#adipolab-evidence-notice .evidence-notice-heading")).to_be_visible()
+        expect(page.locator("#adipolab-evidence-notice .evidence-notice-links")).to_have_css("display","grid")
+        for width in (320,390,768,1440):
+            page.set_viewport_size({"width":width,"height":850})
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            for link in page.locator("#adipolab-evidence-notice a").all():
+                assert link.bounding_box()["height"]>=44
         expect(page.locator("link[href=\'/private-chrome.css\']")).to_have_count(1)
         expect(page.locator(".topbar")).to_have_css("background-color","rgb(255, 255, 255)")
         page.evaluate("document.documentElement.classList.add(\'dark\')")
