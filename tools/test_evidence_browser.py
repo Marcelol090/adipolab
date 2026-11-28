@@ -47,6 +47,8 @@ try:
                 page.locator("#evidence-search").fill("")
                 expect(page.locator("#filter-status")).to_have_text("10 de 10 seções")
                 assert page.locator("[data-metric=publications]").bounding_box()["y"] < 730,(width,scheme)
+                # Normal historical ratio must fit on one line even in the narrowed reader column.
+                assert page.locator('[data-metric="links"]').evaluate("""e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1}"""),(width,scheme)
                 before=page.locator('[data-metric="publications"]').inner_text()
                 page.locator("#snapshot-file").set_input_files({"name":"synthetic.json","mimeType":"application/json","buffer":json.dumps(fixture).encode()})
                 expect(page.locator("#snapshot-status")).to_contain_text("não é autenticada")
@@ -71,6 +73,10 @@ try:
                     h=page.locator("#measurement-provenance h2").bounding_box()
                     dock=page.locator(".research-dock").bounding_box()
                     assert h["y"]>=0 and h["y"]+h["height"]<dock["y"],(h,dock,width)
+                if width>=1050:
+                    page.locator("#safety-integrity").evaluate("(e)=>e.scrollIntoView({block:'start',behavior:'instant'})")
+                    expect(page.locator("#reader-index a[href='#safety-integrity']")).to_have_attribute("aria-current","location")
+                    assert page.locator(".reader-index").bounding_box()["y"]>=0
                 page.locator("[data-filter='limites']").click()
                 page.evaluate("location.hash='#measurements'")
                 expect(page.locator("#measurements")).to_be_visible()

@@ -25,10 +25,17 @@
 .evidence-workspace .reader-empty button{min-block-size:44px;border:1px solid var(--line);background:var(--active);color:var(--brand);padding:10px 16px;border-radius:12px;font-weight:650}
 @media(hover:hover){.evidence-workspace .reader-index a:hover{background:var(--bg);color:var(--brand)}}
 @media(min-width:1050px){
- .evidence-workspace main{max-inline-size:1200px}
+ .evidence-workspace main{width:min(100%,1200px);max-inline-size:1200px}
  .evidence-workspace .reader-layout{grid-template-columns:minmax(0,1fr) minmax(220px,260px);gap:24px}
  .evidence-workspace .reader-index{grid-column:2;grid-row:1;position:sticky;top:84px;max-block-size:calc(100dvh - 108px);overflow:auto}
  .evidence-workspace .reader-content{grid-column:1;grid-row:1}
  .evidence-workspace .reader-index-title{display:grid;gap:2px}
 }
 @media(prefers-reduced-motion:reduce){.evidence-workspace .reader-index-arrow{transition:none!important}}
+
+/* Measure the reading column, not the viewport. Keep historical counts legible. */
+.evidence-workspace .reader-content{container:reader / inline-size}
+.evidence-workspace .reader-content .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evidence-workspace .reader-content .metric [data-metric="links"]{font-size:clamp(13px,4cqi,19px);letter-spacing:-.045em}
+@container reader (min-width:760px){.evidence-workspace .reader-content .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1050px){.evidence-workspace .reader-index ol{padding:4px 8px 10px}.evidence-workspace .reader-index a{font-size:14px;line-height:1.45}}
