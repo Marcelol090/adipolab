@@ -44,6 +44,7 @@ on:
       - private-reading-privacy-v10
       - private-notice-coherence
       - evidence-reader-navigation
+      - research-component-interaction
       - main
     paths:
       - 'tools/**'

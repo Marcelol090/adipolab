@@ -19,6 +19,13 @@ try:
     expect(page.locator("#interpretation")).to_be_visible()
     rail=page.locator("#topic-rail")
     expect(rail.locator("a")).to_have_count(3)
+    card=rail.locator("a").first
+    before=card.evaluate("(e)=>getComputedStyle(e).backgroundColor")
+    card.hover()
+    page.wait_for_function("(before)=>getComputedStyle(document.querySelector('#topic-rail a')).backgroundColor!==before",arg=before)
+    card.focus()
+    page.keyboard.press("Tab")
+    assert page.evaluate("document.activeElement!==null")
     page.locator(".reading-settings summary").click()
     sw=page.locator("#motion-switch")
     expect(sw).to_have_attribute("aria-checked","false")
@@ -35,10 +42,20 @@ try:
       assert card.evaluate("(e)=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('strong,small')].every(t=>{const range=document.createRange();range.selectNodeContents(t);return [...range.getClientRects()].every(b=>b.left>=r.left-1&&b.right<=r.right+1)})}"), "text escapes card"
      page.locator("[data-rail-step='1']").click()
      page.wait_for_function("document.getElementById('topic-rail').scrollLeft>5")
+     expect(page.locator("#rail-position-text")).to_have_text("2 de 3 assuntos")
+     page.locator("[data-rail-step='1']").click()
+     expect(page.locator("#rail-position-text")).to_have_text("3 de 3 assuntos")
+     expect(page.locator("[data-rail-step='1']")).to_be_disabled()
+     page.locator("[data-rail-step='-1']").click()
+     expect(page.locator("#rail-position-text")).to_have_text("2 de 3 assuntos")
      page.locator("[data-rail-step='-1']").click()
      page.wait_for_function("document.getElementById('topic-rail').scrollLeft<3")
+     expect(page.locator("#rail-position-text")).to_have_text("1 de 3 assuntos")
     else:
      expect(page.locator(".rail-controls")).to_be_hidden()
+     expect(page.locator("#rail-position")).to_be_hidden()
+     ys=[a.locator("strong").bounding_box()["y"] for a in rail.locator("a").all()]
+     assert max(ys)-min(ys)<2,ys
      assert rail.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
      assert rail.locator("a").first.evaluate("(e)=>getComputedStyle(e).gridTemplateRows.startsWith('subgrid')")
      heights=[a.bounding_box()["height"] for a in rail.locator("a").all()]
@@ -48,6 +65,10 @@ try:
     expect(page.locator("#audit")).to_be_visible()
     for card in page.locator(".audit-summary article").all():
      assert card.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
+    page.locator('.nav a[href="#history"]').click()
+    expect(page.locator(".cycle-list .glyph-archive")).to_have_count(10)
+    for icon in page.locator(".cycle-list .glyph-archive").all():
+     assert icon.evaluate("(e)=>getComputedStyle(e).maskImage.includes('phosphor/archive.svg')")
     assert not errors,errors
     page.close()
   page=browser.new_page(reduced_motion="reduce")
