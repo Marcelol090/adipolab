@@ -4,6 +4,9 @@ on:
     paths:
       - 'tools/**'
       - 'evidence.html'
+      - 'evidence-design.css'
+      - 'evidence-design.js'
+      - 'evidence-notice.css'
       - 'index.html'
       - 'entry-design.css'
       - 'cycle-review.html'
@@ -18,10 +21,14 @@ on:
       - cycle-review-design-flo
       - nutrition-evidence-review
       - flo-entry-assets-fix
+      - flo-evidence-unification
       - main
     paths:
       - 'tools/**'
       - 'evidence.html'
+      - 'evidence-design.css'
+      - 'evidence-design.js'
+      - 'evidence-notice.css'
       - 'index.html'
       - 'entry-design.css'
       - 'cycle-review.html'
