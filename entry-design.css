@@ -13,3 +13,5 @@ main{padding:24px;max-width:440px;box-shadow:0 12px 40px #6e254b16;border-radius
 main{border-radius:var(--ds-radius-card)}.entry-links{gap:var(--ds-space-2)}.entry-links a{border-radius:var(--ds-radius-tile);padding:var(--ds-space-3)}.design-library-entry{font-size:13px;text-align:center}
 
 /* Entry: keep access separate from research, with prominent entry point. */ .entry-links a:first-child{background:var(--ds-rose);color:var(--ds-rose-ink)}.entry-links a:nth-child(2){background:var(--ds-lilac);color:var(--ds-lilac-ink)}.entry-links small{color:inherit}.entry-links a:hover{outline:1px solid var(--ds-brand)}.brand{font-size:32px}.eyebrow{letter-spacing:.085em}.design-library-entry{margin-top:16px}
+
+#status:empty{min-height:0;margin:0}.design-library-entry a{color:var(--ds-brand)}@media(prefers-color-scheme:dark){.brand img,.entry-links img{filter:brightness(1.8) saturate(.7)}}

@@ -20,6 +20,9 @@ try:
                 for title,route in (("entrada","index.html"),("inicio","cycle-review.html#overview"),("etapas","cycle-review.html#history"),("biblioteca","cycle-review.html#interpretation"),("auditoria","cycle-review.html#audit"),("evidencias","evidence.html")):
                     page.goto(base+"/"+route,wait_until="networkidle")
                     page.evaluate("document.fonts.ready")
+                    if route.startswith("cycle-review.html"):
+                        page.wait_for_function("window.scrollY < 2")
+                        assert page.locator(".top").bounding_box()["y"] >= 0, title
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(title,width,scheme)
                     page.screenshot(path=str(out/f"{name}-{scheme}-{title}.png"),animations="disabled")
                 context.close()

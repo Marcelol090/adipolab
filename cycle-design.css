@@ -15,3 +15,10 @@
 .hero.lilac{background-image:url("./assets/adipolab-v4/06-surfaces/lavender-hero-light.svg");background-size:cover;background-position:center}@media(prefers-color-scheme:dark){.hero.lilac{background-image:url("./assets/adipolab-v4/06-surfaces/lavender-hero-dark.svg")}}
 .hero.mint{background-image:url("./assets/adipolab-v4/06-surfaces/mint-hero-light.svg");background-size:cover;background-position:center}@media(prefers-color-scheme:dark){.hero.mint{background-image:url("./assets/adipolab-v4/06-surfaces/mint-hero-dark.svg")}}
 .hero.peach{background-image:url("./assets/adipolab-v4/06-surfaces/peach-hero-light.svg");background-size:cover;background-position:center}@media(prefers-color-scheme:dark){.hero.peach{background-image:url("./assets/adipolab-v4/06-surfaces/peach-hero-dark.svg")}}
+
+/* Visual QA fixes after reviewing actual mobile and desktop captures. */
+.screen{scroll-margin-top:100vh}
+#overview .editorial-hero h2{max-width:340px;text-wrap:balance}
+#overview .overview-intro h1{font-size:clamp(32px,7.8vw,48px)}
+@media(max-width:679px){.top{flex-wrap:nowrap;min-height:48px}.top .quiet-link:last-child{display:none}.top .brand{flex:none}.overview-intro{margin-bottom:16px}#overview .editorial-hero{padding:20px;grid-template-columns:minmax(0,1fr) minmax(72px,29%);gap:8px;min-height:180px}#overview .editorial-hero h2{font-size:clamp(23px,6.4vw,28px)}.editorial-copy{min-height:110px}}
+@media(max-width:350px){#overview .editorial-hero{padding:16px;grid-template-columns:minmax(0,1fr) 68px}.editorial-copy .label{letter-spacing:.02em}}
