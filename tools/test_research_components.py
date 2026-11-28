@@ -30,6 +30,9 @@ try:
      expect(page.locator(".rail-controls")).to_be_visible()
      assert rail.evaluate("(e)=>['inline','inline proximity'].includes(getComputedStyle(e).scrollSnapType)")
      assert rail.evaluate("(e)=>e.scrollWidth>e.clientWidth")
+     assert rail.evaluate("(e)=>e.firstElementChild.getBoundingClientRect().width/e.clientWidth>=0.80"), "rail track collapsed"
+     for card in rail.locator("a").all():
+      assert card.evaluate("(e)=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('strong,small')].every(t=>{const range=document.createRange();range.selectNodeContents(t);return [...range.getClientRects()].every(b=>b.left>=r.left-1&&b.right<=r.right+1)})}"), "text escapes card"
      page.locator("[data-rail-step='1']").click()
      page.wait_for_function("document.getElementById('topic-rail').scrollLeft>5")
      page.locator("[data-rail-step='-1']").click()
@@ -41,6 +44,10 @@ try:
      heights=[a.bounding_box()["height"] for a in rail.locator("a").all()]
      assert max(heights)-min(heights)<2,heights
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.locator('.nav a[href="#audit"]').click()
+    expect(page.locator("#audit")).to_be_visible()
+    for card in page.locator(".audit-summary article").all():
+     assert card.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
     assert not errors,errors
     page.close()
   page=browser.new_page(reduced_motion="reduce")

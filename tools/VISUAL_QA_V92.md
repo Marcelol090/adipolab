@@ -1,0 +1,1 @@
+Actual V9.1 screenshots showed collapsed carousel tracks and text crossing card boundaries in both themes. Replaced shrinkable track sizing with definite 86% width; added text bounding-rect containment and width-ratio checks. Narrow audit summaries use rows rather than forcing long labels into narrow cards. No private payload changes.
