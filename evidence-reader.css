@@ -39,3 +39,8 @@
 .evidence-workspace .reader-content .metric [data-metric="links"]{font-size:clamp(13px,4cqi,19px);letter-spacing:-.045em}
 @container reader (min-width:760px){.evidence-workspace .reader-content .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1050px){.evidence-workspace .reader-index ol{padding:4px 8px 10px}.evidence-workspace .reader-index a{font-size:14px;line-height:1.45}}
+
+/* Bounded reading sidebar: independent scroll, native text selection, stable gutter. */
+@media(min-width:1050px){.evidence-workspace .reader-index{overscroll-behavior-block:contain;scrollbar-gutter:stable;scrollbar-width:thin}.evidence-workspace .reader-layout{grid-template-columns:minmax(0,1fr) minmax(220px,260px);column-gap:clamp(20px,2vw,28px)}}
+.evidence-workspace .reader-index a{transition:background-color 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease)}
+@media(prefers-reduced-motion:reduce){.evidence-workspace .reader-index a{transition:none!important}}

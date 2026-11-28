@@ -32,6 +32,8 @@ try:
                 assert page.locator(".evidence-hero img").evaluate("(i)=>i.complete && i.naturalWidth>0")
                 expect(page.locator("#filter-status")).to_have_text("10 de 10 seções")
                 expect(page.locator("#reader-index li")).to_have_count(10)
+                assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--brand').trim().toLowerCase()")==("#6950ad" if scheme=="light" else "#cebaff"),(width,scheme)
+                assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--paper').trim().toLowerCase()")==("#fffcf9" if scheme=="light" else "#201e2b")
                 page.locator("#evidence-search").fill("sem correspondencia 123")
                 expect(page.locator("#reader-empty")).to_be_visible()
                 expect(page.locator("#reader-index li:not([hidden])")).to_have_count(0)

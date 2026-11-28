@@ -3,19 +3,19 @@
  * Public documentary UI only. */
 :root{
  color-scheme:light dark;
- --bg:#faf8f6;--paper:#ffffff;--ink:#2d2530;--muted:#70636e;--line:#e8e0e4;--brand:#9c2855;--active:#f5e3eb;
+ --bg:#f7f4f0;--paper:#fffcf9;--ink:#30234e;--muted:#655378;--line:#ded6e4;--brand:#6950ad;--active:#eae4fa;
  --rose:#f8e5eb;--rose-ink:#772340;--lilac:#eee8f5;--lilac-ink:#503b69;--mint:#e4efe9;--mint-ink:#305c4d;--peach:#f7e9dc;--peach-ink:#75452b;
- --warn:#74472b;--warnbg:#fbefe2;--nav-bg:#ffffff;
+ --warn:#74472b;--warnbg:#fbefe2;--nav-bg:#fffcf9;
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
  --gutter:20px;--gap:12px;--radius-control:12px;--radius-card:20px;--radius-feature:26px;
  --elev-card:0 1px 2px #3e24330a,0 5px 16px -7px #3e24331b;
  --elev-float:0 2px 5px #3e24330c,0 12px 32px -10px #3e243324;
- --focus:#864070;--ease:cubic-bezier(.2,.75,.25,1);
+ --focus:#6950ad;--ease:cubic-bezier(.2,.75,.25,1);
 }
 @media(prefers-color-scheme:dark){:root{
- --bg:#1b181e;--paper:#26222a;--ink:#f5edf2;--muted:#c5b8c3;--line:#443b47;--brand:#f3adc9;--active:#4d2a3b;
+ --bg:#14131b;--paper:#201e2b;--ink:#f9f3ff;--muted:#d1c4e5;--line:#484054;--brand:#cebaff;--active:#342c49;
  --rose:#442a37;--rose-ink:#f5bfd1;--lilac:#362c44;--lilac-ink:#e8d8fa;--mint:#253c34;--mint-ink:#c3e5d6;--peach:#453127;--peach-ink:#f6c9aa;
- --warn:#f0c49f;--warnbg:#392c27;--nav-bg:#26222a;--focus:#f0bce4;--elev-card:none;--elev-float:0 5px 24px #0004;
+ --warn:#f0c49f;--warnbg:#392c27;--nav-bg:#201e2b;--focus:#cebaff;--elev-card:none;--elev-float:0 5px 24px #0004;
 }}
 *{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}main{width:min(100%,920px);margin:auto;padding:12px var(--gutter) calc(108px + env(safe-area-inset-bottom))}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:650;letter-spacing:-.035em}button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:3px}a,button,summary{-webkit-tap-highlight-color:transparent}

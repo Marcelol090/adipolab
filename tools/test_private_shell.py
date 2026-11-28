@@ -90,6 +90,17 @@ try:
                 for icon in panel.locator(".notice-action-icon").all():
                     assert icon.evaluate("(e)=>getComputedStyle(e).maskImage.includes('/assets/phosphor/')")
                 assert page.locator(".notice-layout").evaluate("(e)=>getComputedStyle(e).display")=="grid"
+                # The privacy strip shares the real private palette; the warning remains visible.
+                expect(panel.locator(".evidence-notice-heading")).to_contain_text("sem validação clínica")
+                expect(panel.locator(".evidence-notice-heading")).to_contain_text("Simulações não comprovam eficácia nem segurança dos nove ciclos.")
+                assert panel.locator(".notice-lock").evaluate("(e)=>getComputedStyle(e).color===getComputedStyle(document.documentElement).getPropertyValue('--blue').trim() || getComputedStyle(e).color=== (document.documentElement.classList.contains('dark')?'rgb(206, 186, 255)':'rgb(105, 80, 173)')")
+                for link in panel.locator(".evidence-notice-links a").all():
+                    expect(link).to_have_css("box-shadow","none")
+                    assert link.evaluate("(e)=>{const b=e.getBoundingClientRect();return [...e.querySelectorAll('strong,small')].every(t=>{const r=document.createRange();r.selectNodeContents(t);return [...r.getClientRects()].every(x=>x.left>=b.left-1&&x.right<=b.right+1)})}")
+                if width<=390:
+                    links=panel.locator(".evidence-notice-links a").all()
+                    first,second=[a.bounding_box() for a in links]
+                    assert abs(first["y"]-second["y"])<1,(width,dark)
                 out=ROOT/"artifacts"/"private-reading"
                 out.mkdir(parents=True,exist_ok=True)
                 panel.screenshot(path=str(out/f"{width}-{'dark' if dark else 'light'}.png"),animations="disabled")
