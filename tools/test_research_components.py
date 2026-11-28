@@ -1,0 +1,53 @@
+"""Browser contracts for component-driven grid, carousel and session-only switch."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+import functools,threading
+from playwright.sync_api import sync_playwright,expect
+root=Path(__file__).resolve().parents[1]
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+try:
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch()
+  for scheme in ("light","dark"):
+   for width in (320,390,768,1440):
+    page=browser.new_page(viewport={"width":width,"height":850},color_scheme=scheme,reduced_motion="no-preference")
+    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(f"http://127.0.0.1:{server.server_port}/cycle-review.html#interpretation")
+    expect(page.locator("#interpretation")).to_be_visible()
+    rail=page.locator("#topic-rail")
+    expect(rail.locator("a")).to_have_count(3)
+    page.locator(".reading-settings summary").click()
+    sw=page.locator("#motion-switch")
+    expect(sw).to_have_attribute("aria-checked","false")
+    sw.focus();page.keyboard.press("Space")
+    expect(sw).to_have_attribute("aria-checked","true")
+    assert page.evaluate("document.documentElement.hasAttribute('data-reduce-motion')")
+    assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
+    if width<=390:
+     expect(page.locator(".rail-controls")).to_be_visible()
+     expect(rail).to_have_css("scroll-snap-type","inline proximity")
+     assert rail.evaluate("(e)=>e.scrollWidth>e.clientWidth")
+     page.locator("[data-rail-step='1']").click()
+     page.wait_for_function("document.getElementById('topic-rail').scrollLeft>5")
+     page.locator("[data-rail-step='-1']").click()
+     page.wait_for_function("document.getElementById('topic-rail').scrollLeft<3")
+    else:
+     expect(page.locator(".rail-controls")).to_be_hidden()
+     assert rail.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
+     assert rail.locator("a").first.evaluate("(e)=>getComputedStyle(e).gridTemplateRows.startsWith('subgrid')")
+     heights=[a.bounding_box()["height"] for a in rail.locator("a").all()]
+     assert max(heights)-min(heights)<2,heights
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert not errors,errors
+    page.close()
+  page=browser.new_page(reduced_motion="reduce")
+  page.goto(f"http://127.0.0.1:{server.server_port}/cycle-review.html")
+  page.locator(".reading-settings summary").click()
+  expect(page.locator("#motion-switch")).to_be_disabled()
+  expect(page.locator("#motion-switch")).to_have_attribute("aria-checked","true")
+  browser.close()
+finally:server.shutdown();server.server_close()
+print("PASS carousel, subgrid, responsive geometry and switch across eight viewport/theme combinations")

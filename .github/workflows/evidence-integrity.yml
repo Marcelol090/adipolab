@@ -99,6 +99,7 @@ jobs:
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_cycle_review_browser.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_private_shell.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_research_motion.py'
+      - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_research_components.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_design_library_browser.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/capture_editorial_screens.py'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
