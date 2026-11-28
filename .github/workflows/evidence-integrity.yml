@@ -4,6 +4,8 @@ on:
     paths:
       - 'tools/**'
       - 'evidence.html'
+      - 'index.html'
+      - 'entry-design.css'
       - 'cycle-review.html'
       - 'cycle-design.css'
       - 'cycle-review.js'
@@ -15,10 +17,13 @@ on:
       - audit-api-controls-v191
       - cycle-review-design-flo
       - nutrition-evidence-review
+      - flo-entry-assets-fix
       - main
     paths:
       - 'tools/**'
       - 'evidence.html'
+      - 'index.html'
+      - 'entry-design.css'
       - 'cycle-review.html'
       - 'cycle-design.css'
       - 'cycle-review.js'
@@ -46,8 +51,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
       - run: python3 -m venv "$RUNNER_TEMP/evidence-env"
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" -m pip install playwright==1.56.0'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" -m playwright install --with-deps chromium'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_evidence_browser.py'
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_cycle_review_browser.py'
+      - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/test_private_shell.py'

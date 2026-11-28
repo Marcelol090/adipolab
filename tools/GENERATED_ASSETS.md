@@ -1,0 +1,1 @@
+Four original image-generation PNGs from the conversation converted to 48px WebP with alpha for navigation. Git blob hashes checked against local conversion. 37 SVGs in main were independently matched against the original v4 archive. New entry CSS applies only to the public unlock screen; ciphertext and IV unchanged. No changes to private intervention logic or underlying screens.
