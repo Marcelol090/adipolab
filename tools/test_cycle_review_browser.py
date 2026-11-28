@@ -41,6 +41,9 @@ try:
                 page.route("**/*",route)
                 page.goto(base+"/cycle-review.html")
                 expect(page.locator("#overview")).to_be_visible()
+                expect(page.locator(".nav img.nav-art")).to_have_count(4)
+                for image in page.locator(".nav img.nav-art").all():
+                    assert image.evaluate("(i)=>i.complete && i.naturalWidth===48"), image.get_attribute("src")
                 for fg,bg in (("ink","bg"),("ink","paper"),("muted","bg"),("muted","paper"),("brand","paper"),("brand","bg"),("brand","active"),("muted","nav-bg"),("rose-ink","rose"),("lilac-ink","lilac"),("mint-ink","mint"),("peach-ink","peach"),("warn","warnbg")):
                     vals=page.evaluate("([a,b])=>[a,b].map(k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim())",[fg,bg])
                     assert contrast(*vals)>=4.5,(scheme,fg,bg,contrast(*vals))

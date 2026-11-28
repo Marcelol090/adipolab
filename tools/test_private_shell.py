@@ -32,6 +32,9 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(url+"/index.html")
         expect(page.locator("#unlock")).to_be_visible()
+        expect(page.locator(".entry-links a[href='./cycle-review.html']")).to_be_visible()
+        for image in page.locator(".entry-links img").all():
+            assert image.evaluate("(i)=>i.complete && i.naturalWidth===48")
         expect(page.locator("#adipolab-evidence-notice")).to_have_count(0)
         # Only synthetic content and a synthetic key, never the user's key.
         iv=re.search(r'const iv=Uint8Array\.from\("([0-9a-f]+)"',original).group(1)
@@ -57,7 +60,8 @@ try:
         page.locator("#go").click()
         expect(page.locator("#synthetic")).to_be_visible()
         expect(page.locator("#adipolab-evidence-notice")).to_be_visible()
-        expect(page.locator("#adipolab-evidence-notice a")).to_have_attribute("href","/evidence.html")
+        expect(page.locator("#adipolab-evidence-notice a[href='/evidence.html']")).to_have_attribute("href","/evidence.html")
+        expect(page.locator("#adipolab-evidence-notice a[href='/cycle-review.html']")).to_be_visible()
         expect(page.locator("#key")).to_have_count(0)
         assert not errors,errors
         browser.close()
