@@ -28,3 +28,7 @@
 
 /* Real image-generation derivatives for the main navigation only. */
 .nav-art{width:28px;height:28px;object-fit:contain;flex:none;display:block;transition:transform .16s ease}.nav a[aria-current=page] .nav-art{transform:scale(1.08)}.nav a:not([aria-current=page]) .nav-art{opacity:.8}.top{flex-wrap:wrap}.entry-return{margin-left:auto}.top .quiet-link:last-child{margin-left:0}@media(min-width:680px){.nav-art{width:32px;height:32px}}@media(prefers-reduced-motion:reduce){.nav-art{transition:none!important}}
+
+/* Shared token aliases */
+:root{--bg:var(--ds-bg);--paper:var(--ds-paper);--ink:var(--ds-text);--muted:var(--ds-muted);--line:var(--ds-border);--brand:var(--ds-brand);--active:var(--ds-active);--rose:var(--ds-rose);--lilac:var(--ds-lilac);--mint:var(--ds-mint);--peach:var(--ds-peach);--rose-ink:var(--ds-rose-ink);--lilac-ink:var(--ds-lilac-ink);--mint-ink:var(--ds-mint-ink);--peach-ink:var(--ds-peach-ink)}
+ .hero,.story,.plain,.panel{border-radius:var(--ds-radius-card)}.tile{border-radius:var(--ds-radius-tile)}.tiles,.story-grid{gap:var(--ds-space-3)}.design-library-link{margin-top:var(--ds-space-6)}.design-library-link a{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:650;text-decoration:none;padding:12px;border:1px solid var(--line);border-radius:var(--ds-radius-tile)}.design-library-link a>span:last-child{margin-left:auto}
