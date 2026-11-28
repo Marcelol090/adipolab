@@ -28,7 +28,7 @@ try:
     assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
     if width<=390:
      expect(page.locator(".rail-controls")).to_be_visible()
-     expect(rail).to_have_css("scroll-snap-type","inline proximity")
+     assert rail.evaluate("(e)=>['inline','inline proximity'].includes(getComputedStyle(e).scrollSnapType)")
      assert rail.evaluate("(e)=>e.scrollWidth>e.clientWidth")
      page.locator("[data-rail-step='1']").click()
      page.wait_for_function("document.getElementById('topic-rail').scrollLeft>5")
