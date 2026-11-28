@@ -7,6 +7,7 @@ on:
       - 'cycle-review.html'
       - 'cycle-design.css'
       - 'cycle-review.js'
+      - 'assets/adipolab-v4/**'
       - 'evidence-data.js'
       - '.github/workflows/evidence-integrity.yml'
   push:
@@ -20,6 +21,7 @@ on:
       - 'cycle-review.html'
       - 'cycle-design.css'
       - 'cycle-review.js'
+      - 'assets/adipolab-v4/**'
       - 'evidence-data.js'
       - '.github/workflows/evidence-integrity.yml'
   workflow_dispatch:
