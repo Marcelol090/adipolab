@@ -33,8 +33,9 @@ try:
         page.goto(url+"/index.html")
         expect(page.locator("#unlock")).to_be_visible()
         expect(page.locator(".entry-links a[href='./cycle-review.html']")).to_be_visible()
-        for image in page.locator(".entry-links img").all():
-            assert image.evaluate("(i)=>i.complete && i.naturalWidth===48")
+        expect(page.locator(".entry-links .header-symbol")).to_have_count(2)
+        for glyph in page.locator(".entry-links .header-symbol").all():
+            assert glyph.evaluate("(i)=>getComputedStyle(i).maskImage.includes('glyphs-v7/')")
         expect(page.locator("#adipolab-evidence-notice")).to_have_count(0)
         # Only synthetic content and a synthetic key, never the user's key.
         iv=re.search(r'const iv=Uint8Array\.from\("([0-9a-f]+)"',original).group(1)
