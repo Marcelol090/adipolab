@@ -76,6 +76,27 @@ try:
         page.evaluate("document.documentElement.classList.add(\'dark\')")
         expect(page.locator(".topbar")).to_have_css("background-color","rgb(38, 32, 45)")
         expect(page.locator(".tabbar")).to_have_css("background-color","rgb(25, 21, 30)")
+        # Validate the actual isolated privacy component without exposing private data.
+        for dark in (False,True):
+            page.evaluate("(dark)=>document.documentElement.classList.toggle('dark',dark)",dark)
+            for width in (320,390,768,1440):
+                page.set_viewport_size({"width":width,"height":850})
+                panel=page.locator("#adipolab-evidence-notice")
+                assert panel.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
+                for link in panel.locator("a").all():
+                    box=link.bounding_box()
+                    assert box["height"]>=44,(width,dark,box)
+                    assert link.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1"),(width,dark)
+                for icon in panel.locator(".notice-action-icon").all():
+                    assert icon.evaluate("(e)=>getComputedStyle(e).maskImage.includes('/assets/phosphor/')")
+                assert page.locator(".notice-layout").evaluate("(e)=>getComputedStyle(e).display")=="grid"
+                out=ROOT/"artifacts"/"private-reading"
+                out.mkdir(parents=True,exist_ok=True)
+                panel.screenshot(path=str(out/f"{width}-{'dark' if dark else 'light'}.png"),animations="disabled")
+        page.locator(".notice-return").click()
+        expect(page.locator("#unlock")).to_be_visible()
+        expect(page.locator("#synthetic")).to_have_count(0)
+        expect(page.locator("#key")).to_have_value("")
         assert not errors,errors
         browser.close()
 finally:

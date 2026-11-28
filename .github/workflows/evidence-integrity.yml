@@ -40,6 +40,7 @@ on:
       - editorial-craft-v7
       - research-workspace-craft-v8
       - research-bento-motion-v9
+      - private-reading-privacy-v10
       - main
     paths:
       - 'tools/**'
@@ -106,4 +107,9 @@ jobs:
         with:
           name: research-bento-v9-screenshots
           path: artifacts/research-bento-v9/*.png
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: private-reading-synthetic-screenshots
+          path: artifacts/private-reading/*.png
           retention-days: 14
