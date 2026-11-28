@@ -41,7 +41,7 @@ try:
         encrypted=page.evaluate("""async (ivHex) => {
             const iv=Uint8Array.from(ivHex.match(/../g),x=>parseInt(x,16));
             const key=await crypto.subtle.importKey("raw",new Uint8Array(32).fill(17),"AES-GCM",false,["encrypt"]);
-            const plain=new TextEncoder().encode('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Fixture</title></head><body><main id="synthetic">Synthetic fixture</main></body></html>');
+            const plain=new TextEncoder().encode('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Fixture</title></head><body><header class="topbar">Synthetic header</header><main id="synthetic">Synthetic fixture</main><nav class="tabbar"><div class="tabbar-grid">Synthetic navigation</div></nav></body></html>');
             const enc=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,plain));
             return btoa(String.fromCharCode(...enc));
         }""",iv)
@@ -63,6 +63,11 @@ try:
         expect(page.locator("#adipolab-evidence-notice a[href='/evidence.html']")).to_have_attribute("href","/evidence.html")
         expect(page.locator("#adipolab-evidence-notice a[href='/cycle-review.html']")).to_be_visible()
         expect(page.locator("#key")).to_have_count(0)
+        expect(page.locator("link[href=\'/private-chrome.css\']")).to_have_count(1)
+        expect(page.locator(".topbar")).to_have_css("background-color","rgb(255, 255, 255)")
+        page.evaluate("document.documentElement.classList.add(\'dark\')")
+        expect(page.locator(".topbar")).to_have_css("background-color","rgb(38, 32, 45)")
+        expect(page.locator(".tabbar")).to_have_css("background-color","rgb(25, 21, 30)")
         assert not errors,errors
         browser.close()
 finally:
