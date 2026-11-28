@@ -5,6 +5,7 @@ on:
       - 'tools/**'
       - 'evidence.html'
       - 'evidence-design.css'
+      - 'evidence-reader.css'
       - 'evidence-design.js'
       - 'evidence-notice.css'
       - 'index.html'
@@ -41,11 +42,13 @@ on:
       - research-workspace-craft-v8
       - research-bento-motion-v9
       - private-reading-privacy-v10
+      - evidence-reader-navigation
       - main
     paths:
       - 'tools/**'
       - 'evidence.html'
       - 'evidence-design.css'
+      - 'evidence-reader.css'
       - 'evidence-design.js'
       - 'evidence-notice.css'
       - 'index.html'
