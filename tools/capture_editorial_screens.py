@@ -4,7 +4,7 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 import functools,threading
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
-out=root/"artifacts"/"editorial-craft-v7";out.mkdir(parents=True,exist_ok=True)
+out=root/"artifacts"/"research-workspace-v8";out.mkdir(parents=True,exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(root)))

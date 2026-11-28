@@ -20,6 +20,11 @@ on:
       - 'cycle-review.js'
       - 'assets/adipolab-v4/**'
       - 'assets/glyphs-v7/**'
+      - 'assets/phosphor/**'
+      - 'assets/editorial-v8/**'
+      - 'phosphor-icons.css'
+      - 'research-workspace.css'
+      - 'access-workspace.css'
       - 'evidence-data.js'
       - '.github/workflows/evidence-integrity.yml'
   push:
@@ -33,6 +38,7 @@ on:
       - flo-editorial-research-v5
       - research-experience-v6
       - editorial-craft-v7
+      - research-workspace-craft-v8
       - main
     paths:
       - 'tools/**'
@@ -53,6 +59,11 @@ on:
       - 'cycle-review.js'
       - 'assets/adipolab-v4/**'
       - 'assets/glyphs-v7/**'
+      - 'assets/phosphor/**'
+      - 'assets/editorial-v8/**'
+      - 'phosphor-icons.css'
+      - 'research-workspace.css'
+      - 'access-workspace.css'
       - 'evidence-data.js'
       - '.github/workflows/evidence-integrity.yml'
   workflow_dispatch:
@@ -90,6 +101,6 @@ jobs:
       - run: '"$RUNNER_TEMP/evidence-env/bin/python" tools/capture_editorial_screens.py'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: editorial-craft-v7-screenshots
-          path: artifacts/editorial-craft-v7/*.png
+          name: research-workspace-v8-screenshots
+          path: artifacts/research-workspace-v8/*.png
           retention-days: 14

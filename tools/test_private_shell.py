@@ -35,7 +35,7 @@ try:
         expect(page.locator(".entry-links a[href='./cycle-review.html']")).to_be_visible()
         expect(page.locator(".entry-links .header-symbol")).to_have_count(2)
         for glyph in page.locator(".entry-links .header-symbol").all():
-            assert glyph.evaluate("(i)=>getComputedStyle(i).maskImage.includes('glyphs-v7/')")
+            assert glyph.evaluate("(i)=>getComputedStyle(i).maskImage.includes('phosphor/')")
         expect(page.locator("#adipolab-evidence-notice")).to_have_count(0)
         # Only synthetic content and a synthetic key, never the user's key.
         iv=re.search(r'const iv=Uint8Array\.from\("([0-9a-f]+)"',original).group(1)
