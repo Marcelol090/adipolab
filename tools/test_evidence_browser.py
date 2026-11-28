@@ -39,6 +39,7 @@ try:
                 expect(page.locator("#filter-status")).to_have_text("1 de 10 seções")
                 page.locator("#evidence-search").fill("")
                 expect(page.locator("#filter-status")).to_have_text("10 de 10 seções")
+                assert page.locator("[data-metric=publications]").bounding_box()["y"] < 730,(width,scheme)
                 before=page.locator('[data-metric="publications"]').inner_text()
                 page.locator("#snapshot-file").set_input_files({"name":"synthetic.json","mimeType":"application/json","buffer":json.dumps(fixture).encode()})
                 expect(page.locator("#snapshot-status")).to_contain_text("não é autenticada")
