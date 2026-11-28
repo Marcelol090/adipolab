@@ -14,6 +14,7 @@ on:
       - 'design-*.js'
       - 'cycle-review.html'
       - 'cycle-design.css'
+      - 'editorial-shell.css'
       - 'cycle-review.js'
       - 'assets/adipolab-v4/**'
       - 'evidence-data.js'
@@ -26,6 +27,7 @@ on:
       - flo-entry-assets-fix
       - flo-evidence-unification
       - flo-design-system-assets
+      - flo-editorial-research-v5
       - main
     paths:
       - 'tools/**'
@@ -40,6 +42,7 @@ on:
       - 'design-*.js'
       - 'cycle-review.html'
       - 'cycle-design.css'
+      - 'editorial-shell.css'
       - 'cycle-review.js'
       - 'assets/adipolab-v4/**'
       - 'evidence-data.js'

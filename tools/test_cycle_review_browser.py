@@ -41,6 +41,8 @@ try:
                 page.route("**/*",route)
                 page.goto(base+"/cycle-review.html")
                 expect(page.locator("#overview")).to_be_visible()
+                expect(page.locator(".editorial-card")).to_have_count(2)
+                expect(page.locator(".editorial-hero .action")).to_have_attribute("href","./evidence.html")
                 expect(page.locator(".nav img.nav-art")).to_have_count(4)
                 for image in page.locator(".nav img.nav-art").all():
                     assert image.evaluate("(i)=>i.complete && i.naturalWidth===48"), image.get_attribute("src")
