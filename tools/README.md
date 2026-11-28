@@ -76,3 +76,13 @@ The reference has a documented correction to author affiliations (BMJ q902, DOI 
 At commit 07851a2, both CI fixture jobs passed all 20 cases. Run 46095485888 matched 3/3 sources; run 46095481766 matched Crossref and PubMed but Europe PMC timed out. See https://github.com/Marcelol090/adipolab/actions/runs/46095485888 and https://github.com/Marcelol090/adipolab/actions/runs/46095481766. Neither result measures long-term availability. Crossref returned no update-to flag despite the documentary correction; review remains required.
 
 Schema v3 records each attempt, with up to three attempts for timeouts or HTTP 500/502/503/504 and short bounded waits. No automatic retry for 429, malformed responses, or identifier mismatches. Six synthetic retry cases passed in isolation; the new commit still requires its own remote CI. No clinical or catalog-wide validation is implied.
+
+
+Archived nutrition-guide review (read-only; no diets, targets or personal data exported):
+
+    python tools/audit_nutrition_source.py PATH_TO_ARCHIVED_GUIDE PATH_TO_NEW_LOCAL_REPORT.json
+    python tools/test_audit_nutrition_source.py
+
+This is a structural marker scan, not a clinical or nutritional assessment. The archived v4 guide contained explicit C0–C3 objects. The v5 guide contains C0–C9 text markers; the scanner does not establish independent diet structures from those labels. The scanner never executes the archived JavaScript. Do not commit private source documents or personal data.
+
+Nutrition review gate: structural markers must not promote any cycle to clinically validated or nutritionally assessed. Run python tools/test_nutrition_review_gate.py. No caloric target, meal plan or intervention is calculated.

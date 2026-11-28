@@ -14,6 +14,7 @@ on:
     branches:
       - audit-api-controls-v191
       - cycle-review-design-flo
+      - nutrition-evidence-review
       - main
     paths:
       - 'tools/**'
@@ -33,6 +34,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 tools/test_audit_nutrition_source.py
+      - run: python3 tools/test_nutrition_review_gate.py
       - run: python3 tools/test_export_evidence_summary.py
       - run: python3 tools/test_measurement_provenance.py
       - run: python3 tools/test_publish_measurement_snapshot.py
