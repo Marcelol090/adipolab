@@ -1,4 +1,5 @@
 """Public cycle review UI regression; no private inputs or clinical data."""
+import json
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import threading, functools
@@ -25,6 +26,62 @@ def check_layout(page,width,scheme):
     for img in page.locator(".screen:visible img").all():
         assert img.evaluate("(i)=>i.complete && i.naturalWidth>0"), img.get_attribute("src")
     assert page.locator(".nav a").first.bounding_box()["height"]>=44
+
+
+def check_c0(browser, url, width, scheme, offline=False):
+    context = browser.new_context(
+        viewport={"width": width, "height": 850}, color_scheme=scheme, accept_downloads=True
+    )
+    page = context.new_page()
+    errors, remote = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("request", lambda request: (
+        remote.append(request.url) if request.url.startswith(("http:", "https:")) and request.url != url else None
+    ))
+    page.goto(url)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(page.locator("#download")).to_be_disabled()
+    page.locator("#date").fill("2000-02-29")
+    page.locator("#hip-1").fill("60,25")
+    page.locator("#save").click()
+    expect(page.locator("#status")).to_contain_text("duas leituras")
+    page.locator("#hip-2").fill("60.75")
+    page.locator("#save").click()
+    expect(page.locator("#history")).to_contain_text("diferença de 0,5 cm")
+    expect(page.locator("details.record")).to_have_count(1)
+    page.get_by_role("button", name="Editar sessão de 29/02/2000").click()
+    page.locator("#hip-2").fill("60,50")
+    page.get_by_role("button", name="Salvar correção").click()
+    expect(page.locator("#history")).to_contain_text("diferença de 0,25 cm")
+    with page.expect_download() as download:
+        page.get_by_role("button", name="Baixar registro").click()
+    result = download.value.path().read_bytes()
+    assert json.loads(result) == {
+        "schema": "adipolab.c0.v1",
+        "records": [{"date": "2000-02-29", "context": "usual", "sites": {"hip": [60.25, 60.5]}}],
+    }
+    if not offline:
+        assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0")
+    page.reload()
+    expect(page.locator("#empty")).to_be_visible()
+    file = page.locator("#local-file")
+    file.set_input_files({"name": "sintetico.json", "mimeType": "application/json", "buffer": result})
+    expect(page.locator("#history")).to_contain_text("29/02/2000")
+    if not offline:
+        conflict = json.loads(result)
+        conflict["records"][0]["sites"]["hip"][0] = 64
+        file.set_input_files({
+            "name": "conflito.json", "mimeType": "application/json",
+            "buffer": json.dumps(conflict).encode(),
+        })
+        expect(page.locator("#status")).to_contain_text("duas versões")
+        expect(page.locator("#history")).to_contain_text("60,25 e 60,5")
+        assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0")
+    assert not errors and not remote, (errors, remote)
+    context.close()
+    print(f"PASS C0 synthetic measurements, local download and import: {width}px {scheme} offline={offline}")
+
+
 try:
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
@@ -105,6 +162,12 @@ try:
                     expect(page.locator("#cycle-number")).to_have_text(f"C{n}")
                     expect(page.locator("#selected-archive")).to_have_attribute("src",f"./assets/adipolab-v4/04-cycle-identifiers/cycle-c{n}-archive.svg")
                     assert b.bounding_box()["height"]>=44
+                    link = page.locator("#c0-record-link")
+                    if n == 0:
+                        expect(link).to_be_visible()
+                        expect(link.locator("a")).to_have_attribute("href", "./c0.html")
+                    else:
+                        expect(link).to_be_hidden()
                 page.locator('.nav a[href="#interpretation"]').click()
                 expect(page.locator("#interpretation")).to_be_visible()
                 expect(page.locator(".topic-list a")).to_have_count(3)
@@ -122,6 +185,9 @@ try:
                 assert not errors and not external and not failed,(errors,external,failed)
                 c.close()
                 print(f"PASS four screens, contrast tokens, illustrations, navigation and privacy: {width}px {scheme}")
+        check_c0(browser, base + "/c0.html", 320, "light")
+        check_c0(browser, base + "/c0.html", 1440, "dark")
+        check_c0(browser, (root / "c0.html").as_uri(), 390, "light", offline=True)
         browser.close()
 finally:
     server.shutdown();server.server_close()

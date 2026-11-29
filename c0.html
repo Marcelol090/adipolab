@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hilj+nnHDkfxGy4JRb4XPjxoTk4isI3f1+gTMHKdEKE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="data:,">
+  <title>AdipoLab · Registro C0</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fff9f8;
+      --paper: #fff;
+      --text: #30233b;
+      --muted: #65546a;
+      --border: #e9dbe6;
+      --accent: #803563;
+      --on-accent: #fff;
+      --tint: #f4e8fb;
+      --quiet: #f8f3f8;
+      --focus: #743fa3;
+      --error: #992b42;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #19151e;
+        --paper: #26202d;
+        --text: #fbf1f8;
+        --muted: #d0c1d1;
+        --border: #544557;
+        --accent: #ffc1db;
+        --on-accent: #35152d;
+        --tint: #392c52;
+        --quiet: #2d2435;
+        --focus: #e3b8ff;
+        --error: #ffafbf;
+      }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    main { width: min(100% - 28px, 740px); margin: 0 auto; padding: 24px 0 42px; }
+    header { padding: 20px clamp(16px, 5vw, 32px); border-radius: 24px; background: var(--tint); }
+    .brand { font-size: .9rem; font-weight: 750; color: var(--accent); }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 5px 0; line-height: 1.14; letter-spacing: -.04em; }
+    h2 { font-size: 1.2rem; margin: 0; }
+    p { margin: 6px 0; }
+    .hint, #storage-note, #empty { color: var(--muted); font-size: .9rem; }
+    .panel {
+      margin-top: 14px;
+      padding: clamp(14px, 4vw, 24px);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+    .session, .regions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .session { margin: 14px 0 12px; }
+    fieldset { min-width: 0; margin: 0; padding: 8px 10px 10px; border-radius: 12px; border: 1px solid var(--border); }
+    legend { padding: 0 3px; font-size: .9rem; font-weight: 650; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    label { display: grid; gap: 3px; min-width: 0; font-size: .85rem; }
+    input, select, button {
+      min-block-size: 44px;
+      max-width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      background: var(--quiet);
+      color: var(--text);
+      font: inherit;
+    }
+    input, select { width: 100%; min-width: 0; font-size: 1rem; }
+    button { font-weight: 650; cursor: pointer; }
+    button[type="submit"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    button:disabled { opacity: .55; cursor: default; }
+    button:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--accent); }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+    #status { margin: 10px 0 0; color: var(--accent); }
+    #status[data-error="true"] { color: var(--error); }
+    details.record { border-top: 1px solid var(--border); margin-top: 8px; }
+    details.record summary { padding: 9px 0; cursor: pointer; font-weight: 650; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 3px 0 10px; font-size: .9rem; }
+    dd { margin: 0; font-variant-numeric: tabular-nums; }
+    .history { margin-top: 12px; }
+    @media (max-width: 520px) { .regions, .session { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">adipolab · C0</div>
+    <h1>Registro de linha de base</h1>
+    <p>Use a mesma fita, o mesmo ponto e, quando possível, o mesmo horário. Retire e reposicione a fita entre as duas leituras.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="record-title">
+    <h2 id="record-title">Registrar sessão</h2>
+    <p class="hint">Meça o quadril no ponto de maior circunferência, sem apertar. Nas coxas e na cintura, repita no ponto anatômico que conseguir identificar com segurança. Preencha apenas as regiões medidas. A fita registra a circunferência. O tipo de tecido exige outra medida.</p>
+    <form id="session-form" autocomplete="off">
+      <div class="session">
+        <label>Data <input id="date" type="date" required></label>
+        <label>Condições da medição
+          <select id="context">
+            <option value="usual">Habitual</option>
+            <option value="different">Diferente da habitual</option>
+            <option value="unknown">Não registrada</option>
+          </select>
+        </label>
+      </div>
+      <div id="regions" class="regions"></div>
+      <div class="actions">
+        <button id="save" type="submit">Adicionar sessão</button>
+        <button id="cancel" type="button" hidden>Cancelar edição</button>
+      </div>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="history-title">
+    <h2 id="history-title">Sessões registradas</h2>
+    <p id="storage-note">As medidas ficam nesta aba. Baixe o registro JSON antes de fechar e abra o arquivo aqui na próxima sessão.</p>
+    <div class="actions">
+      <button id="download" type="button" disabled>Baixar registro</button>
+      <button id="open" type="button">Abrir registro</button>
+      <input id="local-file" type="file" accept=".json,application/json" aria-label="Registro C0 em JSON" hidden>
+    </div>
+    <p id="empty">Nenhuma sessão nesta aba.</p>
+    <div id="history" class="history"></div>
+  </section>
+</main>
+<script>
+(() => {
+  "use strict";
+  const schema = "adipolab.c0.v1";
+  const sites = [
+    ["hip", "Quadril"],
+    ["leftThigh", "Coxa esquerda"],
+    ["rightThigh", "Coxa direita"],
+    ["waist", "Cintura"]
+  ];
+  const contexts = new Set(["usual", "different", "unknown"]);
+  const element = (id) => document.getElementById(id);
+  const form = element("session-form");
+  const date = element("date");
+  const context = element("context");
+  const download = element("download");
+  const localFile = element("local-file");
+  const fields = new Map();
+  const records = new Map();
+  const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+  let editing = null;
+
+  function today() {
+    const now = new Date();
+    return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+
+  function make(tag, text) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function showStatus(message, error = false) {
+    const status = element("status");
+    status.textContent = message;
+    status.dataset.error = String(error);
+  }
+
+  function displayDate(value) {
+    return value.split("-").reverse().join("/");
+  }
+
+  for (const [key, name] of sites) {
+    const group = make("fieldset");
+    group.append(make("legend", name));
+    const pair = make("div");
+    pair.className = "pair";
+    fields.set(key, [1, 2].map((i) => {
+      const label = make("label", "Leitura " + i + " (cm)");
+      const input = make("input");
+      input.id = key + "-" + i;
+      input.type = "text";
+      input.inputMode = "decimal";
+      input.maxLength = 7;
+      input.setAttribute("aria-label", name + " · leitura " + i + " (cm)");
+      label.append(input);
+      pair.append(label);
+      return input;
+    }));
+    group.append(pair);
+    element("regions").append(group);
+  }
+
+  function validDate(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const parsed = new Date(value + "T00:00:00Z");
+    return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
+  }
+
+  function validReading(value) {
+    return typeof value === "number" && Number.isFinite(value) && value > 0 && value < 1000 &&
+      /^\d+(?:\.\d{1,2})?$/.test(String(value));
+  }
+
+  function validateRecord(raw) {
+    if (!raw || !validDate(raw.date) || !contexts.has(raw.context) ||
+        !raw.sites || typeof raw.sites !== "object" || Array.isArray(raw.sites)) return null;
+    const measurements = {};
+    for (const [key] of sites) {
+      const pair = raw.sites[key];
+      if (!Object.hasOwn(raw.sites, key)) continue;
+      if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(validReading)) return null;
+      measurements[key] = pair;
+    }
+    if (!Object.keys(measurements).length) return null;
+    return { date: raw.date, context: raw.context, sites: measurements };
+  }
+
+  function readSession() {
+    const measurements = {};
+    for (const [key, name] of sites) {
+      const raw = fields.get(key).map(input => input.value.trim());
+      if (raw.every(value => value === "")) continue;
+      if (!raw.every(value => /^\d{1,3}(?:[.,]\d{1,2})?$/.test(value))) {
+        throw new Error("Preencha as duas leituras em centímetros para " + name.toLowerCase() + ".");
+      }
+      const pair = raw.map(value => Number(value.replace(",", ".")));
+      if (!pair.every(validReading)) {
+        throw new Error("Confira as duas leituras de " + name.toLowerCase() + ".");
+      }
+      measurements[key] = pair;
+    }
+    const record = validateRecord({ date: date.value, context: context.value, sites: measurements });
+    if (!record) throw new Error("Informe a data e um par de leituras válido.");
+    return record;
+  }
+
+  function resetForm() {
+    editing = null;
+    form.reset();
+    date.value = today();
+    date.readOnly = false;
+    element("save").textContent = "Adicionar sessão";
+    element("cancel").hidden = true;
+  }
+
+  function editRecord(row) {
+    editing = row.date;
+    date.value = row.date;
+    date.readOnly = true;
+    context.value = row.context;
+    for (const [key, inputs] of fields) {
+      inputs.forEach((input, i) => { input.value = row.sites[key]?.[i] ?? ""; });
+    }
+    element("save").textContent = "Salvar correção";
+    element("cancel").hidden = false;
+    showStatus("Editando a sessão de " + displayDate(row.date) + ".");
+    fields.get("hip")[0].focus();
+  }
+
+  function orderedRecords() {
+    return Array.from(records.values()).sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  function render() {
+    const rows = orderedRecords();
+    const history = element("history");
+    history.replaceChildren();
+    element("empty").hidden = rows.length > 0;
+    download.disabled = rows.length === 0;
+    for (const [i, row] of rows.entries()) {
+      const card = make("details");
+      card.className = "record";
+      card.open = i === 0;
+      const labelledDate = displayDate(row.date);
+      const data = make("dl");
+      for (const [key, name] of sites) {
+        const pair = row.sites[key];
+        if (!pair) continue;
+        const readings = pair.map(x => number.format(x)).join(" e ");
+        const deviation = number.format(Math.abs(pair[0] - pair[1]));
+        data.append(make("dt", name), make("dd", readings + " cm · diferença de " + deviation + " cm"));
+      }
+      const edit = make("button", "Editar sessão");
+      edit.type = "button";
+      edit.setAttribute("aria-label", "Editar sessão de " + labelledDate);
+      edit.addEventListener("click", () => editRecord(row));
+      card.append(make("summary", labelledDate), data, edit);
+      history.append(card);
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    try {
+      const row = readSession();
+      if (!editing && records.has(row.date)) {
+        throw new Error("Já existe uma sessão nesta data. Use Editar sessão no registro.");
+      }
+      if (editing && row.date !== editing) throw new Error("Confira a data da sessão.");
+      records.set(row.date, row);
+      resetForm();
+      render();
+      showStatus("Sessão registrada. Baixe o arquivo para guardar.");
+    } catch (error) {
+      showStatus(error.message, true);
+    }
+  });
+
+  element("cancel").addEventListener("click", () => {
+    resetForm();
+    showStatus("Edição cancelada.");
+  });
+
+  download.addEventListener("click", () => {
+    const data = JSON.stringify({ schema, records: orderedRecords() }, null, 2) + "\n";
+    const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+    const link = make("a");
+    link.href = url;
+    link.download = "adipolab-c0-" + today() + ".json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showStatus("Download do registro iniciado.");
+  });
+
+  element("open").addEventListener("click", () => localFile.click());
+  localFile.addEventListener("change", async () => {
+    const file = localFile.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 4000000) throw new Error("O arquivo excede o tamanho aceito para este registro.");
+      let input;
+      try {
+        input = JSON.parse(await file.text());
+      } catch {
+        throw new Error("Escolha um arquivo JSON exportado pelo C0.");
+      }
+      if (!input || input.schema !== schema || !Array.isArray(input.records)) {
+        throw new Error("Escolha um arquivo JSON exportado pelo C0.");
+      }
+      const checked = new Map();
+      for (const raw of input.records) {
+        const row = validateRecord(raw);
+        if (!row || checked.has(row.date)) throw new Error("O arquivo tem uma sessão inválida ou repetida.");
+        const existing = records.get(row.date);
+        if (existing && JSON.stringify(existing) !== JSON.stringify(row)) {
+          throw new Error("Há duas versões da sessão de " + displayDate(row.date) + ". Confira qual arquivo quer usar.");
+        }
+        checked.set(row.date, row);
+      }
+      for (const [key, row] of checked) records.set(key, row);
+      render();
+      showStatus("Registro aberto. " + records.size + " sessão(ões) nesta aba.");
+    } catch (error) {
+      showStatus(error.message, true);
+    } finally {
+      localFile.value = "";
+    }
+  });
+
+  resetForm();
+  render();
+})();
+</script>
+</body>
+</html>
