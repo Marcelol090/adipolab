@@ -111,6 +111,16 @@
       "name": "audit-fill",
       "source": "assets/fill/shield-warning-fill.svg",
       "git_blob": "d87586ec1dbb761a8e9d5360c227e8a467cd7111"
+    },
+    {
+      "name": "document-fill",
+      "source": "assets/fill/file-text-fill.svg",
+      "git_blob": "4a1e96104afce674295b2c83cef046249d78599b"
+    },
+    {
+      "name": "clipboard",
+      "source": "assets/regular/clipboard-text.svg",
+      "git_blob": "0da38e15bc9421925b064d4c06a89faf43883cd6"
     }
   ]
 }

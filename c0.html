@@ -5,178 +5,327 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s+GK8ae5/JbQmOXag/fqQZ30V6nAigb8uWYDKsnFHDk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/euUlilNjH2PCVqxfAOnwvkSsI/gWj9i6TUO8PMqU7U='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
   <title>AdipoLab · Registro C0</title>
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #fff9f8;
+      --bg: #f6f5f3;
       --paper: #fff;
-      --text: #30233b;
-      --muted: #65546a;
-      --border: #e9dbe6;
-      --accent: #803563;
+      --text: #262131;
+      --muted: #625a6d;
+      --border: #dfd9e5;
+      --input-line: #94869f;
+      --accent: #59418c;
       --on-accent: #fff;
-      --tint: #f4e8fb;
-      --quiet: #f8f3f8;
-      --focus: #743fa3;
-      --error: #992b42;
-      font: 16px/1.5 system-ui, sans-serif;
+      --tint: #eee7fa;
+      --quiet: #f4f1f7;
+      --green: #e7f0e8;
+      --green-ink: #315946;
+      --error: #9f2947;
+      --shadow: 0 1px 2px #2d223908, 0 10px 24px -18px #2d223943;
+      --gap: 16px;
+      --panel-padding: clamp(14px, 2.2vw, 26px);
+      font: 400 16px/1.55 system-ui, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #19151e;
-        --paper: #26202d;
-        --text: #fbf1f8;
-        --muted: #d0c1d1;
-        --border: #544557;
-        --accent: #ffc1db;
-        --on-accent: #35152d;
-        --tint: #392c52;
-        --quiet: #2d2435;
-        --focus: #e3b8ff;
+        --bg: #16141d;
+        --paper: #211e2a;
+        --text: #f9f3fc;
+        --muted: #c8bdcf;
+        --border: #4e435a;
+        --input-line: #91849e;
+        --accent: #d6c4ff;
+        --on-accent: #281938;
+        --tint: #392e4c;
+        --quiet: #292432;
+        --green: #253a30;
+        --green-ink: #c5e5d0;
         --error: #ffafbf;
+        --shadow: none;
       }
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    main { width: min(100% - 28px, 740px); margin: 0 auto; padding: 24px 0 42px; }
-    header { padding: 20px clamp(16px, 5vw, 32px); border-radius: 24px; background: var(--tint); }
-    .brand { font-size: .9rem; font-weight: 750; color: var(--accent); }
-    h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 5px 0; line-height: 1.14; letter-spacing: -.04em; }
-    h2 { font-size: 1.2rem; margin: 0; }
-    p { margin: 6px 0; }
-    .hint, #storage-note, #empty { color: var(--muted); font-size: .9rem; }
-    .panel {
-      margin-top: 14px;
-      padding: clamp(14px, 4vw, 24px);
+    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+    main { width: min(100%, 1152px); margin-inline: auto; padding: 0 clamp(12px, 3vw, 36px) 40px; }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.035em; }
+    h1 { font-size: clamp(1.85rem, 1.5rem + 2vw, 3rem); letter-spacing: -.065em; }
+    h2 { font-size: clamp(1.14rem, 1.05rem + .35vw, 1.42rem); }
+    h3 { font-size: 1rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    [id] { scroll-margin-block-start: 20px; }
+    .bar { min-height: 67px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); }
+    .brand { font-size: 1.65rem; font-weight: 800; letter-spacing: -.072em; line-height: 1; }
+    .brand span { color: var(--accent); }
+    .private-label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: .78rem; font-weight: 650; }
+    .private-label svg { width: 17px; height: 17px; color: var(--accent); }
+    .header-copy { margin: clamp(20px, 3.7vw, 42px) 0 16px; }
+    .header-copy p { color: var(--muted); margin-top: 8px; max-width: 58ch; }
+    .jump-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--gap); }
+    .jump-links a, .form-jump {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 10px;
       background: var(--paper);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      font-size: .82rem;
+      font-weight: 680;
+      text-decoration: none;
+      transition: background 160ms ease, color 160ms ease;
     }
-    .session, .regions, .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .session { margin: 14px 0 12px; }
-    #session-notes { margin-top: 12px; }
-    fieldset { min-width: 0; margin: 0; padding: 8px 10px 10px; border-radius: 12px; border: 1px solid var(--border); }
-    legend { padding: 0 3px; font-size: .9rem; font-weight: 650; }
-    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    label { display: grid; gap: 3px; min-width: 0; font-size: .85rem; }
-    input, select, textarea, button {
-      min-block-size: 44px;
+    .jump-links a { color: var(--text); }
+    .journal-grid { display: grid; gap: var(--gap); align-items: start; }
+    .journal-grid > * { min-width: 0; }
+    .panel { padding: var(--panel-padding); background: var(--paper); border: 1px solid var(--border); border-radius: 20px; }
+    .vault-panel, #session-panel { box-shadow: var(--shadow); }
+    .panel-heading { display: flex; align-items: center; gap: 10px; }
+    .panel-icon { width: 36px; height: 36px; display: grid; place-items: center; flex: none; background: var(--tint); color: var(--accent); border-radius: 10px; }
+    .panel-icon svg { width: 21px; height: 21px; }
+    .hint, #storage-note, #empty, #compare-range { color: var(--muted); font-size: .875rem; }
+    .hint, #storage-note, #empty { margin-top: 8px; }
+    .measure-guide { background: var(--green); color: var(--green-ink); border-color: transparent; }
+    .measure-guide .panel-icon { background: var(--paper); color: inherit; }
+    .measure-guide ol { margin: 12px 0 6px; padding-inline-start: 21px; font-size: .89rem; }
+    .measure-guide li + li { margin-top: 6px; }
+    .measure-guide a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 670; font-size: .85rem; }
+    .session, .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; }
+    .session { margin-top: 14px; }
+    .measurement-groups { display: grid; gap: 7px; margin-top: 15px; }
+    .measurement-group { border: 1px solid var(--border); border-radius: 12px; }
+    .measurement-group summary {
+      position: relative;
+      display: grid;
+      align-content: center;
+      min-height: 46px;
+      padding: 8px 28px 8px 11px;
+      border-radius: 11px;
+      cursor: pointer;
+      list-style: none;
+      font-size: .87rem;
+      font-weight: 700;
+    }
+    .measurement-group summary::-webkit-details-marker { display: none; }
+    .measurement-group summary::after {
+      content: "";
+      position: absolute;
+      inset: calc(50% - 4px) 13px auto auto;
+      width: 8px;
+      height: 8px;
+      border-right: 1.6px solid var(--accent);
+      border-bottom: 1.6px solid var(--accent);
+      transform: rotate(-45deg);
+      transition: transform 160ms ease;
+    }
+    .measurement-group[open] > summary { background: var(--quiet); }
+    .measurement-group[open] > summary::after { transform: rotate(45deg); }
+    .regions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 8px;
+      padding: 8px;
+    }
+    fieldset { min-width: 0; margin: 0; padding: 10px; border: 1px solid var(--border); border-radius: 12px; }
+    legend { padding: 0 4px; font-size: .85rem; font-weight: 690; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    label { display: grid; gap: 5px; min-width: 0; font-size: .85rem; font-weight: 640; }
+    .pair label { color: var(--muted); font-size: .75rem; font-weight: 500; }
+    input, select, textarea, button, .file-display {
+      min-height: 44px;
       max-width: 100%;
-      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border: 1px solid var(--input-line);
       border-radius: 10px;
-      padding: 7px 10px;
-      background: var(--quiet);
+      background: var(--paper);
       color: var(--text);
       font: inherit;
     }
-    input, select, textarea { width: 100%; min-width: 0; font-size: 1rem; }
-    textarea { min-block-size: 74px; resize: vertical; }
-    input[type="file"] { font-size: .875rem; }
-    input[type="file"]::file-selector-button { max-width: 100%; }
-    button { font-weight: 650; cursor: pointer; }
-    button[type="submit"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-    button:disabled { opacity: .55; cursor: default; }
-    button:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--accent); }
-    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
-    #status, #vault-status { margin: 10px 0 0; color: var(--accent); }
+    :is(input, select, textarea) { width: 100%; min-width: 0; font-size: 1rem; }
+    textarea { min-height: 91px; resize: vertical; }
+    textarea::placeholder { color: var(--muted); opacity: 1; font-size: .86rem; }
+    .vault-file { position: relative; align-content: start; }
+    .vault-file #local-file { position: absolute; inset: 26px 0 0; opacity: 0; cursor: pointer; }
+    .vault-file:focus-within .file-display { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .file-display { display: flex; gap: 8px; align-items: center; font-size: .85rem; color: var(--muted); }
+    .file-display svg { width: 18px; height: 18px; flex: none; color: var(--accent); }
+    .file-display span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+    button { border-color: var(--border); font-size: .85rem; font-weight: 700; cursor: pointer; transition: background 160ms ease, transform 120ms ease; }
+    button[type="submit"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+    button:disabled { opacity: .53; cursor: default; }
+    button:not(:disabled):active { transform: translateY(1px); }
+    #status, #vault-status { margin-top: 10px; color: var(--accent); font-size: .875rem; overflow-wrap: anywhere; }
+    #status:empty, #vault-status:empty { margin: 0; }
     #status[data-error="true"], #vault-status[data-error="true"] { color: var(--error); }
-    details.record { border-top: 1px solid var(--border); margin-top: 8px; }
-    details.record summary { padding: 9px 0; cursor: pointer; font-weight: 650; }
-    .panel a, header a { color: var(--accent); text-underline-offset: .16em; }
+    #vault-form .hint { font-size: .78rem; }
+    .form-jump { margin-top: 10px; background: var(--tint); }
+    #session-notes { margin-top: 16px; padding: 12px; background: var(--quiet); }
+    #session-notes .hint { margin: 0 0 10px; }
     .attachments { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
     .attachments button { text-align: start; overflow-wrap: anywhere; }
-    dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 10px; margin: 6px 0 10px; font-size: .9rem; }
-    dd { margin: 0; font-variant-numeric: tabular-nums; }
+    #baseline-values, #comparison-values { display: grid; gap: 8px; margin-top: 12px; }
+    #baseline-values { grid-template-columns: repeat(auto-fit, minmax(min(100%, 124px), 1fr)); }
+    #baseline-values > div { display: grid; align-content: start; gap: 4px; padding: 8px 10px; border-radius: 10px; background: var(--quiet); }
+    #baseline-values dt, #comparison-values dt { color: var(--muted); font-size: .76rem; }
+    #baseline-values dd { font-size: 1.05rem; font-weight: 700; }
+    dd { font-variant-numeric: tabular-nums; }
+    #comparison { margin-top: 14px; padding: 12px; border-radius: 13px; background: var(--quiet); }
+    #compare-range { margin-top: 3px; }
+    #comparison-values > div { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    #comparison-values dd { font-size: .86rem; font-weight: 700; }
+    .record { border-top: 1px solid var(--border); }
+    .record:first-of-type { margin-top: 12px; }
+    .record summary { position: relative; align-content: center; min-height: 46px; padding: 8px 20px 8px 0; font-size: .9rem; font-weight: 700; cursor: pointer; list-style: none; }
+    .record summary::-webkit-details-marker { display: none; }
+    .record summary::after { content: ""; position: absolute; inset: calc(50% - 4px) 6px auto auto; width: 8px; height: 8px; border-right: 1.6px solid var(--accent); border-bottom: 1.6px solid var(--accent); transform: rotate(-45deg); transition: transform 160ms ease; }
+    .record[open] summary::after { transform: rotate(45deg); }
+    .record p, .history dd { color: var(--muted); font-size: .875rem; }
+    .record p { margin-bottom: 10px; }
+    .history dl { display: grid; gap: 4px; margin-bottom: 10px; }
+    .history dt { font-size: .79rem; font-weight: 700; }
+    .history dd + dt { margin-top: 7px; }
     dd.observation { overflow-wrap: anywhere; white-space: pre-wrap; }
-    .history { margin-top: 12px; }
-    @media (max-width: 520px) { .regions, .session, .notes { grid-template-columns: 1fr; } }
+    .history details button { margin-bottom: 10px; }
+    @media (hover: hover) and (pointer: fine) {
+      .measurement-group summary:hover, .jump-links a:hover, .form-jump:hover, .vault-file:hover .file-display, button:not(:disabled):hover { background: var(--tint); color: var(--accent); }
+      button[type="submit"]:not(:disabled):hover { background: color-mix(in srgb, var(--accent), var(--text) 12%); color: var(--on-accent); }
+    }
+    @media (min-width: 720px) {
+      :root { --gap: 22px; }
+      .journal-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .journal-grid > * { grid-column: 1 / -1; }
+      .journal-grid > .vault-panel, .journal-grid > #session-panel { grid-column: span 8; }
+      .journal-grid > .measure-guide, .journal-grid > #history-panel { grid-column: span 4; }
+      .measure-guide { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
+      .measure-guide a { margin-top: auto; }
+    }
+    @media (min-width: 920px) {
+      #baseline-values { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      #history-panel { position: sticky; top: 20px; max-height: calc(100dvh - 40px); overflow: auto; overscroll-behavior: contain; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
 <main>
   <header>
-    <div class="brand">adipolab · C0</div>
-    <h1>Registro de linha de base</h1>
-    <p>Use a mesma fita, o mesmo ponto e, quando possível, o mesmo horário. Retire e reposicione a fita entre as duas leituras.</p>
-    <a href="#research-title">Evidência sobre alimentação, Volufiline e substâncias</a>
+    <div class="bar"><span class="brand">adipolab<span>.</span></span><span class="private-label"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg> Registro privado</span></div>
+    <div class="header-copy">
+      <h1>Registro C0</h1>
+      <p>Acompanhe seus perímetros, sua alimentação e o contexto de cada sessão.</p>
+    </div>
+    <nav class="jump-links" aria-label="Seções do registro">
+      <a href="#vault-title">Arquivo</a><a href="#record-title">Medidas</a><a href="#session-notes">Alimentação e rotina</a><a href="#history-title">Histórico</a><a href="#research-title">Evidências</a>
+    </nav>
   </header>
 
-  <section class="panel" aria-labelledby="vault-title">
-    <h2 id="vault-title">Arquivo protegido</h2>
-    <p id="storage-note">Medidas, observações e anexos são abertos e criptografados neste navegador. Baixe uma cópia antes de fechar a aba e guarde a senha separadamente.</p>
-    <form id="vault-form" autocomplete="off">
-      <div class="session">
-        <label>Arquivo C0 <input id="local-file" type="file" accept=".json,application/json"></label>
-        <label>Senha do arquivo
-          <input id="vault-password" type="password" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false">
-        </label>
-      </div>
-      <div class="actions">
-        <button id="open" type="submit">Abrir arquivo</button>
-        <button id="download" type="button" disabled>Baixar cópia protegida</button>
-        <button id="lock" type="button" disabled>Fechar registro</button>
-      </div>
-    </form>
-    <p id="vault-status" role="status" aria-live="polite"></p>
-  </section>
+  <div class="journal-grid">
+    <section class="panel vault-panel" aria-labelledby="vault-title">
+      <div class="panel-heading"><span class="panel-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg></span><h2 id="vault-title">Arquivo protegido</h2></div>
+      <p id="storage-note">Abra seu arquivo C0 com a senha dele. O diário é processado neste navegador.</p>
+      <form id="vault-form" autocomplete="off">
+        <div class="session">
+          <label class="vault-file"><span>Arquivo C0</span>
+            <span class="file-display" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V88a16,16,0,0,0,16,16v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V104a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM208,192H48V104H208ZM224,88H32V64H224V88ZM96,136a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,136Z"/></svg> <span id="file-name">Escolher arquivo JSON</span></span>
+            <input id="local-file" type="file" accept=".json,application/json">
+          </label>
+          <label>Senha do arquivo
+            <input id="vault-password" type="password" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </label>
+        </div>
+        <div class="actions">
+          <button id="open" type="submit">Abrir arquivo</button>
+          <button id="download" type="button" disabled>Baixar cópia protegida</button>
+          <button id="lock" type="button" disabled>Fechar registro</button>
+        </div>
+        <p class="hint">Para salvar, preencha o campo de senha e baixe uma cópia protegida. Guarde a senha separadamente.</p>
+      </form>
+      <p id="vault-status" role="status" aria-live="polite"></p>
+    </section>
 
-  <section id="baseline" class="panel" aria-labelledby="baseline-title" hidden>
-    <h2 id="baseline-title">Medidas informadas</h2>
-    <p id="baseline-source" class="hint"></p>
-    <dl id="baseline-values"></dl>
-    <p id="baseline-repeat" class="hint" hidden></p>
-  </section>
+    <aside class="panel measure-guide" aria-labelledby="measure-guide-title">
+      <div class="panel-heading"><span class="panel-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/></svg></span><h2 id="measure-guide-title">Como medir</h2></div>
+      <ol>
+        <li>Use a mesma fita, o mesmo ponto e, se possível, o mesmo horário.</li>
+        <li>Retire a fita e recoloque antes da segunda leitura.</li>
+        <li>Registre mudanças de condição, como inchaço ou outro horário.</li>
+      </ol>
+      <a href="#record-title">Começar uma sessão</a>
+    </aside>
 
-  <section id="private-attachments" class="panel" aria-labelledby="attachments-title" hidden>
-    <h2 id="attachments-title">Anexos pessoais</h2>
-    <p class="hint">As fotos e os laudos estão no arquivo protegido. Baixar um anexo cria uma cópia avulsa fora da criptografia do C0.</p>
-    <ul id="attachment-list" class="attachments"></ul>
-  </section>
+    <section id="baseline" class="panel" aria-labelledby="baseline-title" hidden>
+      <h2 id="baseline-title">Medidas informadas</h2>
+      <p id="baseline-source" class="hint"></p>
+      <dl id="baseline-values"></dl>
+      <p id="baseline-repeat" class="hint" hidden></p>
+    </section>
 
-  <section class="panel" aria-labelledby="record-title">
-    <h2 id="record-title">Registrar sessão</h2>
-    <p class="hint">Preencha apenas os pontos medidos. Use a fita horizontal, sem apertar. Marque a altura de cada leitura nas coxas e repita no mesmo nível de cada lado. Registre quadril alto, lateral do quadril, bumbum e maior perímetro do quadril como referências distintas.</p>
-    <form id="session-form" autocomplete="off">
-      <div class="session">
-        <label>Data <input id="date" type="date" required></label>
-        <label>Condições da medição
-          <select id="context">
-            <option value="usual">Habitual</option>
-            <option value="different">Diferente da habitual</option>
-            <option value="unknown">Não registrada</option>
-          </select>
-        </label>
-      </div>
-      <div id="regions" class="regions"></div>
-      <fieldset id="session-notes">
-        <legend>Rotina e tolerabilidade</legend>
-        <p class="hint">Registre o que já faz parte da sua rotina e como você se sentiu. Você também pode salvar uma sessão só com observações.</p>
-        <div id="notes" class="notes"></div>
-      </fieldset>
-      <div class="actions">
-        <button id="save" type="submit">Adicionar sessão</button>
-        <button id="cancel" type="button" hidden>Cancelar edição</button>
-      </div>
-    </form>
-    <p id="status" role="status" aria-live="polite"></p>
-  </section>
+    <section id="private-attachments" class="panel" aria-labelledby="attachments-title" hidden>
+      <h2 id="attachments-title">Anexos pessoais</h2>
+      <p class="hint">As fotos e os laudos estão no arquivo protegido. Baixar um anexo cria uma cópia avulsa fora da criptografia do C0.</p>
+      <ul id="attachment-list" class="attachments"></ul>
+    </section>
 
-  <section class="panel" aria-labelledby="history-title">
-    <h2 id="history-title">Sessões registradas</h2>
-    <p id="empty">Nenhuma sessão nesta aba.</p>
-    <div id="history" class="history"></div>
-  </section>
+    <section id="session-panel" class="panel" aria-labelledby="record-title">
+      <div class="panel-heading"><span class="panel-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/></svg></span><h2 id="record-title">Nova sessão</h2></div>
+      <p class="hint">Use a fita horizontal, sem comprimir. Mantenha quadril alto, lateral, bumbum e maior perímetro em campos distintos. Repita o mesmo nível em cada coxa.</p>
+      <a class="form-jump" href="#session-notes">Ir para alimentação e rotina</a>
+      <form id="session-form" autocomplete="off">
+        <div class="session">
+          <label>Data <input id="date" type="date" required></label>
+          <label>Condições da medição
+            <select id="context">
+              <option value="usual">Habitual</option>
+              <option value="different">Diferente da habitual</option>
+              <option value="unknown">Não registrada</option>
+            </select>
+          </label>
+        </div>
+        <div id="regions" class="measurement-groups" aria-label="Pontos de medição">
+          <details class="measurement-group" open><summary>Quadril e glúteos</summary><div class="regions" id="region-hips"></div></details>
+          <details class="measurement-group"><summary>Coxas</summary><div class="regions" id="region-thighs"></div></details>
+          <details class="measurement-group"><summary>Cintura e tronco</summary><div class="regions" id="region-torso"></div></details>
+          <details class="measurement-group"><summary>Peso e altura</summary><div class="regions" id="region-basics"></div></details>
+        </div>
+        <fieldset id="session-notes">
+          <legend>Alimentação e rotina</legend>
+          <p class="hint" id="food-hint">Anote o que consumiu, com horários e porções aproximadas. Inclua bebidas, apetite e desconfortos que queira discutir. A sessão também pode conter só observações.</p>
+          <div id="notes" class="notes"></div>
+        </fieldset>
+        <div class="actions">
+          <button id="save" type="submit">Adicionar sessão</button>
+          <button id="cancel" type="button" hidden>Cancelar edição</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="history-panel" class="panel" aria-labelledby="history-title">
+      <div class="panel-heading"><span class="panel-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg></span><h2 id="history-title">Histórico</h2></div>
+      <p id="empty">As sessões adicionadas nesta aba aparecerão aqui.</p>
+      <section id="comparison" aria-labelledby="comparison-title" hidden>
+        <h3 id="comparison-title">Variação de perímetros</h3>
+        <p id="compare-range"></p>
+        <dl id="comparison-values"></dl>
+        <p class="hint">Diferença entre médias de duas leituras por ponto. O erro de medição e a contribuição de cada tecido continuam indeterminados.</p>
+      </section>
+      <div id="history" class="history"></div>
+    </section>
 
   <section class="panel" aria-labelledby="research-title">
     <h2 id="research-title">Evidência para o C0</h2>
     <p class="hint">O C0 documenta linha de base e rotina. A evidência disponível é insuficiente para indicar um esquema pessoal de ganho seletivo de gordura.</p>
     <details class="record">
       <summary>Alimentação</summary>
+      <p>O PREVENTOMICS estudou planos personalizados para perda de peso. Para o C0, o registro do que já se consome ajuda a revisar adequação, tolerância e contexto das medidas. <a href="https://pubmed.ncbi.nlm.nih.gov/35839545/" target="_blank" rel="noopener noreferrer">PREVENTOMICS</a> · <a href="https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf" target="_blank" rel="noopener noreferrer">Guia Alimentar brasileiro</a></p>
       <p>O aumento de ingestão estudado expandiu depósitos abdominais e da parte inferior do corpo. O LIPOGAIN também demonstrou que dietas com composição diferente podem produzir efeitos distintos sobre gordura visceral e hepática. Falta demonstrar uma estratégia alimentar que dirija o ganho para os depósitos glúteo e femoral de forma segura e persistente. <a href="https://pubmed.ncbi.nlm.nih.gov/20921416/" target="_blank" rel="noopener noreferrer">Estudo de distribuição</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24550191/" target="_blank" rel="noopener noreferrer">LIPOGAIN</a></p>
     </details>
     <details class="record">
@@ -201,6 +350,7 @@
       <p>Perímetros servem para acompanhar o contorno. Atribuir mudanças a gordura, fluido ou músculo exige medidas validadas para cada compartimento. Os anexos servem como registro pessoal e não são analisados pelo C0. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10185105/" target="_blank" rel="noopener noreferrer">Estudo regional por ressonância</a></p>
     </details>
   </section>
+  </div>
 </main>
 <script>
 (() => {
@@ -235,6 +385,12 @@
     ["rightThigh", "Coxa direita · nível sem registro", "cm", true]
   ];
   const siteByKey = new Map(sites.map(site => [site[0], site]));
+  const regions = {
+    hips: ["highHip", "lateralHip", "buttocks", "hip"],
+    thighs: ["upperThighRight", "upperThighLeft", "midThighRight", "midThighLeft", "leftThigh", "rightThigh"],
+    torso: ["chest", "underbust", "waist"],
+    basics: ["weight", "height"]
+  };
   const notes = [
     ["food", "Alimentação habitual"],
     ["medication", "Medicamentos e suplementos em uso"],
@@ -248,6 +404,12 @@
   const context = element("context");
   const localFile = element("local-file");
   const password = element("vault-password");
+
+  function syncFileName() {
+    element("file-name").textContent = localFile.files[0]?.name ?? "Escolher arquivo JSON";
+  }
+
+  localFile.addEventListener("change", syncFileName);
   const fields = new Map();
   const noteFields = new Map();
   const records = new Map();
@@ -307,13 +469,18 @@
     });
     fields.set(key, { group, inputs });
     group.append(pair);
-    element("regions").append(group);
+    const region = Object.keys(regions).find(name => regions[name].includes(key));
+    element("region-" + region).append(group);
   }
 
   for (const [key, name] of notes) {
     const label = make("label", name);
     const input = make("textarea");
     input.id = "note-" + key;
+    if (key === "food") {
+      input.setAttribute("aria-describedby", "food-hint");
+      input.placeholder = "Horário, alimentos, porções e bebidas";
+    }
     input.maxLength = noteLimit;
     noteFields.set(key, input);
     label.append(input);
@@ -379,13 +546,20 @@
   function readSession() {
     const measurements = {};
     for (const [key, name, unit] of sites) {
-      const raw = fields.get(key).inputs.map(input => input.value.trim());
+      const { group, inputs } = fields.get(key);
+      const raw = inputs.map(input => input.value.trim());
       if (raw.every(value => value === "")) continue;
-      if (!raw.every(value => /^\d{1,3}(?:[.,]\d{1,2})?$/.test(value))) {
+      const invalid = raw.findIndex(value => !/^\d{1,3}(?:[.,]\d{1,2})?$/.test(value));
+      if (invalid !== -1) {
+        group.closest("details").open = true;
+        inputs[invalid].focus();
         throw new Error("Preencha as duas leituras de " + name.toLowerCase() + " (" + unit + ").");
       }
       const pair = raw.map(value => Number(value.replace(",", ".")));
-      if (!pair.every(value => validReading(value, unit))) {
+      const invalidReading = pair.findIndex(value => !validReading(value, unit));
+      if (invalidReading !== -1) {
+        group.closest("details").open = true;
+        inputs[invalidReading].focus();
         throw new Error("Confira as duas leituras de " + name.toLowerCase() + ".");
       }
       measurements[key] = pair;
@@ -415,6 +589,7 @@
       const { group, inputs } = fields.get(key);
       const pair = row.sites[key];
       group.hidden = Boolean(legacy && !pair);
+      if (pair) group.closest("details").open = true;
       inputs.forEach((input, i) => { input.value = pair?.[i] ?? ""; });
     }
     for (const [key, input] of noteFields) input.value = row.observations[key] ?? "";
@@ -430,6 +605,30 @@
     return Array.from(records.values()).sort((a, b) => b.date.localeCompare(a.date));
   }
 
+  function renderComparison(rows) {
+    const comparison = element("comparison");
+    const values = element("comparison-values");
+    const comparable = rows.filter(row => row.context === "usual" && Object.keys(row.sites).length);
+    const [latest, previous] = comparable;
+    values.replaceChildren();
+    comparison.hidden = true;
+    if (!previous) return;
+
+    const changeFormat = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2, signDisplay: "exceptZero" });
+    for (const [key, name, unit, legacy] of sites) {
+      const a = previous.sites[key];
+      const b = latest.sites[key];
+      if (unit !== "cm" || legacy || !a || !b) continue;
+      const difference = (b[0] + b[1] - a[0] - a[1]) / 2;
+      const measure = make("div");
+      measure.append(make("dt", name), make("dd", changeFormat.format(difference) + " cm"));
+      values.append(measure);
+    }
+    if (!values.childElementCount) return;
+    element("compare-range").textContent = displayDate(previous.date) + " a " + displayDate(latest.date);
+    comparison.hidden = false;
+  }
+
   function render() {
     element("baseline").hidden = !baseline;
     const values = element("baseline-values");
@@ -443,7 +642,9 @@
     if (baseline) {
       for (const [key, name, unit] of sites) {
         if (Object.hasOwn(baseline.values, key)) {
-          values.append(make("dt", name), make("dd", number.format(baseline.values[key]) + " " + unit));
+          const measure = make("div");
+          measure.append(make("dt", name), make("dd", number.format(baseline.values[key]) + " " + unit));
+          values.append(measure);
         }
       }
     }
@@ -463,6 +664,7 @@
     }
 
     const rows = orderedRecords();
+    renderComparison(rows);
     const history = element("history");
     history.replaceChildren();
     element("empty").hidden = rows.length > 0;
@@ -670,6 +872,7 @@
         throw new Error("Escolha um arquivo exportado pelo C0.");
       }
       localFile.value = "";
+      syncFileName();
       password.value = "";
     });
   });
@@ -707,6 +910,7 @@
     attachments.clear();
     dirty = false;
     element("vault-form").reset();
+    syncFileName();
     resetForm();
     render();
     feedback("status", "");

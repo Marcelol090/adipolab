@@ -128,6 +128,7 @@ def check_c0(browser, url, width, scheme, offline=False):
     page.locator("#save").click()
     expect(page.locator("#status")).to_contain_text("duas leituras")
     page.locator("#hip-2").fill("60.75")
+    page.get_by_text("Coxas", exact=True).click()
     page.locator("#midThighRight-1").fill("51,6")
     page.locator("#midThighRight-2").fill("52")
     page.locator("#save").click()
@@ -137,6 +138,13 @@ def check_c0(browser, url, width, scheme, offline=False):
     page.locator("#hip-2").fill("60,50")
     page.get_by_role("button", name="Salvar correção").click()
     expect(page.locator("#history")).to_contain_text("diferença de 0,25 cm")
+    expect(page.locator("#comparison")).to_be_hidden()
+    page.locator("#date").fill("2000-03-02")
+    page.locator("#hip-1").fill("61,50")
+    page.locator("#hip-2").fill("61,75")
+    page.locator("#save").click()
+    expect(page.locator("#compare-range")).to_have_text("29/02/2000 a 02/03/2000")
+    expect(page.locator("#comparison-values")).to_contain_text("+1,25 cm")
     page.locator("#download").click()
     expect(vault_status).to_contain_text("pelo menos 16")
     password.fill(phrase)
@@ -170,6 +178,7 @@ def check_c0(browser, url, width, scheme, offline=False):
     expect(page.locator("#history")).to_contain_text("Diário fictício")
     expect(page.locator("#baseline-values dd")).to_have_count(12)
     expect(attachment_button).to_be_visible()
+    expect(page.locator("#comparison-values")).to_contain_text("+1,25 cm")
     if not offline:
         old = {"schema": "adipolab.c0.v1", "records": [
             {"date": "2000-02-29", "context": "usual", "sites": {"hip": [64, 60.5]}}
@@ -181,6 +190,8 @@ def check_c0(browser, url, width, scheme, offline=False):
         choose("registro-v1.json", json.dumps(old).encode())
         expect(vault_status).to_contain_text("texto legível")
         expect(page.locator("#history")).to_contain_text("Coxa esquerda · nível sem registro")
+        expect(page.locator("#comparison")).to_be_hidden()
+        page.locator("#history summary").get_by_text("01/03/2000", exact=True).click()
         page.get_by_role("button", name="Editar sessão de 01/03/2000").click()
         expect(page.locator("#leftThigh-1")).to_have_value("53")
         page.locator("#cancel").click()
@@ -189,6 +200,7 @@ def check_c0(browser, url, width, scheme, offline=False):
         assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0")
     page.locator("#lock").click()
     expect(page.locator("#history")).to_be_empty()
+    expect(page.locator("#comparison")).to_be_hidden()
     expect(page.locator("#baseline")).to_be_hidden()
     expect(page.locator("#private-attachments")).to_be_hidden()
     expect(page.locator("#attachment-list")).to_be_empty()
@@ -220,19 +232,21 @@ try:
                 columns=page.locator(".overview-bento").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(/ +/).length")
                 assert columns==(4 if width<680 else 12),(width,columns)
                 if width>=680:
-                    main=page.locator(".snapshot-feature").bounding_box()
+                    main=page.locator(".cycle-feature").bounding_box()
                     cards=page.locator(".editorial-grid").bounding_box()
                     assert main["x"]+main["width"]<cards["x"],(main,cards)
                 else:
-                    main=page.locator(".snapshot-feature").bounding_box()
+                    main=page.locator(".cycle-feature").bounding_box()
                     cards=page.locator(".editorial-grid").bounding_box()
                     assert main["y"]+main["height"]<cards["y"],(main,cards)
-                expect(page.locator(".snapshot-action")).to_have_attribute("href","./evidence.html")
+                expect(page.locator(".cycle-feature .action")).to_have_attribute("href","#history")
+                expect(page.locator(".editorial-card").first).to_have_attribute("href","./c0.html")
+                expect(page.locator("#neon-title")).to_contain_text("29 nov 2026")
                 expect(page.locator(".snapshot-main strong")).to_have_text("1.409")
-                assert page.locator(".snapshot-action").bounding_box()["y"]+44 < 680, (width,scheme)
+                assert page.locator(".cycle-feature .action").bounding_box()["y"]+44 < 590, (width,scheme)
                 assert page.locator(".editorial-grid").bounding_box()["y"] < 700,(width,scheme)
-                assert page.locator(".editorial-grid").evaluate("(e)=>getComputedStyle(e).gap")==("8px" if width<351 else "12px" if width<680 else "16px")
-                expect(page.locator(".snapshot-feature")).to_have_css("border-radius","26px")
+                assert page.locator(".editorial-grid").evaluate("(e)=>getComputedStyle(e).gap")==("12px" if width<680 else "24px")
+                expect(page.locator(".cycle-feature")).to_have_css("border-radius","26px")
                 expect(page.locator(".editorial-card").first).to_have_css("border-radius","20px")
                 if scheme=="light":
                     assert page.locator(".editorial-card").first.evaluate("(e)=>getComputedStyle(e).boxShadow")!="none"
@@ -248,7 +262,7 @@ try:
                     assert glyph.evaluate("(i)=>getComputedStyle(i).maskImage.includes('phosphor/')")
                     assert glyph.bounding_box()["width"]==24
                 assert page.locator(".nav img").count()==0
-                for fg,bg in (("ink","bg"),("ink","paper"),("muted","bg"),("muted","paper"),("brand","paper"),("brand","bg"),("brand","active"),("muted","nav-bg"),("rose-ink","rose"),("lilac-ink","lilac"),("mint-ink","mint"),("peach-ink","peach"),("warn","warnbg")):
+                for fg,bg in (("ink","bg"),("ink","paper"),("muted","bg"),("muted","paper"),("brand","paper"),("brand","bg"),("brand","active"),("mint-ink","mint"),("warn","warnbg"),("app-hero-text","app-hero"),("app-hero-muted","app-hero")):
                     vals=page.evaluate("([a,b])=>[a,b].map(k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim())",[fg,bg])
                     assert contrast(*vals)>=4.5,(scheme,fg,bg,contrast(*vals))
                 for tab in ("overview","history","interpretation","audit"):
@@ -270,6 +284,7 @@ try:
                 expect(page.locator("#history-title")).to_be_focused()
                 assert page.evaluate("location.hash")=="#history"
                 expect(page.locator("[data-cycle]")).to_have_count(10)
+                subjects = set()
                 for n in range(10):
                     b=page.locator(f'[data-cycle="{n}"]')
                     b.click()
@@ -277,7 +292,9 @@ try:
                     expect(page.locator('[data-cycle][aria-pressed="true"]')).to_have_count(1)
                     expect(page.locator("#record-cycle")).to_have_text(f"C{n}")
                     expect(page.locator("#cycle-number")).to_have_text(f"C{n}")
-                    expect(page.locator("#selected-archive")).to_have_attribute("src",f"./assets/adipolab-v4/04-cycle-identifiers/cycle-c{n}-archive.svg")
+                    subjects.add(page.locator("#cycle-title").inner_text())
+                    assert page.locator("#cycle-criterion").inner_text()
+                    assert page.locator("#cycle-source").get_attribute("href").startswith("./evidence.html#")
                     assert b.bounding_box()["height"]>=44
                     link = page.locator("#c0-record-link")
                     if n == 0:
@@ -285,11 +302,12 @@ try:
                         expect(link.locator("a")).to_have_attribute("href", "./c0.html")
                     else:
                         expect(link).to_be_hidden()
+                assert len(subjects) == 10
                 page.locator('.nav a[href="#interpretation"]').click()
                 expect(page.locator("#interpretation")).to_be_visible()
                 expect(page.locator(".topic-list a")).to_have_count(3)
-                page.locator("details summary").first.click()
-                expect(page.locator("details").first).to_have_attribute("open","")
+                page.locator("#interpretation details summary").first.click()
+                expect(page.locator("#interpretation details").first).to_have_attribute("open","")
                 page.go_back()
                 expect(page.locator("#history")).to_be_visible()
                 expect(page.locator("#record-cycle")).to_have_text("C9")
@@ -301,7 +319,7 @@ try:
                 assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
                 assert not errors and not external and not failed,(errors,external,failed)
                 c.close()
-                print(f"PASS four screens, contrast tokens, illustrations, navigation and privacy: {width}px {scheme}")
+                print(f"PASS four screens, Bento geometry, contrast, navigation and privacy: {width}px {scheme}")
         check_c0(browser, base + "/c0.html", 320, "light")
         check_c0(browser, base + "/c0.html", 1440, "dark")
         check_c0(browser, (root / "c0.html").as_uri(), 390, "light", offline=True)

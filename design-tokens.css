@@ -8,3 +8,65 @@
 @media(max-width:350px){:root{--ds-page-gutter:12px;--ds-card-gap:8px;--ds-card-padding:12px}}
 @media(min-width:680px){:root{--ds-page-gutter:28px;--ds-card-gap:16px;--ds-card-padding:20px}}
 @media(prefers-color-scheme:dark){:root{--ds-elevation-card:none;--ds-elevation-floating:0 2px 8px #0003,0 12px 32px #0005}}
+
+@font-face {
+  font-family: Manrope;
+  src: url("./assets/fonts/manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --app-font: Manrope, system-ui, sans-serif;
+  --app-bg: #f6f5f3;
+  --app-surface: #fff;
+  --app-subtle: #f4f1f7;
+  --app-text: #262131;
+  --app-muted: #625a6d;
+  --app-line: #dfd9e5;
+  --app-input-line: #94869f;
+  --app-accent: #59418c;
+  --app-on-accent: #fff;
+  --app-active: #eee7fa;
+  --app-hero: #2d2239;
+  --app-hero-text: #fff8ff;
+  --app-hero-muted: #e4d6e8;
+  --app-green: #e7f0e8;
+  --app-green-ink: #315946;
+  --app-warn: #f7ede3;
+  --app-warn-ink: #754a29;
+  --app-display: clamp(2rem, 1.55rem + 2vw, 3rem);
+  --app-panel-padding: clamp(1rem, .8rem + 1vw, 1.75rem);
+  --app-radius: 20px;
+  --app-gap: 16px;
+  --app-edge: clamp(12px, 2.8vw, 40px);
+  --app-elevation: 0 1px 2px #2d223908, 0 10px 24px -18px #2d223943;
+  --app-overlay: 0 2px 6px #2d223910, 0 18px 44px -20px #2d223945;
+}
+
+@media (min-width: 680px) {
+  :root { --app-gap: 24px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-bg: #16141d;
+    --app-surface: #211e2a;
+    --app-subtle: #292432;
+    --app-text: #f9f3fc;
+    --app-muted: #c8bdcf;
+    --app-line: #4e435a;
+    --app-input-line: #91849e;
+    --app-accent: #d6c4ff;
+    --app-on-accent: #281938;
+    --app-active: #392e4c;
+    --app-hero: #30243c;
+    --app-green: #253a30;
+    --app-green-ink: #c5e5d0;
+    --app-warn: #3d2c25;
+    --app-warn-ink: #f7d0ae;
+    --app-elevation: none;
+    --app-overlay: 0 12px 36px #0005;
+  }
+}

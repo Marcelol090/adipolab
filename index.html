@@ -1,14 +1,83 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F4F5F7"><title>AdipoLab · Acesso privado</title><link rel="stylesheet" href="./design-tokens.css"><link rel="stylesheet" href="./phosphor-icons.css"><link rel="stylesheet" href="./access-workspace.css"></head><body class="access-workspace"><main><div class="brand"><span>adipolab<span class="brand-dot">.</span></span><span class="header-symbol ui-glyph glyph-lock" aria-hidden="true"></span></div><div class="eyebrow">Área privada · v12</div><h1>Acesso privado</h1><p>O aplicativo está criptografado. Informe sua chave privada para acessar.</p><form id="unlock"><label for="key">Chave de acesso</label><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required><button id="go" type="submit">Desbloquear aplicativo</button><p id="status" role="status" aria-live="polite"></p></form><small>A chave não é enviada ao servidor nem armazenada pelo desbloqueador. Após desbloquear, os registros podem ficar armazenados localmente. Use um aparelho pessoal, HTTPS e um navegador atualizado.</small><div class="entry-section-title">Área de pesquisa</div><nav class="entry-links" aria-label="Área documental"><a href="./cycle-review.html"><span class="header-symbol ui-glyph glyph-calendar" aria-hidden="true"></span><span><strong>Revisão dos ciclos</strong><small>Caderno científico</small></span><span class="ui-glyph glyph-chevron-right entry-arrow" aria-hidden="true"></span></a><a href="./evidence.html"><span class="header-symbol ui-glyph glyph-library" aria-hidden="true"></span><span><strong>Evidências científicas</strong><small>Auditoria e limitações</small></span><span class="ui-glyph glyph-chevron-right entry-arrow" aria-hidden="true"></span></a></nav><p class="design-library-entry"><a href="./design-library.html">Biblioteca visual</a></p></main>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5f3">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16141d">
+  <title>AdipoLab · Acesso privado</title>
+  <link rel="stylesheet" href="./design-tokens.css">
+  <link rel="stylesheet" href="./phosphor-icons.css">
+  <link rel="stylesheet" href="./access-workspace.css">
+</head>
+<body class="access-workspace">
+<main class="access-shell">
+  <div class="access-content">
+    <div class="brand"><span>adipolab<span class="brand-dot">.</span></span><span class="header-symbol ui-glyph glyph-lock" aria-hidden="true"></span></div>
+    <div class="access-heading"><h1>Acesso privado</h1><p>Informe a chave do aplicativo para abrir sua sessão neste navegador.</p></div>
+    <form id="unlock">
+      <label for="key">Chave de acesso</label>
+      <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button id="go" type="submit">Desbloquear aplicativo</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <small class="access-hint">O desbloqueio acontece neste aparelho. Após abrir, o aplicativo pode guardar registros no navegador.</small>
+    <a class="entry-c0-link" href="./c0.html"><span class="ui-glyph glyph-clipboard" aria-hidden="true"></span>Abrir Registro C0</a>
+    <section class="entry-research" aria-labelledby="entry-research-title">
+      <h2 class="entry-section-title" id="entry-research-title">Pesquisa</h2>
+      <nav class="entry-links" aria-label="Área documental">
+        <a href="./cycle-review.html">
+          <span class="entry-glyph-well"><span class="header-symbol ui-glyph glyph-calendar" aria-hidden="true"></span></span>
+          <span><strong>Caderno de pesquisa</strong><small>Ciclos 0 a 9</small></span>
+          <span class="ui-glyph glyph-chevron-right entry-arrow" aria-hidden="true"></span>
+        </a>
+        <a href="./evidence.html">
+          <span class="entry-glyph-well"><span class="header-symbol ui-glyph glyph-library" aria-hidden="true"></span></span>
+          <span><strong>Evidências científicas</strong><small>Estudos, métodos e limites</small></span>
+          <span class="ui-glyph glyph-chevron-right entry-arrow" aria-hidden="true"></span>
+        </a>
+      </nav>
+      <p class="design-library-entry"><a href="./design-library.html">Biblioteca visual</a></p>
+    </section>
+  </div>
+  <div class="entry-cover" aria-hidden="true">
+    <img src="./assets/editorial/medida.webp" width="920" height="614" alt="">
+  </div>
+</main>
+<template id="private-notice-template">
+  <aside id="adipolab-evidence-notice" role="note" aria-label="Privacidade e limitações científicas">
+    <div class="notice-layout">
+      <div class="notice-session">
+        <span class="notice-session-label"><span class="notice-lock" aria-hidden="true"></span> Área privada</span>
+        <a class="notice-c0" href="/c0.html" target="_blank" rel="noopener noreferrer">Registro C0</a>
+        <a class="notice-return" href="/index.html" aria-label="Voltar à tela de acesso">Voltar ao acesso</a>
+      </div>
+      <div class="evidence-notice-heading">
+        <span class="evidence-notice-icon" aria-hidden="true"></span>
+        <div><strong>Pesquisa exploratória sem validação clínica</strong><p>Simulações não comprovam eficácia nem segurança dos nove ciclos.</p></div>
+      </div>
+      <div class="evidence-notice-links">
+        <a href="/evidence.html" target="_blank" rel="noopener noreferrer"><span class="notice-action-icon notice-evidence" aria-hidden="true"></span><span class="notice-action-text"><strong>Evidências</strong><small>Fontes e limitações</small></span></a>
+        <a href="/cycle-review.html" target="_blank" rel="noopener noreferrer"><span class="notice-action-icon notice-library" aria-hidden="true"></span><span class="notice-action-text"><strong>Ciclos</strong><small>Perguntas e critérios</small></span></a>
+      </div>
+    </div>
+  </aside>
+</template>
 <template id="private-c0-review-template">
   <section id="adipolab-c0-review" aria-labelledby="private-c0-title">
     <div class="review-inner">
-      <h2 id="private-c0-title">C0 · Alimentação, Volufiline e substâncias</h2>
+      <div class="review-heading">
+        <h2 id="private-c0-title">C0 · Alimentação, Volufiline e substâncias</h2>
+        <a class="review-cta" href="/c0.html#session-notes" target="_blank" rel="noopener noreferrer">Registrar alimentação e rotina</a>
+      </div>
       <div class="review-topics">
         <details id="private-c0-diet">
-          <summary><strong>Alimentação</strong><span>Os estudos também mediram ganho abdominal</span></summary>
+          <summary><strong>Alimentação</strong><span>Distribuição de gordura em estudos humanos</span></summary>
           <div class="review-detail">
             <p>O estudo de aumento de ingestão observou expansão no abdômen e na parte inferior do corpo. O LIPOGAIN mediu efeitos distintos sobre fígado e gordura visceral conforme a composição da dieta. Esses resultados deixam em aberto como obter ganho seletivo glúteo ou femoral.</p>
+            <p>No diário C0, registre horários, porções aproximadas, bebidas, apetite e tolerabilidade junto ao contexto de cada sessão.</p>
             <p><a href="https://pubmed.ncbi.nlm.nih.gov/20921416/" target="_blank" rel="noopener noreferrer">Estudo de distribuição</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24550191/" target="_blank" rel="noopener noreferrer">LIPOGAIN</a></p>
           </div>
         </details>
@@ -744,5 +813,39 @@ const encrypted=[
 "IyQzMCbVHbbpt1JAFpfSq3A/UV147HosTkQ2L2rnJVwY3EVGGB0PGGT2568yKsPFX62XgHJUn0s7tPlw+495edGvyKG+j8eSe8a8U/UJMG7TXedyxoL63TKJOzH8JDt15hZ2mSDkv3H3PjIWuykZKP5S0wlVkYREo3grzab7d3LRagU9X7hoIr779K509BC7JoYq5Nu9P/hs+KkHTyOobtkSnSzqcCB2qsiA31+kVEv83bVhxmDF7ClfOHthXnW1yVlvL9Z6F7cQJ7m5D1lHEteqXan4aUzDlPqSpTvZi++2j5Ur7sPqkqeELIoac6B634C6Eyecqo52NXfVS/vXcUgYBRQQkdXE/GUrrwipuCPPi6Xd6CJ/hrf0D/J3zsf4v1SDOjsHY6LvLsA+O4/wNLRk180PK9SYkg=="
 ].join("");
 const iv=Uint8Array.from("4c9e270e4dbb61730c628070".match(/../g),x=>parseInt(x,16));
-document.getElementById("unlock").addEventListener("submit",async function(e){e.preventDefault();const field=document.getElementById("key"),status=document.getElementById("status"),go=document.getElementById("go");const raw=field.value.replace(/[\s\u200B-\u200D\uFEFF]/g,"").toLowerCase();if(!/^[0-9a-fA-F]{64}$/.test(raw)){status.textContent="Informe a chave completa de 64 caracteres.";return;}if(!window.crypto||!crypto.subtle){status.textContent="Este navegador precisa de HTTPS e Web Crypto.";return;}go.disabled=true;status.textContent="Desbloqueando…";try{const bytes=Uint8Array.from(raw.match(/../g),x=>parseInt(x,16));const key=await crypto.subtle.importKey("raw",bytes,{name:"AES-GCM"},false,["decrypt"]);bytes.fill(0);const payload=Uint8Array.from(atob(encrypted),x=>x.charCodeAt(0));const decoded=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,payload);const page=new TextDecoder("utf-8",{fatal:true}).decode(decoded);const review=document.getElementById("private-c0-review-template").innerHTML;field.value="";document.open();document.write(page.replace(/<\/head>/i,'<link rel="stylesheet" href="/aurora.css"><link rel="stylesheet" href="/private-chrome.css"><link rel="stylesheet" href="/evidence-notice.css"></head>').replace(/<body\b[^>]*>/i, tag => tag + '<aside id="adipolab-evidence-notice" role="note" aria-label="Privacidade e limitações científicas"><div class="notice-layout"><div class="notice-session"><span class="notice-session-label"><span class="notice-lock" aria-hidden="true"></span> Área privada</span><a class="notice-c0" href="/c0.html" target="_blank" rel="noopener noreferrer">Registro C0</a><a class="notice-return" href="/index.html" aria-label="Voltar à tela de acesso">Voltar ao acesso<span aria-hidden="true"></span></a></div><div class="evidence-notice-heading"><span class="evidence-notice-icon" aria-hidden="true"></span><div><strong>Pesquisa exploratória — sem validação clínica.</strong><p>Simulações não comprovam eficácia nem segurança dos nove ciclos.</p></div></div><div class="evidence-notice-links"><a href="/evidence.html" target="_blank" rel="noopener noreferrer"><span class="notice-action-icon notice-evidence" aria-hidden="true"></span><span class="notice-action-text"><strong>Evidências</strong><small>Fontes e limitações v190</small></span><span class="notice-chevron" aria-hidden="true"></span></a><a href="/cycle-review.html" target="_blank" rel="noopener noreferrer"><span class="notice-action-icon notice-library" aria-hidden="true"></span><span class="notice-action-text"><strong>Revisão documental</strong><small>Registros e critérios</small></span><span class="notice-chevron" aria-hidden="true"></span></a></div></div></aside>' + review));document.close();}catch(error){status.textContent="Não foi possível desbloquear. Confira a chave e se esta é a versão v12.";go.disabled=false;}});
+document.getElementById("unlock").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const field = document.getElementById("key");
+  const status = document.getElementById("status");
+  const button = document.getElementById("go");
+  const raw = field.value.replace(/[\s\u200B-\u200D\uFEFF]/g, "").toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(raw)) {
+    status.textContent = "Informe a chave completa de 64 caracteres.";
+    return;
+  }
+  if (!window.crypto?.subtle) {
+    status.textContent = "Este navegador precisa de HTTPS e Web Crypto.";
+    return;
+  }
+  button.disabled = true;
+  status.textContent = "Desbloqueando…";
+  try {
+    const bytes = Uint8Array.from(raw.match(/../g), value => parseInt(value, 16));
+    const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["decrypt"]);
+    bytes.fill(0);
+    const payload = Uint8Array.from(atob(encrypted), char => char.charCodeAt(0));
+    const decoded = await crypto.subtle.decrypt({name: "AES-GCM", iv}, key, payload);
+    const markup = new TextDecoder("utf-8", {fatal: true}).decode(decoded);
+    const notice = document.getElementById("private-notice-template").innerHTML;
+    const review = document.getElementById("private-c0-review-template").innerHTML;
+    const styles = '<link rel="stylesheet" href="/aurora.css"><link rel="stylesheet" href="/private-chrome.css"><link rel="stylesheet" href="/evidence-notice.css">';
+    field.value = "";
+    document.open();
+    document.write(markup.replace(/<\/head>/i, styles + "</head>").replace(/<body\b[^>]*>/i, tag => tag + notice + review));
+    document.close();
+  } catch (error) {
+    status.textContent = "Não foi possível desbloquear. Confira a chave e a versão do aplicativo.";
+    button.disabled = false;
+  }
+});
 </script></body></html>

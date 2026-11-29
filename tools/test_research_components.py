@@ -73,9 +73,9 @@ try:
     for card in page.locator(".audit-summary article").all():
      assert card.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
     page.locator('.nav a[href="#history"]').click()
-    expect(page.locator(".cycle-list .glyph-archive")).to_have_count(10)
-    for icon in page.locator(".cycle-list .glyph-archive").all():
-     assert icon.evaluate("(e)=>getComputedStyle(e).maskImage.includes('phosphor/archive.svg')")
+    expect(page.locator(".cycle-list button")).to_have_count(10)
+    expect(page.locator(".cycle-list button[aria-pressed=true]")).to_have_count(1)
+    assert all(button.bounding_box()["height"] >= 44 for button in page.locator(".cycle-list button").all())
     assert not errors,errors
     page.close()
   page=browser.new_page(reduced_motion="reduce")

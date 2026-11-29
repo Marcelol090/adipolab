@@ -1,37 +1,195 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>AdipoLab · Caderno de pesquisa</title><link rel="stylesheet" href="./design-tokens.css"><link rel="stylesheet" href="./phosphor-icons.css"><link rel="stylesheet" href="./research-workspace.css"></head>
-<body class="research-workspace"><a class="skip" href="#overview-title">Ir para conteúdo</a><main>
-<header class="top"><a class="brand" href="#overview">adipolab<span>.</span></a><a class="quiet-link entry-return" href="./index.html">Acesso privado</a><a class="quiet-link" href="./evidence.html">Painel científico <span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></header>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>AdipoLab · Caderno de pesquisa</title>
+  <link rel="stylesheet" href="./design-tokens.css">
+  <link rel="stylesheet" href="./phosphor-icons.css">
+  <link rel="stylesheet" href="./research-workspace.css">
+</head>
+<body class="research-workspace">
+  <a class="skip" href="#overview-title">Ir para conteúdo</a>
+  <div class="workspace">
+    <header class="top">
+      <a class="brand" href="#overview">adipolab<span>.</span></a>
+      <a class="quiet-link entry-return" href="./index.html"><span class="ui-glyph glyph-lock" aria-hidden="true"></span>Acesso privado</a>
+    </header>
+    <nav class="nav research-dock" aria-label="Seções">
+      <a href="#overview" aria-current="page"><span class="nav-symbol ui-glyph glyph-home" aria-hidden="true"></span><span>Início</span></a>
+      <a href="#history"><span class="nav-symbol ui-glyph glyph-calendar" aria-hidden="true"></span><span>Ciclos</span></a>
+      <a href="#interpretation"><span class="nav-symbol ui-glyph glyph-library" aria-hidden="true"></span><span>Biblioteca</span></a>
+      <a href="#audit"><span class="nav-symbol ui-glyph glyph-audit" aria-hidden="true"></span><span>Auditoria</span></a>
+    </nav>
+    <main class="study-content">
+      <section class="screen" id="overview" aria-labelledby="overview-title">
+        <div class="intro">
+          <h1 id="overview-title" tabindex="-1">Caderno de pesquisa</h1>
+          <p>Da primeira medição à revisão das evidências do AdipoLab.</p>
+        </div>
+        <div class="overview-bento">
+          <section class="cycle-feature" aria-labelledby="cycle-feature-title">
+            <div class="cycle-feature-copy">
+              <p class="eyebrow">Linha de base e acompanhamento</p>
+              <h2 id="cycle-feature-title">Ciclos 0 a 9</h2>
+              <p>Veja o que cada ciclo investiga, quais dados existem e o que falta confirmar.</p>
+              <a class="action" href="#history">Explorar os ciclos <span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a>
+            </div>
+            <img class="feature-photo" src="./assets/editorial/medida.webp" width="920" height="614" alt="" fetchpriority="high">
+          </section>
+          <div class="editorial-grid">
+            <a class="editorial-card" href="./c0.html">
+              <span class="icon-tile" aria-hidden="true"><span class="ui-glyph glyph-clipboard"></span></span>
+              <div><h3>Registro C0</h3><p>Medidas, alimentação e rotina em arquivo protegido.</p></div>
+              <span class="icon glyph glyph-chevron-right card-arrow" aria-hidden="true"></span>
+            </a>
+            <a class="editorial-card" href="./evidence.html#nutrition-audit">
+              <span class="icon-tile green" aria-hidden="true"><span class="ui-glyph glyph-microscope"></span></span>
+              <div><h3>Alimentação e substâncias</h3><p>Estudos humanos, Volufiline e limites de aplicação.</p></div>
+              <span class="icon glyph glyph-chevron-right card-arrow" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+        <div class="section-head">
+          <h2>Evidências catalogadas</h2>
+          <a class="inline-link" href="./evidence.html#catalog">Ver fontes <span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a>
+        </div>
+        <div class="catalog-grid">
+          <section class="panel snapshot-feature" aria-labelledby="snapshot-title">
+            <h3 id="snapshot-title">Acervo histórico <span>v190</span></h3>
+            <dl class="snapshot-stats">
+              <div class="snapshot-main"><dt>Referências</dt><dd><strong>1.409</strong></dd></div>
+              <div><dt>Vínculos resolvidos</dt><dd><strong>1.042/1.042</strong></dd></div>
+              <div><dt>Em quarentena</dt><dd><strong>3</strong></dd></div>
+            </dl>
+          </section>
+          <section class="panel snapshot-feature" aria-labelledby="neon-title">
+            <h3 id="neon-title">AdipoLab Evidence <span>Neon · 29 nov 2026</span></h3>
+            <dl class="snapshot-stats">
+              <div><dt>Publicações</dt><dd><strong>28</strong></dd></div>
+              <div><dt>Achados canônicos</dt><dd><strong>38</strong></dd></div>
+              <div><dt>Lacunas</dt><dd><strong>9</strong></dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
 
-<nav class="nav research-dock" aria-label="Seções"><a href="#overview" aria-current="page"><span class="nav-symbol ui-glyph glyph-home" aria-hidden="true"></span><span>Início</span></a><a href="#history"><span class="nav-symbol ui-glyph glyph-calendar" aria-hidden="true"></span><span>Etapas</span></a><a href="#interpretation"><span class="nav-symbol ui-glyph glyph-library" aria-hidden="true"></span><span>Biblioteca</span></a><a href="#audit"><span class="nav-symbol ui-glyph glyph-audit" aria-hidden="true"></span><span>Auditoria</span></a></nav>
-<section class="screen" id="overview" aria-labelledby="overview-title">
-<div class="intro compact-intro"><span class="label">Caderno científico</span><h1 id="overview-title" tabindex="-1">Visão geral</h1><p>Pesquisa exploratória, sem validação clínica.</p></div>
-<div class="overview-bento"><section class="snapshot-feature" aria-labelledby="snapshot-title"><div class="snapshot-heading"><div><span class="label">Arquivo histórico v190</span><h2 id="snapshot-title">Catálogo científico</h2></div><img class="illustration" src="./assets/editorial-v8/archive.svg" width="128" height="128" alt=""></div><div class="snapshot-main"><strong>1.409</strong><span>Referências catalogadas</span></div><div class="snapshot-pair"><div><strong>1.042/1.042</strong><span>Vínculos resolvidos</span></div><div><strong>3</strong><span>Em quarentena</span></div></div><p class="snapshot-note">Cobertura bibliográfica, não eficácia clínica.</p><a class="action snapshot-action" href="./evidence.html">Consultar evidências <span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></section>
-<div class="section-head bento-heading"><h2>Explore a pesquisa</h2></div>
-<div class="editorial-grid"><a class="editorial-card lilac" href="#history"><div class="editorial-art"><img class="illustration" src="./assets/editorial-v8/book.svg" width="128" height="128" alt=""></div><div class="editorial-copy"><h3>Etapas</h3><p>Documentos C0–C9</p><span class="circle-arrow"><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></span></div></a><a class="editorial-card mint" href="#interpretation"><div class="editorial-art"><img class="illustration" src="./assets/editorial-v8/lens.svg" width="128" height="128" alt=""></div><div class="editorial-copy"><h3>Biblioteca</h3><p>Fontes e métodos</p><span class="circle-arrow"><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></span></div></a></div>
-</div><div class="section-head"><h2>Transparência</h2></div><article class="insight-row"><span class="insight-art peach"><img class="illustration" src="./assets/editorial-v8/shield.svg" width="128" height="128" alt=""></span><div><h3>Limites e segurança</h3><p>Não há validação clínica dos nove ciclos nem série individual importada.</p><a class="inline-link" href="#audit">Consultar auditoria <span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></div></article>
-</section>
-<section class="screen" id="history" aria-labelledby="history-title">
-<div class="intro compact-intro"><span class="label">Arquivo documental</span><h1 id="history-title" tabindex="-1">Etapas do estudo</h1><p>Consulte a documentação disponível. A ordem não indica execução.</p></div>
-<div class="panel selector"><div class="section-head"><h2>Documentos</h2><span>10 registros</span></div><div class="cycle-list" role="group" aria-label="Selecionar etapa documental"><button type="button" data-cycle="0" aria-pressed="true" aria-controls="cycle-title cycle-description record-title"><span class="archive-glyph ui-glyph glyph-archive" aria-hidden="true"></span>C0</button><button type="button" data-cycle="1" aria-pressed="false" aria-controls="cycle-title cycle-description record-title"><span class="archive-glyph ui-glyph glyph-archive" aria-hidden="true"></span>C1</button><button type="button" data-cycle="2" aria-pressed="false" aria-controls="cycle-title cycle-description record-title"><span class="archive-glyph ui-glyph glyph-archive" aria-hidden="true"></span>C2</button><button type="button" data-cycle="3" aria-pressed="false" aria-controls="cycle-title cycle-description record-title"><span class="archive-glyph ui-glyph glyph-archive" aria-hidden="true"></span>C3</button><button type="button" data-cycle="4" aria-pressed="false" aria-controls="cycle-title cycle-description record-title"><span class="archive-glyph ui-glyph glyph-archive" aria-hidden="true"></span>C4</button><button type="button" data-cycle="5" aria-pressed="false" aria-controls="cycle-title cycle-description record-title"><span class="archive-glyph ui-glyph glyph-archive" aria-hidden="true"></span>C5</button><button type="button" data-cycle="6" aria-pressed="false" aria-controls="cycle-title cycle-description record-title"><span class="archive-glyph ui-glyph glyph-archive" aria-hidden="true"></span>C6</button><button type="button" data-cycle="7" aria-pressed="false" aria-controls="cycle-title cycle-description record-title"><span class="archive-glyph ui-glyph glyph-archive" aria-hidden="true"></span>C7</button><button type="button" data-cycle="8" aria-pressed="false" aria-controls="cycle-title cycle-description record-title"><span class="archive-glyph ui-glyph glyph-archive" aria-hidden="true"></span>C8</button><button type="button" data-cycle="9" aria-pressed="false" aria-controls="cycle-title cycle-description record-title"><span class="archive-glyph ui-glyph glyph-archive" aria-hidden="true"></span>C9</button></div></div>
-<div class="hero lilac selected document-hero compact-document"><div><span class="label">Documento selecionado</span><h2 id="cycle-title" aria-live="polite">Observação basal</h2><p id="cycle-description">Nenhuma mensuração individual foi importada.</p><span class="document-label">Validação individual não estabelecida</span></div><div class="medallion" aria-hidden="true"><img id="selected-archive" src="./assets/adipolab-v4/04-cycle-identifiers/cycle-c0-archive.svg" width="44" height="44" alt=""><strong id="cycle-number">C0</strong><span>ARQUIVO</span></div></div>
-<div class="section-head"><h2 id="record-title">Dados disponíveis</h2><span id="record-cycle">C0</span></div><div class="tiles" aria-labelledby="record-title"><article class="tile lilac"><span class="icon glyph glyph-calendar" aria-hidden="true"></span><h3>Datas observadas</h3><strong>Não disponíveis</strong><p>Sem dados originais.</p></article><article class="tile mint"><span class="icon glyph glyph-ruler" aria-hidden="true"></span><h3>Mensurações</h3><strong>Não importadas</strong><p>Ausência de dados não equivale a zero.</p></article><article class="tile peach"><span class="icon glyph glyph-audit" aria-hidden="true"></span><h3>Segurança</h3><strong>Não demonstrada</strong><p>Não se pode inferir ausência de riscos.</p></article><article class="tile rose"><span class="icon glyph glyph-library" aria-hidden="true"></span><h3>Validação externa</h3><strong>Não validada</strong><p>Não há previsão individual validada.</p></article></div><div class="plain" id="c0-record-link"><a class="link-row" href="./c0.html"><span>Iniciar registro C0</span><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></div>
-<div class="plain"><a class="link-row" href="#audit"><span>Conheça os critérios da auditoria</span><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></div>
-</section>
-<section class="screen" id="interpretation" aria-labelledby="library-title">
-<div class="intro compact-intro"><span class="label">Conhecimento</span><h1 id="library-title" tabindex="-1">Biblioteca</h1><p>Fontes, métodos e interpretação.</p></div>
-<div class="library-feature lilac"><div><span class="label">Guia de leitura</span><h2>Da hipótese à evidência</h2><p>Como distinguir observações, hipóteses e simulações.</p><a class="inline-link" href="./evidence.html#scientific-closure">Ver critérios <span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></div><img class="illustration" src="./assets/editorial-v8/book.svg" width="128" height="128" alt=""></div><section class="topic-section" aria-labelledby="topics-title"><div class="section-head topic-heading"><h2 id="topics-title">Por assunto</h2><div class="rail-controls" hidden><button type="button" data-rail-step="-1" aria-label="Assuntos anteriores" aria-controls="topic-rail"><span class="icon glyph glyph-chevron-left" aria-hidden="true"></span></button><button type="button" data-rail-step="1" aria-label="Próximos assuntos" aria-controls="topic-rail"><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></button></div></div><div class="topic-list" id="topic-rail"><a href="./evidence.html#measurements"><span class="topic-art mint"><span class="icon glyph glyph-ruler" aria-hidden="true"></span></span><div><strong>Mensuração</strong><small>Compatibilidade de métodos</small></div><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a><a href="./evidence.html#measurement-provenance"><span class="topic-art lilac"><span class="icon glyph glyph-library" aria-hidden="true"></span></span><div><strong>Proveniência</strong><small>Origem das informações</small></div><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a><a href="./evidence.html#nutrition-audit"><span class="topic-art peach"><span class="icon glyph glyph-info" aria-hidden="true"></span></span><div><strong>Auditoria nutricional</strong><small>Limites das fontes arquivadas</small></div><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></div><div class="rail-position" id="rail-position" hidden><span id="rail-position-text">1 de 3 assuntos</span><span class="rail-position-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></section>
-<div class="section-head"><h2>Explore por pergunta</h2></div><div class="plain">
-<details><summary><span class="icon glyph glyph-library" aria-hidden="true"></span><span>O que é uma observação verificável?</span><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></summary><p>Um dado observado tem origem, método e data verificáveis. Uma hipótese ou simulação não substitui uma observação.</p></details>
-<details><summary><span class="icon glyph glyph-ruler" aria-hidden="true"></span><span>Como comparar dados de estudos?</span><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></summary><p>Comparações exigem métodos compatíveis, populações definidas e incerteza explícita. Nesta página não há série individual disponível.</p></details>
-<details><summary><span class="icon glyph glyph-audit" aria-hidden="true"></span><span>O que a pesquisa não demonstra?</span><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></summary><p>Não há validação clínica de eficácia, segurança ou previsão individual dos nove ciclos.</p></details></div>
-<div class="section-head"><h2>Fontes e metodologia</h2></div><article class="story mint"><div class="story-copy"><h3>Painel de evidências</h3><p>Consulte a cobertura, a proveniência e as limitações documentadas.</p><a class="text-action" href="./evidence.html">Abrir painel<span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></div><img class="illustration" src="./assets/editorial-v8/lens.svg" width="128" height="128" alt="" decoding="async"></article>
-</section>
-<section class="screen" id="audit" aria-labelledby="audit-title">
-<div class="intro compact-intro"><span class="label">Transparência científica</span><h1 id="audit-title" tabindex="-1">Auditoria</h1><p>O que foi verificado e o que permanece em aberto.</p></div>
-<div class="audit-feature peach"><div><span class="label">Limite fundamental</span><h2>Integridade não é eficácia.</h2><p>Segurança clínica não demonstrada.</p></div><img class="illustration" src="./assets/editorial-v8/shield.svg" width="128" height="128" alt=""></div><div class="section-head"><h2>Estado da revisão</h2><span>Arquivo v190</span></div><div class="audit-summary"><article><span>Verificações computacionais</span><strong>10/10</strong><small>Controles históricos, não validação clínica</small></article><article><span>Validação individual</span><strong>Não estabelecida</strong><small>Sem dados originais individuais</small></article></div>
-<div class="section-head"><h2>Controles documentais</h2></div><div class="plain"><div class="fact"><span class="icon glyph glyph-library" aria-hidden="true"></span><div><strong>Identidade bibliográfica</strong><p>DOI, PMID e registros das fontes identificam publicações, não coortes independentes.</p></div></div><div class="fact"><span class="icon glyph glyph-info" aria-hidden="true"></span><div><strong>Dados ausentes</strong><p>Não devem ser convertidos em zero ou considerados resultados favoráveis.</p></div></div><div class="fact"><span class="icon glyph glyph-audit" aria-hidden="true"></span><div><strong>Validação independente</strong><p>Requer dados originais, metodologia verificável e revisão qualificada.</p></div></div></div>
-<article class="story mint"><div class="story-copy"><h3>Relatório completo</h3><p>Veja os controles e os resultados históricos, com seu escopo e suas limitações.</p><a class="text-action" href="./evidence.html">Consultar evidências<span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></div><img class="illustration" src="./assets/editorial-v8/lens.svg" width="128" height="128" alt="" decoding="async"></article>
-</section>
-<aside class="notice" role="note"><span class="icon glyph glyph-info" aria-hidden="true"></span><div><strong>Pesquisa exploratória</strong><p>Os nove ciclos não foram validados clinicamente. Nenhuma aba orienta a execução de intervenções.</p></div></aside><div class="design-library-link"><a href="./design-library.html"><span class="icon glyph glyph-library" aria-hidden="true"></span> Biblioteca visual do projeto <span aria-hidden="true">›</span></a></div><details class="reading-settings"><summary><span class="icon glyph glyph-filter" aria-hidden="true"></span><span>Preferências de leitura</span><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></summary><div class="setting-row"><div><strong id="motion-label">Reduzir animações</strong><small id="motion-description">Preferência desta sessão, sem armazenamento.</small></div><button class="motion-switch" id="motion-switch" type="button" role="switch" aria-labelledby="motion-label" aria-describedby="motion-description" aria-checked="false" hidden><span aria-hidden="true"></span></button></div></details><footer>Visualização documental independente do motor privado. Sem armazenamento ou envio de informações pessoais.</footer>
-</main><script src="./cycle-review.js" defer></script></body></html>
+      <section class="screen" id="history" aria-labelledby="history-title">
+        <div class="intro">
+          <h1 id="history-title" tabindex="-1">Ciclos do estudo</h1>
+          <p>Selecione um ciclo para consultar a evidência e o critério de avaliação.</p>
+        </div>
+        <div class="panel selector">
+          <div class="cycle-list" role="group" aria-label="Selecionar ciclo de pesquisa">
+            <button type="button" data-cycle="0" aria-pressed="true" aria-controls="cycle-detail">C0</button>
+            <button type="button" data-cycle="1" aria-pressed="false" aria-controls="cycle-detail">C1</button>
+            <button type="button" data-cycle="2" aria-pressed="false" aria-controls="cycle-detail">C2</button>
+            <button type="button" data-cycle="3" aria-pressed="false" aria-controls="cycle-detail">C3</button>
+            <button type="button" data-cycle="4" aria-pressed="false" aria-controls="cycle-detail">C4</button>
+            <button type="button" data-cycle="5" aria-pressed="false" aria-controls="cycle-detail">C5</button>
+            <button type="button" data-cycle="6" aria-pressed="false" aria-controls="cycle-detail">C6</button>
+            <button type="button" data-cycle="7" aria-pressed="false" aria-controls="cycle-detail">C7</button>
+            <button type="button" data-cycle="8" aria-pressed="false" aria-controls="cycle-detail">C8</button>
+            <button type="button" data-cycle="9" aria-pressed="false" aria-controls="cycle-detail">C9</button>
+          </div>
+        </div>
+        <article class="document-hero" id="cycle-detail" aria-labelledby="cycle-title">
+          <div>
+            <p class="eyebrow">Ciclo selecionado</p>
+            <h2 id="cycle-title" aria-live="polite">Linha de base</h2>
+            <p id="cycle-description">Medidas padronizadas e registro da rotina nas condições habituais.</p>
+          </div>
+          <span class="cycle-number" id="cycle-number" aria-hidden="true">C0</span>
+        </article>
+        <div class="section-head">
+          <h2 id="record-title">Revisão do ciclo</h2>
+          <span class="section-meta" id="record-cycle">C0</span>
+        </div>
+        <div class="cycle-notes" aria-labelledby="record-title">
+          <article class="panel">
+            <span class="icon-tile" aria-hidden="true"><span class="ui-glyph glyph-library"></span></span>
+            <h3>Evidência disponível</h3>
+            <p id="cycle-evidence">O teste do projeto verificou o cálculo do erro. O erro das medidas individuais ainda precisa ser estimado com dados repetidos.</p>
+          </article>
+          <article class="panel">
+            <span class="icon-tile green" aria-hidden="true"><span class="ui-glyph glyph-ruler"></span></span>
+            <h3>Critério de avaliação</h3>
+            <p id="cycle-criterion">Comparar leituras do mesmo ponto anatômico e estimar viés e mudança mínima detectável por região.</p>
+          </article>
+        </div>
+        <div class="cycle-actions">
+          <span id="c0-record-link"><a class="action" href="./c0.html">Abrir registro C0 <span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></span>
+          <a class="inline-link" id="cycle-source" href="./evidence.html#measurements">Consultar fontes <span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a>
+        </div>
+      </section>
+
+      <section class="screen" id="interpretation" aria-labelledby="library-title">
+        <div class="intro">
+          <h1 id="library-title" tabindex="-1">Biblioteca</h1>
+          <p>Fontes, métodos e interpretação dos resultados.</p>
+        </div>
+        <section class="topic-section" aria-labelledby="topics-title">
+          <div class="section-head topic-heading">
+            <h2 id="topics-title">Por assunto</h2>
+            <div class="rail-controls" hidden>
+              <button type="button" data-rail-step="-1" aria-label="Assunto anterior" aria-controls="topic-rail"><span class="icon glyph glyph-chevron-left" aria-hidden="true"></span></button>
+              <button type="button" data-rail-step="1" aria-label="Próximo assunto" aria-controls="topic-rail"><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="topic-list" id="topic-rail">
+            <a href="./evidence.html#measurements"><span class="icon-tile green" aria-hidden="true"><span class="ui-glyph glyph-ruler"></span></span><strong>Mensuração</strong><small>Perímetros, repetibilidade e imagem.</small><span class="icon glyph glyph-chevron-right card-arrow" aria-hidden="true"></span></a>
+            <a href="./evidence.html#measurement-provenance"><span class="icon-tile" aria-hidden="true"><span class="ui-glyph glyph-library"></span></span><strong>Proveniência</strong><small>Origem e escopo das fontes.</small><span class="icon glyph glyph-chevron-right card-arrow" aria-hidden="true"></span></a>
+            <a href="./evidence.html#nutrition-audit"><span class="icon-tile warm" aria-hidden="true"><span class="ui-glyph glyph-flask"></span></span><strong>Alimentação e substâncias</strong><small>Aplicabilidade dos estudos humanos.</small><span class="icon glyph glyph-chevron-right card-arrow" aria-hidden="true"></span></a>
+          </div>
+          <div class="rail-position" id="rail-position" hidden>
+            <span id="rail-position-text" aria-live="polite">1 de 3 assuntos</span>
+            <span class="rail-position-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </section>
+        <section aria-labelledby="questions-title">
+          <div class="section-head"><h2 id="questions-title">Perguntas de leitura</h2></div>
+          <div class="plain">
+            <details><summary><span class="icon glyph glyph-library" aria-hidden="true"></span><span>O que é uma observação verificável?</span><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></summary><p>Um dado observado tem origem, método e data verificáveis. Simulações ajudam a testar o método.</p></details>
+            <details><summary><span class="icon glyph glyph-ruler" aria-hidden="true"></span><span>Como comparar dados de estudos?</span><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></summary><p>Compare métodos, populações e incerteza. Resultados em depósitos diferentes exigem análise própria por região.</p></details>
+            <details><summary><span class="icon glyph glyph-audit" aria-hidden="true"></span><span>O que ainda precisa de validação?</span><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></summary><p>A eficácia, a segurança e a previsão individual dos nove ciclos experimentais continuam em aberto.</p></details>
+          </div>
+        </section>
+        <article class="story">
+          <div class="story-copy"><h2>Painel de evidências</h2><p>Leia os estudos originais, os controles de integridade e a revisão de aplicabilidade.</p><a class="inline-link" href="./evidence.html">Abrir painel <span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a></div>
+          <span class="illustration ui-glyph glyph-library" aria-hidden="true"></span>
+        </article>
+      </section>
+
+      <section class="screen" id="audit" aria-labelledby="audit-title">
+        <div class="intro">
+          <h1 id="audit-title" tabindex="-1">Auditoria</h1>
+          <p>Controles documentais e lacunas que afetam as conclusões.</p>
+        </div>
+        <div class="audit-summary">
+          <article class="panel"><span class="icon-tile green" aria-hidden="true"><span class="ui-glyph glyph-audit"></span></span><h2>Integridade computacional</h2><strong>10/10</strong><p>Controles históricos verificados no arquivo v190.</p></article>
+          <article class="panel"><span class="icon-tile warm" aria-hidden="true"><span class="ui-glyph glyph-info"></span></span><h2>Validação clínica</h2><strong>Em aberto</strong><p>Eficácia e segurança dos ciclos ainda precisam de estudo aplicável.</p></article>
+        </div>
+        <div class="section-head"><h2>Controles documentais</h2></div>
+        <div class="plain">
+          <div class="fact"><span class="icon glyph glyph-library" aria-hidden="true"></span><div><h3>Identidade bibliográfica</h3><p>DOI e PMID identificam publicações. A sobreposição de coortes precisa de conferência própria.</p></div></div>
+          <div class="fact"><span class="icon glyph glyph-info" aria-hidden="true"></span><div><h3>Dados ausentes</h3><p>O estado permanece inconclusivo quando falta um desfecho ou compartimento necessário.</p></div></div>
+          <div class="fact"><span class="icon glyph glyph-audit" aria-hidden="true"></span><div><h3>Validação independente</h3><p>Requer dados originais, metodologia verificável e revisão qualificada.</p></div></div>
+        </div>
+        <a class="inline-link audit-link" href="./evidence.html#scientific-closure">Abrir relatório científico <span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></a>
+      </section>
+      <aside class="notice" role="note"><span class="icon glyph glyph-info" aria-hidden="true"></span><p>Os ciclos 1 a 9 são hipóteses de pesquisa. A validação clínica de ganho regional permanece em aberto.</p></aside>
+      <details class="reading-settings">
+        <summary><span class="icon glyph glyph-filter" aria-hidden="true"></span><span>Preferências de leitura</span><span class="icon glyph glyph-chevron-right" aria-hidden="true"></span></summary>
+        <div class="setting-row">
+          <div><strong id="motion-label">Reduzir animações</strong><small id="motion-description">Preferência para esta sessão.</small></div>
+          <button class="motion-switch" id="motion-switch" type="button" role="switch" aria-labelledby="motion-label" aria-describedby="motion-description" aria-checked="false" hidden><span aria-hidden="true"></span></button>
+        </div>
+      </details>
+      <footer><a href="./design-library.html">Biblioteca visual</a></footer>
+    </main>
+  </div>
+  <script src="./cycle-review.js" defer></script>
+</body>
+</html>
