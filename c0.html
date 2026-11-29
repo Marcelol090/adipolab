@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A1h6jo/DggounECUodznz8xqGiDG2Ppfz7LL8Nd925I='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s+GK8ae5/JbQmOXag/fqQZ30V6nAigb8uWYDKsnFHDk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
   <title>AdipoLab · Registro C0</title>
   <style>
@@ -56,13 +56,14 @@
       border: 1px solid var(--border);
       border-radius: 20px;
     }
-    .session, .regions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .session, .regions, .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .session { margin: 14px 0 12px; }
+    #session-notes { margin-top: 12px; }
     fieldset { min-width: 0; margin: 0; padding: 8px 10px 10px; border-radius: 12px; border: 1px solid var(--border); }
     legend { padding: 0 3px; font-size: .9rem; font-weight: 650; }
     .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     label { display: grid; gap: 3px; min-width: 0; font-size: .85rem; }
-    input, select, button {
+    input, select, textarea, button {
       min-block-size: 44px;
       max-width: 100%;
       border: 1px solid var(--border);
@@ -72,7 +73,8 @@
       color: var(--text);
       font: inherit;
     }
-    input, select { width: 100%; min-width: 0; font-size: 1rem; }
+    input, select, textarea { width: 100%; min-width: 0; font-size: 1rem; }
+    textarea { min-block-size: 74px; resize: vertical; }
     input[type="file"] { font-size: .875rem; }
     input[type="file"]::file-selector-button { max-width: 100%; }
     button { font-weight: 650; cursor: pointer; }
@@ -85,10 +87,14 @@
     #status[data-error="true"], #vault-status[data-error="true"] { color: var(--error); }
     details.record { border-top: 1px solid var(--border); margin-top: 8px; }
     details.record summary { padding: 9px 0; cursor: pointer; font-weight: 650; }
+    .panel a { color: var(--accent); text-underline-offset: .16em; }
+    .attachments { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+    .attachments button { text-align: start; overflow-wrap: anywhere; }
     dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 10px; margin: 6px 0 10px; font-size: .9rem; }
     dd { margin: 0; font-variant-numeric: tabular-nums; }
+    dd.observation { overflow-wrap: anywhere; white-space: pre-wrap; }
     .history { margin-top: 12px; }
-    @media (max-width: 520px) { .regions, .session { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .regions, .session, .notes { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -101,7 +107,7 @@
 
   <section class="panel" aria-labelledby="vault-title">
     <h2 id="vault-title">Arquivo protegido</h2>
-    <p id="storage-note">O arquivo é aberto e criptografado neste navegador. Baixe uma cópia antes de fechar a aba e guarde a senha separadamente.</p>
+    <p id="storage-note">Medidas, observações e anexos são abertos e criptografados neste navegador. Baixe uma cópia antes de fechar a aba e guarde a senha separadamente.</p>
     <form id="vault-form" autocomplete="off">
       <div class="session">
         <label>Arquivo C0 <input id="local-file" type="file" accept=".json,application/json"></label>
@@ -125,6 +131,12 @@
     <p id="baseline-repeat" class="hint" hidden></p>
   </section>
 
+  <section id="private-attachments" class="panel" aria-labelledby="attachments-title" hidden>
+    <h2 id="attachments-title">Anexos pessoais</h2>
+    <p class="hint">As fotos e os laudos estão no arquivo protegido. Baixar um anexo cria uma cópia avulsa fora da criptografia do C0.</p>
+    <ul id="attachment-list" class="attachments"></ul>
+  </section>
+
   <section class="panel" aria-labelledby="record-title">
     <h2 id="record-title">Registrar sessão</h2>
     <p class="hint">Preencha apenas os pontos medidos. Use a fita horizontal, sem apertar. Marque a altura de cada leitura nas coxas e repita no mesmo nível de cada lado. Registre quadril alto, lateral do quadril, bumbum e maior perímetro do quadril como referências distintas.</p>
@@ -140,6 +152,11 @@
         </label>
       </div>
       <div id="regions" class="regions"></div>
+      <fieldset id="session-notes">
+        <legend>Rotina e tolerabilidade</legend>
+        <p class="hint">Registre o que já faz parte da sua rotina e como você se sentiu. Você também pode salvar uma sessão só com observações.</p>
+        <div id="notes" class="notes"></div>
+      </fieldset>
       <div class="actions">
         <button id="save" type="submit">Adicionar sessão</button>
         <button id="cancel" type="button" hidden>Cancelar edição</button>
@@ -153,16 +170,41 @@
     <p id="empty">Nenhuma sessão nesta aba.</p>
     <div id="history" class="history"></div>
   </section>
+
+  <section class="panel" aria-labelledby="research-title">
+    <h2 id="research-title">Evidência para o C0</h2>
+    <p class="hint">O C0 documenta linha de base e rotina. A evidência disponível é insuficiente para indicar um esquema pessoal de ganho seletivo de gordura.</p>
+    <details class="record">
+      <summary>Alimentação</summary>
+      <p>Um estudo humano de aumento de ingestão observou ganho de gordura em depósitos abdominais e femorais. O resultado variou conforme a região e não permite prever onde uma pessoa ganhará gordura. <a href="https://pubmed.ncbi.nlm.nih.gov/20921416/" target="_blank" rel="noopener noreferrer">Estudo em humanos</a></p>
+    </details>
+    <details class="record">
+      <summary>Medicamentos e suplementos</summary>
+      <p>O ensaio com pioglitazona mediu formação de adipócitos no tecido femoral. A indicação clínica e os riscos são avaliados separadamente. A bula alerta para retenção de líquido e insuficiência cardíaca. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7718382/" target="_blank" rel="noopener noreferrer">Ensaio</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2ddc491-88a9-4063-9150-443b4fa4330c" target="_blank" rel="noopener noreferrer">Bula</a></p>
+    </details>
+    <details class="record">
+      <summary>Géis, cremes e procedimentos</summary>
+      <p>A literatura e as fontes comerciais incluem medidas de contorno e de volume de preenchimento. Permanece pendente a demonstração independente de aumento de gordura glútea nativa com gel tópico. A Anvisa orienta que preenchedores sejam usados nas indicações autorizadas. <a href="https://www.crodabeauty.com/en-gb/products/product/3043-volufiline" target="_blank" rel="noopener noreferrer">Fonte comercial</a> · <a href="https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2018/anvisa-esclarece-sobre-indicacoes-do-pmma" target="_blank" rel="noopener noreferrer">Anvisa</a></p>
+    </details>
+    <details class="record">
+      <summary>Medidas, imagem e exames</summary>
+      <p>Perímetros servem para acompanhar o contorno. Atribuir mudanças a gordura, fluido ou músculo exige medidas validadas para cada compartimento. Os anexos servem como registro pessoal e não são analisados pelo C0. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10185105/" target="_blank" rel="noopener noreferrer">Estudo regional por ressonância</a></p>
+    </details>
+  </section>
 </main>
 <script>
 (() => {
   "use strict";
   const legacySchema = "adipolab.c0.v1";
-  const dataSchema = "adipolab.c0.v2";
-  const vaultSchema = "adipolab.c0.vault.v2";
+  const priorDataSchema = "adipolab.c0.v2";
+  const dataSchema = "adipolab.c0.v3";
+  const vaultSchema = "adipolab.c0.vault.v3";
+  const vaultVersions = new Map([["adipolab.c0.vault.v2", priorDataSchema], [vaultSchema, dataSchema]]);
   const iterations = 600000;
-  const fileLimit = 4000000;
-  const dataLimit = 2900000;
+  const fileLimit = 8000000;
+  const dataLimit = 5900000;
+  const attachmentLimit = 4000000;
+  const noteLimit = 1000;
   const encoder = new TextEncoder();
   const decoder = new TextDecoder("utf-8", { fatal: true });
   const sites = [
@@ -183,6 +225,12 @@
     ["rightThigh", "Coxa direita · nível sem registro", "cm", true]
   ];
   const siteByKey = new Map(sites.map(site => [site[0], site]));
+  const notes = [
+    ["food", "Alimentação habitual"],
+    ["medication", "Medicamentos e suplementos em uso"],
+    ["topical", "Géis e cosméticos em uso"],
+    ["symptoms", "Sintomas e outras observações"]
+  ];
   const contexts = new Set(["usual", "different", "unknown"]);
   const element = (id) => document.getElementById(id);
   const form = element("session-form");
@@ -191,7 +239,9 @@
   const localFile = element("local-file");
   const password = element("vault-password");
   const fields = new Map();
+  const noteFields = new Map();
   const records = new Map();
+  const attachments = new Map();
   const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
   let baseline = null;
   let editing = null;
@@ -216,7 +266,7 @@
   }
 
   function syncControls() {
-    const hasData = Boolean(baseline || records.size);
+    const hasData = Boolean(baseline || records.size || attachments.size);
     element("download").disabled = busy || !hasData;
     element("lock").disabled = busy || !hasData;
     for (const control of [element("open"), localFile, password]) control.disabled = busy;
@@ -250,6 +300,16 @@
     element("regions").append(group);
   }
 
+  for (const [key, name] of notes) {
+    const label = make("label", name);
+    const input = make("textarea");
+    input.id = "note-" + key;
+    input.maxLength = noteLimit;
+    noteFields.set(key, input);
+    label.append(input);
+    element("notes").append(label);
+  }
+
   function validDate(value) {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
     const parsed = new Date(value + "T00:00:00Z");
@@ -264,12 +324,12 @@
 
   function validFields(values) {
     return values && typeof values === "object" && !Array.isArray(values) &&
-      Object.keys(values).length > 0 && Object.keys(values).every(key => siteByKey.has(key));
+      Object.keys(values).every(key => siteByKey.has(key));
   }
 
   function validateBaseline(raw) {
     if (raw === null) return null;
-    if (!raw || !validDate(raw.reportedOn) || !validFields(raw.values) ||
+    if (!raw || !validDate(raw.reportedOn) || !validFields(raw.values) || !Object.keys(raw.values).length ||
         !Array.isArray(raw.repeat) || new Set(raw.repeat).size !== raw.repeat.length ||
         !raw.repeat.every(key => typeof key === "string" && Object.hasOwn(raw.values, key))) {
       throw new Error("O arquivo tem uma linha de base inválida.");
@@ -293,7 +353,17 @@
       if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(value => validReading(value, unit))) return null;
       measurements[key] = pair;
     }
-    return { date: raw.date, context: raw.context, sites: measurements };
+    const observations = raw.observations === undefined ? {} : raw.observations;
+    if (!observations || typeof observations !== "object" || Array.isArray(observations) ||
+        !Object.keys(observations).every(key => noteFields.has(key) &&
+          typeof observations[key] === "string" && observations[key].length <= noteLimit)) return null;
+    const savedNotes = {};
+    for (const [key] of notes) {
+      const value = observations[key]?.trim();
+      if (value) savedNotes[key] = value;
+    }
+    if (!Object.keys(measurements).length && !Object.keys(savedNotes).length) return null;
+    return { date: raw.date, context: raw.context, sites: measurements, observations: savedNotes };
   }
 
   function readSession() {
@@ -310,8 +380,9 @@
       }
       measurements[key] = pair;
     }
-    const record = validateRecord({ date: date.value, context: context.value, sites: measurements });
-    if (!record) throw new Error("Informe a data e um par de leituras válido.");
+    const observations = Object.fromEntries(Array.from(noteFields, ([key, input]) => [key, input.value]));
+    const record = validateRecord({ date: date.value, context: context.value, sites: measurements, observations });
+    if (!record) throw new Error("Informe a data e registre um par de leituras ou uma observação válida.");
     return record;
   }
 
@@ -336,10 +407,13 @@
       group.hidden = Boolean(legacy && !pair);
       inputs.forEach((input, i) => { input.value = pair?.[i] ?? ""; });
     }
+    for (const [key, input] of noteFields) input.value = row.observations[key] ?? "";
     element("save").textContent = "Salvar correção";
     element("cancel").hidden = false;
     feedback("status", "Editando a sessão de " + displayDate(row.date) + ".");
-    fields.get(Object.keys(row.sites)[0]).inputs[0].focus();
+    const firstInput = fields.get(Object.keys(row.sites)[0])?.inputs[0] ||
+      noteFields.get(Object.keys(row.observations)[0]);
+    firstInput.focus();
   }
 
   function orderedRecords() {
@@ -364,6 +438,20 @@
       }
     }
 
+    const list = element("attachment-list");
+    list.replaceChildren();
+    element("private-attachments").hidden = attachments.size === 0;
+    for (const file of attachments.values()) {
+      const button = make("button", "Baixar " + file.name);
+      button.type = "button";
+      button.addEventListener("click", () => {
+        downloadFile(new Blob([fromBase64(file.data)], { type: file.type }), file.name);
+      });
+      const item = make("li");
+      item.append(button);
+      list.append(item);
+    }
+
     const rows = orderedRecords();
     const history = element("history");
     history.replaceChildren();
@@ -380,6 +468,12 @@
         const readings = pair.map(x => number.format(x)).join(" e ");
         const deviation = number.format(Math.abs(pair[0] - pair[1]));
         data.append(make("dt", name), make("dd", readings + " " + unit + " · diferença de " + deviation + " " + unit));
+      }
+      for (const [key, name] of notes) {
+        if (!row.observations[key]) continue;
+        const note = make("dd", row.observations[key]);
+        note.className = "observation";
+        data.append(make("dt", name), note);
       }
       const edit = make("button", "Editar sessão");
       edit.type = "button";
@@ -399,6 +493,21 @@
     return btoa(binary);
   }
 
+  function fromBase64(value) {
+    return Uint8Array.from(atob(value), ch => ch.charCodeAt(0));
+  }
+
+  function downloadFile(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const link = make("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   async function deriveKey(phrase, salt, usage) {
     if (!globalThis.crypto?.subtle) throw new Error("Abra o registro em um navegador atual, por HTTPS ou com o arquivo HTML salvo no aparelho.");
     const material = await crypto.subtle.importKey("raw", encoder.encode(phrase), "PBKDF2", false, ["deriveKey"]);
@@ -406,8 +515,8 @@
       material, { name: "AES-GCM", length: 256 }, false, [usage]);
   }
 
-  function cipherParams(iv) {
-    return { name: "AES-GCM", iv, additionalData: encoder.encode(vaultSchema), tagLength: 128 };
+  function cipherParams(iv, schema) {
+    return { name: "AES-GCM", iv, additionalData: encoder.encode(schema), tagLength: 128 };
   }
 
   async function unseal(input, phrase) {
@@ -416,7 +525,7 @@
     try {
       [salt, iv, ciphertext] = [input.salt, input.iv, input.ciphertext].map(value => {
         if (typeof value !== "string") throw new Error();
-        return Uint8Array.from(atob(value), ch => ch.charCodeAt(0));
+        return fromBase64(value);
       });
       if (salt.length !== 16 || iv.length !== 12 || ciphertext.length <= 16 ||
           ciphertext.length > dataLimit + 16) throw new Error();
@@ -425,18 +534,37 @@
     }
     const key = await deriveKey(phrase, salt, "decrypt");
     try {
-      const bytes = await crypto.subtle.decrypt(cipherParams(iv), key, ciphertext);
+      const bytes = await crypto.subtle.decrypt(cipherParams(iv, input.schema), key, ciphertext);
       return JSON.parse(decoder.decode(bytes));
     } catch {
       throw new Error("Senha incorreta ou arquivo alterado.");
     }
   }
 
+  function readAttachments(raw) {
+    if (!Array.isArray(raw) || raw.length > 20) throw new Error("A lista de anexos é inválida.");
+    const checked = new Map();
+    for (const file of raw) {
+      if (!file || typeof file.name !== "string" || file.name.length > 100 ||
+          /[\\/:\x00-\x1f]/.test(file.name) || checked.has(file.name) ||
+          typeof file.data !== "string" || file.data.length < 8 || file.data.length > attachmentLimit ||
+          file.data.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(file.data)) {
+        throw new Error("O arquivo protegido contém um anexo inválido.");
+      }
+      const signature = atob(file.data.slice(0, 12));
+      const pdf = file.type === "application/pdf" && /\.pdf$/i.test(file.name) && signature.startsWith("%PDF-");
+      const jpeg = file.type === "image/jpeg" && /\.jpe?g$/i.test(file.name) && signature.startsWith("\xff\xd8\xff");
+      if (!pdf && !jpeg) throw new Error("Os anexos devem ser PDFs ou fotos JPEG.");
+      checked.set(file.name, { name: file.name, type: file.type, data: file.data });
+    }
+    return checked;
+  }
+
   function mergeFile(input) {
-    if (!input || ![dataSchema, legacySchema].includes(input.schema) || !Array.isArray(input.records)) {
+    if (!input || ![dataSchema, priorDataSchema, legacySchema].includes(input.schema) || !Array.isArray(input.records)) {
       throw new Error("Escolha um arquivo exportado pelo C0.");
     }
-    const importedBaseline = input.schema === dataSchema ? validateBaseline(input.baseline) : null;
+    const importedBaseline = input.schema === legacySchema ? null : validateBaseline(input.baseline);
     if (baseline && importedBaseline && JSON.stringify(baseline) !== JSON.stringify(importedBaseline)) {
       throw new Error("Há duas linhas de base diferentes. Abra a outra cópia em uma aba separada.");
     }
@@ -450,9 +578,22 @@
       }
       checked.set(row.date, row);
     }
-    dirty ||= Array.from(records.keys()).some(key => !checked.has(key)) || Boolean(baseline && !importedBaseline);
+    const importedAttachments = input.schema === dataSchema ? readAttachments(input.attachments) : new Map();
+    const mergedAttachments = new Map(attachments);
+    for (const [name, file] of importedAttachments) {
+      const existing = attachments.get(name);
+      if (existing && (existing.data !== file.data || existing.type !== file.type)) {
+        throw new Error("Existem duas cópias diferentes do mesmo anexo. Abra a outra cópia em uma aba separada.");
+      }
+      mergedAttachments.set(name, file);
+    }
+    const mergedLength = Array.from(mergedAttachments.values()).reduce((total, file) => total + file.data.length, 0);
+    if (mergedAttachments.size > 20 || mergedLength > attachmentLimit) throw new Error("Os anexos combinados excedem o limite.");
+    dirty ||= Array.from(records.keys()).some(key => !checked.has(key)) ||
+      Array.from(attachments.keys()).some(name => !importedAttachments.has(name)) || Boolean(baseline && !importedBaseline);
     baseline ??= importedBaseline;
     for (const [key, row] of checked) records.set(key, row);
+    for (const [name, file] of importedAttachments) attachments.set(name, file);
     render();
   }
 
@@ -506,9 +647,9 @@
       } catch {
         throw new Error("Escolha um arquivo JSON exportado pelo C0.");
       }
-      if (input?.schema === vaultSchema) {
+      if (vaultVersions.has(input?.schema)) {
         const data = await unseal(input, password.value);
-        if (data?.schema !== dataSchema) throw new Error("A versão interna deste arquivo é inválida.");
+        if (data?.schema !== vaultVersions.get(input.schema)) throw new Error("A versão interna deste arquivo é inválida.");
         mergeFile(data);
         feedback("vault-status", "Arquivo aberto neste aparelho. " + records.size + " sessão(ões) nesta aba.");
       } else if (input?.schema === legacySchema) {
@@ -530,22 +671,17 @@
       return;
     }
     withVaultAction(async () => {
-      const data = encoder.encode(JSON.stringify({ schema: dataSchema, baseline, records: orderedRecords() }));
+      const data = encoder.encode(JSON.stringify({
+        schema: dataSchema, baseline, records: orderedRecords(), attachments: Array.from(attachments.values())
+      }));
       if (data.length > dataLimit) throw new Error("O histórico excede o tamanho aceito para exportação.");
       if (!globalThis.crypto?.subtle) throw new Error("Este navegador não está pronto para criptografar o arquivo.");
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const key = await deriveKey(password.value, salt, "encrypt");
-      const bytes = new Uint8Array(await crypto.subtle.encrypt(cipherParams(iv), key, data));
+      const bytes = new Uint8Array(await crypto.subtle.encrypt(cipherParams(iv, vaultSchema), key, data));
       const envelope = { schema: vaultSchema, salt: toBase64(salt), iv: toBase64(iv), ciphertext: toBase64(bytes) };
-      const url = URL.createObjectURL(new Blob([JSON.stringify(envelope) + "\n"], { type: "application/json" }));
-      const link = make("a");
-      link.href = url;
-      link.download = "AdipoLab_C0_protegido.json";
-      document.body.append(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadFile(new Blob([JSON.stringify(envelope) + "\n"], { type: "application/json" }), "AdipoLab_C0_protegido.json");
       password.value = "";
       dirty = false;
       feedback("vault-status", "Download iniciado. Guarde o arquivo e a senha separadamente.");
@@ -553,10 +689,12 @@
   });
 
   element("lock").addEventListener("click", () => {
-    const hasDraft = Array.from(fields.values()).some(({ inputs }) => inputs.some(input => input.value !== ""));
+    const measurementDraft = Array.from(fields.values()).some(({ inputs }) => inputs.some(input => input.value !== ""));
+    const hasDraft = measurementDraft || Array.from(noteFields.values()).some(input => input.value !== "");
     if ((dirty || hasDraft) && !window.confirm("Fechar as medidas desta aba sem baixar as alterações?")) return;
     baseline = null;
     records.clear();
+    attachments.clear();
     dirty = false;
     element("vault-form").reset();
     resetForm();

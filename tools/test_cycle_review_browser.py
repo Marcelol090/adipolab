@@ -52,32 +52,33 @@ def check_c0(browser, url, width, scheme, offline=False):
         file.set_input_files({"name": name, "mimeType": "application/json", "buffer": data})
         page.locator("#open").click()
 
-    fixture = page.evaluate("""async (phrase) => {
-        const schema = "adipolab.c0.vault.v2";
-        const bytes = new TextEncoder();
-        const salt = new Uint8Array(16).fill(5);
-        const iv = new Uint8Array(12).fill(7);
-        const material = await crypto.subtle.importKey("raw", bytes.encode(phrase), "PBKDF2", false, ["deriveKey"]);
-        const key = await crypto.subtle.deriveKey(
-            {name:"PBKDF2", salt, iterations:600000, hash:"SHA-256"},
-            material, {name:"AES-GCM", length:256}, false, ["encrypt"]
-        );
-        const values = {
-            weight: 84.1, height: 1.75, chest: 105, underbust: 89, waist: 81,
-            highHip: 106, lateralHip: 108, buttocks: 109, upperThighRight: 61,
-            upperThighLeft: 62, midThighRight: 52, midThighLeft: 56
-        };
-        const data = bytes.encode(JSON.stringify({
-            schema:"adipolab.c0.v2",
-            baseline: {reportedOn:"2000-01-02", values, repeat:["midThighRight","midThighLeft"]},
-            records:[]
-        }));
-        const encrypted = await crypto.subtle.encrypt(
-            {name:"AES-GCM", iv, additionalData:bytes.encode(schema)}, key, data
-        );
-        const encode = buffer => btoa(String.fromCharCode(...new Uint8Array(buffer)));
-        return {schema, salt:encode(salt), iv:encode(iv), ciphertext:encode(encrypted)};
-    }""", phrase)
+    def seal(payload, schema):
+        return page.evaluate("""async ({phrase, schema, payload}) => {
+            const bytes = new TextEncoder();
+            const salt = crypto.getRandomValues(new Uint8Array(16));
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const material = await crypto.subtle.importKey("raw", bytes.encode(phrase), "PBKDF2", false, ["deriveKey"]);
+            const key = await crypto.subtle.deriveKey(
+                {name:"PBKDF2", salt, iterations:600000, hash:"SHA-256"},
+                material, {name:"AES-GCM", length:256}, false, ["encrypt"]
+            );
+            const encrypted = await crypto.subtle.encrypt(
+                {name:"AES-GCM", iv, additionalData:bytes.encode(schema)}, key, bytes.encode(JSON.stringify(payload))
+            );
+            const encode = buffer => btoa(String.fromCharCode(...new Uint8Array(buffer)));
+            return {schema, salt:encode(salt), iv:encode(iv), ciphertext:encode(encrypted)};
+        }""", {"phrase": phrase, "schema": schema, "payload": payload})
+
+    values = {
+        "weight": 84.1, "height": 1.75, "chest": 105, "underbust": 89, "waist": 81,
+        "highHip": 106, "lateralHip": 108, "buttocks": 109, "upperThighRight": 61,
+        "upperThighLeft": 62, "midThighRight": 52, "midThighLeft": 56,
+    }
+    baseline = {
+        "reportedOn": "2000-01-02", "values": values, "repeat": ["midThighRight", "midThighLeft"],
+    }
+    fixture = seal({"schema": "adipolab.c0.v2", "baseline": baseline, "records": []}, "adipolab.c0.vault.v2")
+    expect(page.locator("#private-attachments")).to_be_hidden()
     password.fill("outro-codigo-de-teste")
     choose("sintetico.json", json.dumps(fixture).encode())
     expect(vault_status).to_contain_text("Senha incorreta ou arquivo alterado")
@@ -94,6 +95,34 @@ def check_c0(browser, url, width, scheme, offline=False):
     expect(page.locator("#empty")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
+    pdf = b"%PDF-1.7\nSynthetic attachment"
+    attachment = {"name": "Laudo ficticio.pdf", "type": "application/pdf", "data": base64.b64encode(pdf).decode()}
+    payload = {"schema": "adipolab.c0.v3", "baseline": baseline, "records": [], "attachments": [attachment]}
+    version = "adipolab.c0.vault.v3"
+    invalid = {**payload, "attachments": [{**attachment, "name": "../invalid.pdf"}]}
+    password.fill(phrase)
+    choose("invalido.json", json.dumps(seal(invalid, version)).encode())
+    expect(vault_status).to_contain_text("anexo inválido")
+    expect(page.locator("#private-attachments")).to_be_hidden()
+    expect(page.locator("#baseline-values dd")).to_have_count(12)
+    password.fill(phrase)
+    choose("anexos.json", json.dumps(seal(payload, version)).encode())
+    attachment_button = page.get_by_role("button", name="Baixar Laudo ficticio.pdf")
+    expect(attachment_button).to_be_visible()
+    with page.expect_download() as private_download:
+        attachment_button.click()
+    assert private_download.value.path().read_bytes() == pdf
+
+    page.locator("#date").fill("2000-02-28")
+    page.locator("#note-food").fill("Diário fictício em duas linhas\nTexto <b>literal</b>")
+    page.locator("#note-topical").fill("Cosmético fictício")
+    page.locator("#save").click()
+    expect(page.locator("#history")).to_contain_text("Diário fictício")
+    expect(page.locator("#history b")).to_have_count(0)
+    page.get_by_role("button", name="Editar sessão de 28/02/2000").click()
+    expect(page.locator("#note-topical")).to_have_value("Cosmético fictício")
+    page.locator("#cancel").click()
+
     page.locator("#date").fill("2000-02-29")
     page.locator("#hip-1").fill("60,25")
     page.locator("#save").click()
@@ -103,7 +132,7 @@ def check_c0(browser, url, width, scheme, offline=False):
     page.locator("#midThighRight-2").fill("52")
     page.locator("#save").click()
     expect(page.locator("#history")).to_contain_text("diferença de 0,5 cm")
-    expect(page.locator("details.record")).to_have_count(1)
+    expect(page.locator("#history details.record")).to_have_count(2)
     page.get_by_role("button", name="Editar sessão de 29/02/2000").click()
     page.locator("#hip-2").fill("60,50")
     page.get_by_role("button", name="Salvar correção").click()
@@ -116,15 +145,17 @@ def check_c0(browser, url, width, scheme, offline=False):
     result = download.value.path().read_bytes()
     exported = json.loads(result)
     assert set(exported) == {"schema", "salt", "iv", "ciphertext"}
-    assert exported["schema"] == fixture["schema"]
+    assert exported["schema"] == version
     assert exported["salt"] != fixture["salt"] and exported["iv"] != fixture["iv"]
     assert b"60.25" not in result and b"baseline" not in result and b"records" not in result
+    assert b"Laudo ficticio" not in result and "Cosmético fictício".encode() not in result
     if not offline:
         assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0")
 
     page.reload()
     expect(page.locator("#empty")).to_be_visible()
     expect(page.locator("#baseline")).to_be_hidden()
+    expect(page.locator("#private-attachments")).to_be_hidden()
     damaged = bytearray(base64.b64decode(exported["ciphertext"]))
     damaged[-1] ^= 1
     tampered = {**exported, "ciphertext": base64.b64encode(damaged).decode()}
@@ -136,7 +167,9 @@ def check_c0(browser, url, width, scheme, offline=False):
     expect(page.locator("#history")).to_contain_text("29/02/2000")
     expect(page.locator("#history")).to_contain_text("60,25 e 60,5")
     expect(page.locator("#history")).to_contain_text("51,6 e 52")
+    expect(page.locator("#history")).to_contain_text("Diário fictício")
     expect(page.locator("#baseline-values dd")).to_have_count(12)
+    expect(attachment_button).to_be_visible()
     if not offline:
         old = {"schema": "adipolab.c0.v1", "records": [
             {"date": "2000-02-29", "context": "usual", "sites": {"hip": [64, 60.5]}}
@@ -157,10 +190,13 @@ def check_c0(browser, url, width, scheme, offline=False):
     page.locator("#lock").click()
     expect(page.locator("#history")).to_be_empty()
     expect(page.locator("#baseline")).to_be_hidden()
+    expect(page.locator("#private-attachments")).to_be_hidden()
+    expect(page.locator("#attachment-list")).to_be_empty()
+    expect(page.locator("#note-food")).to_have_value("")
     expect(password).to_have_value("")
     assert not errors and not remote, (errors, remote)
     context.close()
-    print(f"PASS C0 synthetic baseline, wrong password, ciphertext tampering, exports and round trip: {width}px {scheme} offline={offline}")
+    print(f"PASS C0 synthetic baseline, notes, attachments, vault migration and round trip: {width}px {scheme} offline={offline}")
 
 
 try:
