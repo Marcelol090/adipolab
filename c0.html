@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/euUlilNjH2PCVqxfAOnwvkSsI/gWj9i6TUO8PMqU7U='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SO4HrYUTIYAluhLp6g7ZipwfNBYQXfyGR1fOGi1jIlk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
   <title>AdipoLab · Registro C0</title>
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
       --bg: #f6f5f3;
       --paper: #fff;
       --text: #262131;
@@ -29,23 +29,22 @@
       --panel-padding: clamp(14px, 2.2vw, 26px);
       font: 400 16px/1.55 system-ui, sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #16141d;
-        --paper: #211e2a;
-        --text: #f9f3fc;
-        --muted: #c8bdcf;
-        --border: #4e435a;
-        --input-line: #91849e;
-        --accent: #d6c4ff;
-        --on-accent: #281938;
-        --tint: #392e4c;
-        --quiet: #292432;
-        --green: #253a30;
-        --green-ink: #c5e5d0;
-        --error: #ffafbf;
-        --shadow: none;
-      }
+    :root.dark {
+      color-scheme: dark;
+      --bg: #16141d;
+      --paper: #211e2a;
+      --text: #f9f3fc;
+      --muted: #c8bdcf;
+      --border: #4e435a;
+      --input-line: #91849e;
+      --accent: #d6c4ff;
+      --on-accent: #281938;
+      --tint: #392e4c;
+      --quiet: #292432;
+      --green: #253a30;
+      --green-ink: #c5e5d0;
+      --error: #ffafbf;
+      --shadow: none;
     }
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -209,6 +208,10 @@
       #baseline-values { grid-template-columns: repeat(6, minmax(0, 1fr)); }
       #history-panel { position: sticky; top: 20px; max-height: calc(100dvh - 40px); overflow: auto; overscroll-behavior: contain; }
     }
+    :root[data-private-embed] :is(.bar, .header-copy, .jump-links) { display: none; }
+    :root[data-private-embed] body { background: transparent; }
+    :root[data-private-embed] main { width: auto; padding: 0 0 4px; }
+    :root[data-private-embed] #history-panel { position: static; max-height: none; overflow: visible; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
@@ -355,6 +358,13 @@
 <script>
 (() => {
   "use strict";
+  const systemAppearance = matchMedia("(prefers-color-scheme: dark)");
+  function syncSystemAppearance() {
+    const root = document.documentElement;
+    if (!root.hasAttribute("data-private-embed")) root.classList.toggle("dark", systemAppearance.matches);
+  }
+  systemAppearance.addEventListener("change", syncSystemAppearance);
+  syncSystemAppearance();
   const legacySchema = "adipolab.c0.v1";
   const priorDataSchema = "adipolab.c0.v2";
   const dataSchema = "adipolab.c0.v3";
@@ -437,7 +447,17 @@
     status.dataset.error = String(error);
   }
 
+  function hasSessionDraft() {
+    const readings = Array.from(fields.values()).some(({ inputs }) => inputs.some(input => input.value !== ""));
+    return readings || Array.from(noteFields.values()).some(input => input.value !== "");
+  }
+
+  function syncDraftState() {
+    document.documentElement.toggleAttribute("data-session-dirty", dirty || hasSessionDraft());
+  }
+
   function syncControls() {
+    syncDraftState();
     const hasData = Boolean(baseline || records.size || attachments.size);
     element("download").disabled = busy || !hasData;
     element("lock").disabled = busy || !hasData;
@@ -578,6 +598,7 @@
     date.readOnly = false;
     element("save").textContent = "Adicionar sessão";
     element("cancel").hidden = true;
+    syncDraftState();
   }
 
   function editRecord(row) {
@@ -595,6 +616,7 @@
     for (const [key, input] of noteFields) input.value = row.observations[key] ?? "";
     element("save").textContent = "Salvar correção";
     element("cancel").hidden = false;
+    syncDraftState();
     feedback("status", "Editando a sessão de " + displayDate(row.date) + ".");
     const firstInput = fields.get(Object.keys(row.sites)[0])?.inputs[0] ||
       noteFields.get(Object.keys(row.observations)[0]);
@@ -824,6 +846,7 @@
     }
   }
 
+  form.addEventListener("input", syncDraftState);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (busy) return;
@@ -902,9 +925,7 @@
   });
 
   element("lock").addEventListener("click", () => {
-    const measurementDraft = Array.from(fields.values()).some(({ inputs }) => inputs.some(input => input.value !== ""));
-    const hasDraft = measurementDraft || Array.from(noteFields.values()).some(input => input.value !== "");
-    if ((dirty || hasDraft) && !window.confirm("Fechar as medidas desta aba sem baixar as alterações?")) return;
+    if ((dirty || hasSessionDraft()) && !window.confirm("Fechar as medidas desta aba sem baixar as alterações?")) return;
     baseline = null;
     records.clear();
     attachments.clear();

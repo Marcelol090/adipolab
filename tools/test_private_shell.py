@@ -23,6 +23,109 @@ class Quiet(SimpleHTTPRequestHandler):
 server = ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}"
+
+def check_mobile_workspace(browser):
+    context = browser.new_context(viewport={"width": 390, "height": 844},
+                                  is_mobile=True, has_touch=True, reduced_motion="reduce")
+    page = context.new_page()
+    page.set_default_timeout(8000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url + "/index.html")
+    legacy = """<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>.view{display:none}.view.active{display:block}</style><title>Fixture</title></head>
+    <body><header id="topbar" class="topbar"><div class="topbar-inner">
+    <span id="topbarTitle">Dieta</span><button id="themeBtn">Tema</button></div></header>
+    <main><section class="view active" id="view-dieta" data-title="Dieta"><h1>Arquivo alimentar</h1></section>
+    <section class="view" id="view-medidas" data-title="Medidas"><h1 class="page-head">Medidas</h1></section></main>
+    <nav class="tabbar"><div class="tabbar-grid"></div></nav>
+    <script>
+    function switchTab(id) {
+      document.querySelectorAll(".view").forEach(view=>view.classList.remove("active"));
+      const target = document.getElementById("view-" + id);
+      if (target) {
+        target.classList.add("active");
+        document.getElementById("topbarTitle").textContent = target.dataset.title;
+      }
+      window.scrollTo(0,0);
+    }
+    document.getElementById("themeBtn").addEventListener("click",()=>document.documentElement.classList.toggle("dark"));
+    </script></body></html>"""
+    iv = re.search(r'const iv=Uint8Array\.from\("([0-9a-f]+)"', original).group(1)
+    encrypted = page.evaluate("""async ({iv, legacy}) => {
+        const bytes = Uint8Array.from(iv.match(/../g), x => parseInt(x,16));
+        const key = await crypto.subtle.importKey("raw",new Uint8Array(32).fill(34),"AES-GCM",false,["encrypt"]);
+        const result = await crypto.subtle.encrypt({name:"AES-GCM",iv:bytes},key,new TextEncoder().encode(legacy));
+        return btoa(String.fromCharCode(...new Uint8Array(result)));
+    }""", {"iv": iv, "legacy": legacy})
+    fixture = re.sub(pattern, lambda _: "const encrypted=" + json.dumps(encrypted) + ";", original, flags=re.S)
+    fixture_url = url + "/index.html?fixture=mobile"
+    def open_workspace(tab):
+        tab.route(fixture_url, lambda route: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=fixture))
+        tab.goto(fixture_url)
+        tab.locator("#key").fill("22" * 32)
+        tab.locator("#go").click()
+        expect(tab.locator("#view-inicio")).to_be_visible()
+
+    def check_geometry(tab, width):
+        assert tab.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        header = tab.locator("#topbar").bounding_box()
+        assert header["y"] == 0 and header["height"] <= 70
+        sizes = tab.locator("#private-nav button").evaluate_all("(buttons) => buttons.map(button => button.offsetHeight)")
+        assert all(height >= 44 for height in sizes), (width, sizes)
+
+    open_workspace(page)
+    check_geometry(page, 390)
+    expect(page.locator("#adipolab-c0-review")).to_be_hidden()
+    expect(page.locator(".topbar-inner")).to_be_hidden()
+    expect(page.locator(".tabbar")).to_be_hidden()
+    expect(page.locator("#topbarTitle")).to_have_text("Início")
+    for width in (320, 768, 1440):
+        with browser.new_context(viewport={"width": width, "height": 844}, is_mobile=width < 768,
+                                 has_touch=width < 768, reduced_motion="reduce") as viewport_context:
+            tab = viewport_context.new_page()
+            open_workspace(tab)
+            check_geometry(tab, width)
+    output = ROOT / "artifacts" / "private-reading"
+    output.mkdir(parents=True, exist_ok=True)
+    page.screenshot(path=str(output / "mobile-unlocked-home.png"), animations="disabled")
+    page.locator('#view-inicio [data-journal-anchor="note-food"]').click()
+    iframe = page.frame_locator("iframe.private-journal-frame")
+    food = iframe.locator("#note-food")
+    expect(food).to_be_visible()
+    expect(iframe.locator(".bar")).to_be_hidden()
+    page.wait_for_function("""() => {
+      const frame = document.querySelector("iframe");
+      const field = frame.contentDocument?.querySelector("#note-food");
+      if (!field) return false;
+      const a = frame.getBoundingClientRect().top + field.getBoundingClientRect().top;
+      return a >= document.querySelector(".private-journal-nav").getBoundingClientRect().bottom && a < innerHeight-100;
+    }""")
+    food.fill("Registro fictício")
+    expect(iframe.locator("html")).to_have_attribute("data-session-dirty", "")
+    page.locator('#private-nav [data-tab="medidas"]').click()
+    expect(page.locator("#view-medidas")).to_be_visible()
+    page.locator('#private-nav [data-tab="estudo"]').click()
+    expect(page.locator("#private-cycle-picker button")).to_have_count(10)
+    page.locator("#private-cycle-picker button").nth(7).click()
+    expect(page.locator("#private-cycle-name")).to_have_text("Mensuração regional por imagem")
+    expect(page.locator("#private-cycle-journal")).to_be_hidden()
+    page.locator('#private-nav [data-tab="mais"]').click()
+    page.get_by_text("Estudos e limites", exact=True).click()
+    expect(page.locator("#adipolab-c0-review")).to_be_visible()
+    page.get_by_role("button", name="Alternar tema").click()
+    page.locator('#private-nav [data-tab="diario"]').click()
+    expect(food).to_have_value("Registro fictício")
+    expect(iframe.locator(".vault-panel")).to_have_css("background-color", "rgb(33, 30, 42)")
+    page.locator("#private-exit").click()  # Playwright dismisses the discard confirmation by default.
+    expect(page.locator("#view-diario")).to_be_visible()
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#private-exit").click()
+    expect(page.locator("#unlock")).to_be_visible()
+    assert not errors, errors
+    context.close()
+
 try:
     with sync_playwright() as pw:
         chrome=Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
@@ -139,8 +242,10 @@ try:
         expect(review).to_have_count(0)
         expect(page.locator("#key")).to_have_value("")
         assert not errors,errors
+        page.close()
+        check_mobile_workspace(browser)
         browser.close()
 finally:
     server.shutdown()
     server.server_close()
-print("PASS AES-GCM synthetic unlock, original ciphertext and IV, and in-app C0 food and product review")
+print("PASS AES-GCM, private navigation, embedded C0 draft and theme, and return to locked access")

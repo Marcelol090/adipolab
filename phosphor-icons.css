@@ -25,3 +25,4 @@
 
 .glyph-clipboard{mask-image:url("./assets/phosphor/clipboard.svg");-webkit-mask-image:url("./assets/phosphor/clipboard.svg")}
 .research-dock a[aria-current="page"] .glyph-document{mask-image:url("./assets/phosphor/document-fill.svg");-webkit-mask-image:url("./assets/phosphor/document-fill.svg")}
+.glyph-moon{mask-image:url("./assets/phosphor/moon.svg");-webkit-mask-image:url("./assets/phosphor/moon.svg")}

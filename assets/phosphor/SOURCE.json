@@ -121,6 +121,11 @@
       "name": "clipboard",
       "source": "assets/regular/clipboard-text.svg",
       "git_blob": "0da38e15bc9421925b064d4c06a89faf43883cd6"
+    },
+    {
+      "name": "moon",
+      "source": "assets/regular/moon.svg",
+      "git_blob": "20fca6341b6ac209064eb107b2fbc12f6f24f507"
     }
   ]
 }
