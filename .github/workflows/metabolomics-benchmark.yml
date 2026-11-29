@@ -1,0 +1,43 @@
+name: XCMS and CAMERA public benchmark
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/metabolomics-benchmark.yml'
+      - 'tools/depot_scenarios.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: metabolomics
+          create-args: >-
+            -c conda-forge -c bioconda bioconductor-camera bioconductor-xcms bioconductor-faahko
+      - shell: micromamba-shell {0}
+        run: |
+          Rscript --vanilla - <<'RS'
+          library(xcms)
+          library(CAMERA)
+          directory <- system.file("cdf", package="faahKO")
+          files <- list.files(directory, pattern="[.]cdf$", full.names=TRUE, recursive=TRUE, ignore.case=TRUE)
+          stopifnot(length(files) >= 2)
+          peaks <- xcmsSet(files[1:2], method="matchedFilter", fwhm=30)
+          groups <- group(peaks, method="density", minfrac=0.5, bw=30)
+          annotated <- xsAnnotate(groups)
+          annotated <- groupFWHM(annotated)
+          annotated <- findIsotopes(annotated)
+          tab <- getPeaklist(annotated)
+          stopifnot(nrow(tab)>0, "isotopes" %in% names(tab))
+          write.csv(tab,"benchmark-peaks.csv",row.names=FALSE)
+          print(dim(tab))
+          sessionInfo()
+          RS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: faahKO-camera-peaks
+          path: benchmark-peaks.csv
