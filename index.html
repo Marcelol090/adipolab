@@ -46,6 +46,123 @@
     <img src="./assets/editorial/medida.webp" width="920" height="614" alt="">
   </div>
 </main>
+<template id="private-mobile-template">
+  <div class="private-app-bar">
+    <button class="private-wordmark" type="button" data-private-target="inicio" aria-label="AdipoLab, início">adipolab<span>.</span></button>
+    <span class="private-header-context"></span>
+    <button class="private-exit" id="private-exit" type="button"><span class="ui-glyph glyph-lock" aria-hidden="true"></span>Sair</button>
+  </div>
+  <nav id="private-nav" class="private-dock" aria-label="Área privada">
+    <button type="button" data-tab="inicio" data-private-target="inicio" aria-controls="view-inicio"><span class="ui-glyph glyph-home" aria-hidden="true"></span><span>Início</span></button>
+    <button type="button" data-tab="diario" data-private-target="diario" aria-controls="view-diario"><span class="ui-glyph glyph-clipboard" aria-hidden="true"></span><span>Diário</span></button>
+    <button type="button" data-tab="medidas" data-private-target="medidas" aria-controls="view-medidas"><span class="ui-glyph glyph-ruler" aria-hidden="true"></span><span>Medidas</span></button>
+    <button type="button" data-tab="estudo" data-private-target="estudo" aria-controls="view-estudo"><span class="ui-glyph glyph-calendar" aria-hidden="true"></span><span>Ciclos</span></button>
+    <button type="button" data-tab="mais" data-private-target="mais" aria-controls="view-mais"><span class="ui-glyph glyph-filter" aria-hidden="true"></span><span>Mais</span></button>
+  </nav>
+
+  <section id="view-inicio" class="view private-view" data-title="Início" aria-labelledby="private-home-title">
+    <div class="private-page-heading">
+      <h1 id="private-home-title" tabindex="-1">Sessão C0</h1>
+      <p>Registre alimentação, medidas e rotina no mesmo diário.</p>
+    </div>
+    <div class="private-home-grid">
+      <article class="private-start">
+        <div class="private-start-copy">
+          <h2>Linha de base</h2>
+          <p>Abra o diário para começar uma sessão ou continuar seu registro protegido.</p>
+          <button class="private-primary" type="button" data-private-target="diario">Abrir diário C0 <span class="ui-glyph glyph-chevron-right" aria-hidden="true"></span></button>
+        </div>
+      </article>
+      <section class="private-quick" aria-labelledby="private-quick-title">
+        <h2 id="private-quick-title">Registrar agora</h2>
+        <div class="private-rows">
+          <button type="button" data-private-target="diario" data-journal-anchor="note-food">
+            <span class="private-icon-well"><span class="ui-glyph glyph-clipboard" aria-hidden="true"></span></span>
+            <span><strong>Alimentação</strong><small>Refeições, porções e bebidas</small></span>
+            <span class="ui-glyph glyph-chevron-right private-arrow" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-private-target="diario" data-journal-anchor="record-title">
+            <span class="private-icon-well green"><span class="ui-glyph glyph-ruler" aria-hidden="true"></span></span>
+            <span><strong>Medidas</strong><small>Leituras por região e condições</small></span>
+            <span class="ui-glyph glyph-chevron-right private-arrow" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-private-target="diario" data-journal-anchor="note-medication">
+            <span class="private-icon-well"><span class="ui-glyph glyph-calendar" aria-hidden="true"></span></span>
+            <span><strong>Rotina</strong><small>Produtos em uso e tolerabilidade</small></span>
+            <span class="ui-glyph glyph-chevron-right private-arrow" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+    </div>
+    <div class="private-rows private-cycle-shortcut">
+      <button type="button" data-private-target="estudo">
+        <span class="private-icon-well"><span class="ui-glyph glyph-library" aria-hidden="true"></span></span>
+        <span><strong>Ciclos C0 a C9</strong><small>Perguntas, evidências e critérios de avaliação</small></span>
+        <span class="ui-glyph glyph-chevron-right private-arrow" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="view-diario" class="view private-view" data-title="Diário" aria-labelledby="private-journal-title">
+    <div class="private-page-heading">
+      <h1 id="private-journal-title" tabindex="-1">Diário C0</h1>
+      <p>Organize o registro da sessão e salve uma cópia protegida para continuar depois.</p>
+    </div>
+    <div class="private-jump private-journal-nav" role="group" aria-label="Seções do diário">
+      <button type="button" data-private-target="diario" data-journal-anchor="vault-title">Arquivo</button>
+      <button type="button" data-private-target="diario" data-journal-anchor="note-food" aria-label="Alimentação">Refeições</button>
+      <button type="button" data-private-target="diario" data-journal-anchor="record-title">Medidas</button>
+      <button type="button" data-private-target="diario" data-journal-anchor="note-medication">Rotina</button>
+      <button type="button" data-private-target="diario" data-journal-anchor="history-title">Histórico</button>
+    </div>
+    <p class="private-journal-status" id="private-journal-status" role="status">Abrindo diário…</p>
+    <div id="private-journal-slot"></div>
+  </section>
+
+  <section id="view-estudo" class="view private-view" data-title="Ciclos" aria-labelledby="private-cycles-title">
+    <div class="private-page-heading">
+      <h1 id="private-cycles-title" tabindex="-1">Ciclos do estudo</h1>
+      <p>O C0 acompanha a linha de base. C1 a C9 reúnem perguntas de pesquisa e critérios de avaliação.</p>
+    </div>
+    <div class="private-cycle-picker" id="private-cycle-picker" role="group" aria-label="Selecionar ciclo"></div>
+    <article class="private-cycle-detail" id="private-cycle-detail" aria-labelledby="private-cycle-name">
+      <div class="private-cycle-intro">
+        <h2 id="private-cycle-name" aria-live="polite"></h2>
+        <p id="private-cycle-description"></p>
+      </div>
+      <div class="private-cycle-facts">
+        <div><h3>Evidência disponível</h3><p id="private-cycle-evidence"></p></div>
+        <div><h3>Critério de avaliação</h3><p id="private-cycle-criterion"></p></div>
+      </div>
+      <div class="private-cycle-actions">
+        <button class="private-primary" id="private-cycle-journal" type="button" data-private-target="diario">Abrir diário C0</button>
+        <a class="private-text-link" id="private-cycle-source" href="/evidence.html" target="_blank" rel="noopener noreferrer">Consultar fontes <span class="ui-glyph glyph-chevron-right" aria-hidden="true"></span></a>
+      </div>
+    </article>
+  </section>
+
+  <section id="view-mais" class="view private-view" data-title="Mais" aria-labelledby="private-more-title">
+    <div class="private-page-heading"><h1 id="private-more-title" tabindex="-1">Mais</h1></div>
+    <section class="private-panel" aria-labelledby="private-preferences-title">
+      <h2 id="private-preferences-title">Preferências</h2>
+      <div id="private-preferences" class="private-original-actions"></div>
+    </section>
+    <details class="private-panel private-disclosure" id="private-evidence">
+      <summary>Estudos e limites</summary>
+      <div id="private-evidence-content"></div>
+    </details>
+    <details class="private-panel private-disclosure">
+      <summary>Arquivo anterior</summary>
+      <p>Consulte os materiais e registros das versões anteriores do projeto.</p>
+      <div class="private-jump">
+        <button type="button" data-private-target="dieta">Alimentação e horários</button>
+        <button type="button" data-private-target="ativos">Ativos</button>
+        <button type="button" data-private-target="ciclos">Fases</button>
+        <button type="button" data-private-target="compras">Compras</button>
+      </div>
+    </details>
+  </section>
+</template>
 <template id="private-notice-template">
   <aside id="adipolab-evidence-notice" role="note" aria-label="Privacidade e limitações científicas">
     <div class="notice-layout">
@@ -836,12 +953,18 @@ document.getElementById("unlock").addEventListener("submit", async function (eve
     const payload = Uint8Array.from(atob(encrypted), char => char.charCodeAt(0));
     const decoded = await crypto.subtle.decrypt({name: "AES-GCM", iv}, key, payload);
     const markup = new TextDecoder("utf-8", {fatal: true}).decode(decoded);
+    const workspace = document.getElementById("private-mobile-template").innerHTML;
     const notice = document.getElementById("private-notice-template").innerHTML;
     const review = document.getElementById("private-c0-review-template").innerHTML;
-    const styles = '<link rel="stylesheet" href="/aurora.css"><link rel="stylesheet" href="/private-chrome.css"><link rel="stylesheet" href="/evidence-notice.css">';
+    const styles = '<link rel="stylesheet" href="/aurora.css"><link rel="stylesheet" href="/private-chrome.css">' +
+      '<link rel="stylesheet" href="/design-tokens.css"><link rel="stylesheet" href="/phosphor-icons.css">' +
+      '<link rel="stylesheet" href="/evidence-notice.css"><link rel="stylesheet" href="/private-mobile.css">';
+    const scripts = '<script src="/cycle-catalog.js" defer><\/script><script src="/private-mobile.js" defer><\/script>';
+    const templates = '<template id="private-mobile-template">' + workspace + '</template>' +
+      '<template id="private-evidence-template">' + notice + review + '</template>';
     field.value = "";
     document.open();
-    document.write(markup.replace(/<\/head>/i, styles + "</head>").replace(/<body\b[^>]*>/i, tag => tag + notice + review));
+    document.write(markup.replace(/<\/head>/i, styles + scripts + "</head>").replace(/<body\b[^>]*>/i, tag => tag + templates));
     document.close();
   } catch (error) {
     status.textContent = "Não foi possível desbloquear. Confira a chave e a versão do aplicativo.";
