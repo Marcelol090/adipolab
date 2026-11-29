@@ -19,7 +19,7 @@ class GlyphCraft(unittest.TestCase):
   root=ROOT/"assets/phosphor"
   manifest=json.loads((root/"SOURCE.json").read_text())
   self.assertEqual(manifest["commit"],"2b75f3ad12b420c9504ef05df8d2564a28f8500e")
-  self.assertEqual(len(manifest["files"]),22)
+  self.assertEqual(sorted(item["name"] for item in manifest["files"]), sorted(f.stem for f in root.glob("*.svg")))
   self.assertIn("MIT License",(root/"LICENSE").read_text())
   for item in manifest["files"]:
    data=(root/(item["name"]+".svg")).read_bytes()
