@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ftvge3JChG+oMVMGziZoouDSh8Hkdb2iD2orcW8hUj4='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5VLIZGPe1Bw3dhda5QgaKSkk9uv4+HM8SQ+83GQfhkM='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
   <title>AdipoLab · Registro C0</title>
   <style>
@@ -223,6 +223,10 @@
     .days button[aria-pressed=true] {background:var(--tint);color:var(--accent);font-weight:750}
     .days button[data-saved]::after {content:"";position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--accent)}
     .days button:hover {box-shadow:inset 0 0 0 1px var(--input-line)}
+    .meal-picker {padding:14px;border:1px solid var(--border);background:var(--paper);border-radius:14px;margin:12px 0}
+    .meal-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+    .meal-options button {min-height:44px;border:1px solid var(--border);background:var(--quiet);color:var(--text);font-weight:600}
+    .meal-options button:hover,.meal-options button:focus-visible {background:var(--tint);border-color:var(--accent)}
   </style>
 </head>
 <body>
@@ -314,6 +318,8 @@
         <fieldset id="session-notes">
           <legend>Alimentação e rotina</legend>
           <p class="hint" id="food-hint">Anote o que consumiu, com horários e porções aproximadas. Inclua bebidas, apetite e desconfortos que queira discutir. A sessão também pode conter só observações.</p>
+          <div class="meal-picker" role="group" aria-label="Acrescentar refeição ao diário"><strong>Qual refeição deseja registrar?</strong>
+          <div class="meal-options"><button type="button">Café da manhã</button><button type="button">Almoço</button><button type="button">Lanche</button><button type="button">Jantar</button></div></div>
           <div id="notes" class="notes"></div>
         </fieldset>
         <div class="actions">
@@ -339,6 +345,14 @@
   <section class="panel" aria-labelledby="research-title">
     <h2 id="research-title">Evidência para o C0</h2>
     <p class="hint">O C0 documenta linha de base e rotina. A evidência disponível é insuficiente para indicar um esquema pessoal de ganho seletivo de gordura.</p>
+    <details class="record"><summary>Alimentação e ganho de gordura corporal</summary>
+      <p>No estudo do Pennington Biomedical, 25 adultos receberam dietas com diferentes teores de proteína. O ganho de gordura foi semelhante entre os grupos, enquanto a massa livre de gordura respondeu de modo diferente. O estudo não identifica uma distribuição ideal de proteína para ampliar quadril, glúteos ou coxas. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3777747/" target="_blank" rel="noopener noreferrer">Ensaio de alimentação controlada</a></p>
+      <p>Em Uppsala, maior ingestão de gordura saturada durante a superalimentação promoveu maior acúmulo de gordura no fígado em comparação com a poli-insaturada. A análise da massa magra não encontrou diferença significativa entre os grupos. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6839433/" target="_blank" rel="noopener noreferrer">Gordura hepática</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38636844/" target="_blank" rel="noopener noreferrer">Massa magra</a></p>
+    </details>
+    <details class="record"><summary>PPARγ e proteínas envolvidas na diferenciação</summary>
+      <p>PPARG é o gene que codifica o receptor PPARγ. Estudos britânicos de famílias com variantes que prejudicam sua função associaram essas variantes a lipodistrofia parcial e resistência à insulina. Esses estudos não demonstram que ativar o receptor em todo o corpo produz o efeito inverso em regiões escolhidas. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1386124/" target="_blank" rel="noopener noreferrer">Pesquisa sobre PPARγ em humanos</a></p>
+      <p>Na USP, um estudo de pré-adipócitos murinos mostrou que a proteína amiloide sérica A aumentou a proliferação, mas inibiu a diferenciação. Mais células precursoras não garantem mais adipócitos maduros. <a href="https://teses.usp.br/teses/disponiveis/9/9136/tde-23082013-154210/pt-br.html" target="_blank" rel="noopener noreferrer">Tese da USP</a></p>
+    </details>
     <details class="record">
       <summary>Alimentação</summary>
       <p>O PREVENTOMICS estudou planos personalizados para perda de peso. Para o C0, o registro do que já se consome ajuda a revisar adequação, tolerância e contexto das medidas. <a href="https://pubmed.ncbi.nlm.nih.gov/35839545/" target="_blank" rel="noopener noreferrer">PREVENTOMICS</a> · <a href="https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf" target="_blank" rel="noopener noreferrer">Guia Alimentar brasileiro</a></p>
@@ -524,6 +538,21 @@
     noteFields.set(key, input);
     label.append(input);
     element("notes").append(label);
+  }
+
+  for (const button of document.querySelectorAll(".meal-options button")) {
+    button.addEventListener("click", () => {
+      const field = noteFields.get("food");
+      const entry = (field.value.trim() ? "\n" : "") + button.textContent + " — ";
+      if (field.value.length + entry.length > field.maxLength) {
+        feedback("status", "O registro atingiu o limite de texto.", true);
+        return;
+      }
+      field.value += entry;
+      field.focus();
+      field.setSelectionRange(field.value.length, field.value.length);
+      field.dispatchEvent(new Event("input", {bubbles:true}));
+    });
   }
 
   function validDate(value) {
