@@ -1,5 +1,7 @@
 # Evidence summary integration
 
+The [C0–C9 research ledger](C0_C9_RESEARCH.md) links the local C0 observation form, the first regression test and the applicable public evidence for each cycle.
+
 The evidence page defaults to aggregate v190 counts verified from the recovered archive at publication, not automatically synchronized. To use the actual SQLite archive, run locally:
 
 ```powershell
