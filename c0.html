@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SO4HrYUTIYAluhLp6g7ZipwfNBYQXfyGR1fOGi1jIlk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ftvge3JChG+oMVMGziZoouDSh8Hkdb2iD2orcW8hUj4='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
   <title>AdipoLab · Registro C0</title>
   <style>
@@ -215,6 +215,14 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
+    .month-head {display:flex;align-items:center;justify-content:space-between;gap:4px}
+    .month-head button {min-width:44px}
+    .days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+    .days span {font-size:.78rem;color:var(--muted)}
+    .days button {min-width:0;min-height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--text);position:relative}
+    .days button[aria-pressed=true] {background:var(--tint);color:var(--accent);font-weight:750}
+    .days button[data-saved]::after {content:"";position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--accent)}
+    .days button:hover {box-shadow:inset 0 0 0 1px var(--input-line)}
   </style>
 </head>
 <body>
@@ -281,6 +289,11 @@
       <div class="panel-heading"><span class="panel-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/></svg></span><h2 id="record-title">Nova sessão</h2></div>
       <p class="hint">Use a fita horizontal, sem comprimir. Mantenha quadril alto, lateral, bumbum e maior perímetro em campos distintos. Repita o mesmo nível em cada coxa.</p>
       <a class="form-jump" href="#session-notes">Ir para alimentação e rotina</a>
+      <details class="record" open><summary>Calendário do diário</summary>
+        <div class="month-head"><button type="button" id="month-back" aria-label="Mês anterior">‹</button><strong id="month-name" aria-live="polite"></strong><button type="button" id="month-next" aria-label="Próximo mês">›</button></div>
+        <div class="days" id="calendar-days" aria-label="Escolher data"></div>
+        <p class="hint" id="month-count"></p>
+      </details>
       <form id="session-form" autocomplete="off">
         <div class="session">
           <label>Data <input id="date" type="date" required></label>
@@ -335,6 +348,12 @@
       <summary>Volufiline e outros cosméticos</summary>
       <p>O dossiê da Sederma incluiu 32 voluntárias, com 28 avaliáveis na última visita. Uma técnica óptica mediu o contorno da parte superior do busto. Na última visita, a mudança média foi +2,2% no lado tratado e +0,9% no lado sem tratamento. O p=0,10 informado corresponde à mudança do lado tratado desde o início. O resultado de 8,4% foi de oito melhores respondedoras. <a href="https://www.crodabeauty.com/en-gb/products/product/3043-volufiline" target="_blank" rel="noopener noreferrer">Página da Croda</a> · <a href="https://patents.google.com/patent/EP2046283A2/en" target="_blank" rel="noopener noreferrer">Estudo na patente da Sederma</a></p>
       <p>A medição foi de superfície, em outra região anatômica. A triagem nominal do projeto abrangeu Volufiline, Adifyline e Commipheroline. Continua pendente evidência independente de aumento de gordura nativa glútea ou femoral. <a href="https://www.mdpi.com/2079-9284/13/5/248" target="_blank" rel="noopener noreferrer">Revisão sobre tópicos</a></p>
+    </details>
+    <details class="record">
+      <summary>Genes, enzimas e distribuição regional</summary>
+      <p>RSPO3 foi investigado em biópsias humanas, células glúteas e abdominais em cultura e peixe-zebra. Em humanos, maior expressão no tecido subcutâneo esteve associada a menor capacidade de armazenamento periférico. O modelo animal testa uma hipótese biológica e não estabelece um tratamento. <a href="https://www.nature.com/articles/s41467-020-16592-z" target="_blank" rel="noopener noreferrer">Estudo e dados suplementares de RSPO3</a></p>
+      <p>A lipoproteína lipase participa do processamento de triglicerídeos. Em um estudo com rastreamento dos ácidos graxos de uma refeição, a captação regional de curto prazo não previu onde ocorreria o ganho posterior. Esse resultado limita cálculos por alimento ou refeição. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3361980/" target="_blank" rel="noopener noreferrer">Estudo com traçador</a></p>
+      <p>Um ensaio com isoflavonas de soja em mulheres após a menopausa avaliou sensibilidade à insulina e leptina. O resultado não demonstra aumento de gordura glútea ou femoral. <a href="https://pubmed.ncbi.nlm.nih.gov/22191384/" target="_blank" rel="noopener noreferrer">Ensaio com isoflavonas</a></p>
     </details>
     <details class="record">
       <summary>Medicamentos</summary>
@@ -590,12 +609,53 @@
     return record;
   }
 
+  let month = today().slice(0, 7);
+  function showMonth() {
+    const start = new Date(month + "-01T12:00:00");
+    const label = start.toLocaleDateString("pt-BR", {month:"long", year:"numeric"});
+    element("month-name").textContent = label;
+    const days = element("calendar-days");
+    days.replaceChildren();
+    for (const name of ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"]) days.append(make("span", name));
+    const last = new Date(start.getFullYear(),start.getMonth()+1,0).getDate();
+    let count = 0;
+    for (let day=1; day<=last; day++) {
+      const key = month + "-" + String(day).padStart(2,"0");
+      const saved = records.has(key);
+      if (saved) count++;
+      const button = make("button", day);
+      button.type = "button";
+      if (day === 1) button.style.gridColumnStart = start.getDay()+1;
+      button.setAttribute("aria-pressed", String(key === date.value));
+      button.setAttribute("aria-label", displayDate(key) + (saved ? ", com registro" : ", sem registro"));
+      button.toggleAttribute("data-saved", saved);
+      button.onclick = () => {
+        if (key === date.value && (!saved || editing === key)) return;
+        if (hasSessionDraft() && !confirm("Trocar de dia e descartar a edição atual?")) return;
+        if (saved) editRecord(records.get(key));
+        else {resetForm(); date.value = key; feedback("status","Sessão de " + displayDate(key));}
+        showMonth();
+      };
+      days.append(button);
+    }
+    element("month-count").textContent = count + (count === 1 ? " dia com registro" : " dias com registro") + " no mês. O ponto marca cada sessão salva.";
+  }
+  function shiftMonth(step) {
+    const start = new Date(month + "-01T12:00:00");
+    start.setMonth(start.getMonth()+step);
+    month = start.getFullYear() + "-" + String(start.getMonth()+1).padStart(2,"0");
+    showMonth();
+  }
+  element("month-back").onclick = () => shiftMonth(-1);
+  element("month-next").onclick = () => shiftMonth(1);
+  date.addEventListener("change", () => {if (validDate(date.value)) {month=date.value.slice(0,7); showMonth();}});
   function resetForm() {
     editing = null;
     form.reset();
     for (const [key, , , legacy] of sites) fields.get(key).group.hidden = Boolean(legacy);
     date.value = today();
     date.readOnly = false;
+    showMonth();
     element("save").textContent = "Adicionar sessão";
     element("cancel").hidden = true;
     syncDraftState();
@@ -605,6 +665,8 @@
     editing = row.date;
     date.value = row.date;
     date.readOnly = true;
+    month = row.date.slice(0,7);
+    showMonth();
     context.value = row.context;
     for (const [key, , , legacy] of sites) {
       const { group, inputs } = fields.get(key);
@@ -652,6 +714,7 @@
   }
 
   function render() {
+    showMonth();
     element("baseline").hidden = !baseline;
     const values = element("baseline-values");
     values.replaceChildren();
