@@ -87,7 +87,7 @@
     #status[data-error="true"], #vault-status[data-error="true"] { color: var(--error); }
     details.record { border-top: 1px solid var(--border); margin-top: 8px; }
     details.record summary { padding: 9px 0; cursor: pointer; font-weight: 650; }
-    .panel a { color: var(--accent); text-underline-offset: .16em; }
+    .panel a, header a { color: var(--accent); text-underline-offset: .16em; }
     .attachments { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
     .attachments button { text-align: start; overflow-wrap: anywhere; }
     dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 10px; margin: 6px 0 10px; font-size: .9rem; }
@@ -103,6 +103,7 @@
     <div class="brand">adipolab · C0</div>
     <h1>Registro de linha de base</h1>
     <p>Use a mesma fita, o mesmo ponto e, quando possível, o mesmo horário. Retire e reposicione a fita entre as duas leituras.</p>
+    <a href="#research-title">Evidência sobre alimentação, Volufiline e substâncias</a>
   </header>
 
   <section class="panel" aria-labelledby="vault-title">
@@ -176,15 +177,24 @@
     <p class="hint">O C0 documenta linha de base e rotina. A evidência disponível é insuficiente para indicar um esquema pessoal de ganho seletivo de gordura.</p>
     <details class="record">
       <summary>Alimentação</summary>
-      <p>Um estudo humano de aumento de ingestão observou ganho de gordura em depósitos abdominais e femorais. O resultado variou conforme a região e não permite prever onde uma pessoa ganhará gordura. <a href="https://pubmed.ncbi.nlm.nih.gov/20921416/" target="_blank" rel="noopener noreferrer">Estudo em humanos</a></p>
+      <p>O aumento de ingestão estudado expandiu depósitos abdominais e da parte inferior do corpo. O LIPOGAIN também demonstrou que dietas com composição diferente podem produzir efeitos distintos sobre gordura visceral e hepática. Falta demonstrar uma estratégia alimentar que dirija o ganho para os depósitos glúteo e femoral de forma segura e persistente. <a href="https://pubmed.ncbi.nlm.nih.gov/20921416/" target="_blank" rel="noopener noreferrer">Estudo de distribuição</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24550191/" target="_blank" rel="noopener noreferrer">LIPOGAIN</a></p>
     </details>
     <details class="record">
-      <summary>Medicamentos e suplementos</summary>
-      <p>O ensaio com pioglitazona mediu formação de adipócitos no tecido femoral. A indicação clínica e os riscos são avaliados separadamente. A bula alerta para retenção de líquido e insuficiência cardíaca. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7718382/" target="_blank" rel="noopener noreferrer">Ensaio</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2ddc491-88a9-4063-9150-443b4fa4330c" target="_blank" rel="noopener noreferrer">Bula</a></p>
+      <summary>Volufiline e outros cosméticos</summary>
+      <p>O dossiê da Sederma incluiu 32 voluntárias, com 28 avaliáveis na última visita. Uma técnica óptica mediu o contorno da parte superior do busto. Na última visita, a mudança média foi +2,2% no lado tratado e +0,9% no lado sem tratamento. O p=0,10 informado corresponde à mudança do lado tratado desde o início. O resultado de 8,4% foi de oito melhores respondedoras. <a href="https://www.crodabeauty.com/en-gb/products/product/3043-volufiline" target="_blank" rel="noopener noreferrer">Página da Croda</a> · <a href="https://patents.google.com/patent/EP2046283A2/en" target="_blank" rel="noopener noreferrer">Estudo na patente da Sederma</a></p>
+      <p>A medição foi de superfície, em outra região anatômica. A triagem nominal do projeto abrangeu Volufiline, Adifyline e Commipheroline. Continua pendente evidência independente de aumento de gordura nativa glútea ou femoral. <a href="https://www.mdpi.com/2079-9284/13/5/248" target="_blank" rel="noopener noreferrer">Revisão sobre tópicos</a></p>
     </details>
     <details class="record">
-      <summary>Géis, cremes e procedimentos</summary>
-      <p>A literatura e as fontes comerciais incluem medidas de contorno e de volume de preenchimento. Permanece pendente a demonstração independente de aumento de gordura glútea nativa com gel tópico. A Anvisa orienta que preenchedores sejam usados nas indicações autorizadas. <a href="https://www.crodabeauty.com/en-gb/products/product/3043-volufiline" target="_blank" rel="noopener noreferrer">Fonte comercial</a> · <a href="https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2018/anvisa-esclarece-sobre-indicacoes-do-pmma" target="_blank" rel="noopener noreferrer">Anvisa</a></p>
+      <summary>Medicamentos</summary>
+      <p>O ensaio com pioglitazona observou um sinal de formação de adipócitos no tecido femoral. Esse desfecho celular é diferente de medir volume glúteo persistente. A bula alerta para retenção de líquido e insuficiência cardíaca. A lipodistrofia local consta como evento adverso na bula da insulina glargina. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7718382/" target="_blank" rel="noopener noreferrer">Ensaio femoral</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2ddc491-88a9-4063-9150-443b4fa4330c" target="_blank" rel="noopener noreferrer">Bula da pioglitazona</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a" target="_blank" rel="noopener noreferrer">Bula da insulina glargina</a></p>
+    </details>
+    <details class="record">
+      <summary>Ingredientes e suplementos</summary>
+      <p>Os dados revistos sobre chá verde e EGCG, curcumina, ácido punícico e amido resistente tipo 2 abrangem peso, cintura, lipídios ou desfechos metabólicos. A evidência é insuficiente para determinar se retirar ou incluir esses itens direciona a distribuição de gordura. <a href="https://www.cochrane.org/pt/evidence/CD008650_green-tea-weight-loss-and-weight-maintenance-overweight-or-obese-adults" target="_blank" rel="noopener noreferrer">Chá verde</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36898635/" target="_blank" rel="noopener noreferrer">Curcumina</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20334708/" target="_blank" rel="noopener noreferrer">Óleo de semente de romã</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38409604/" target="_blank" rel="noopener noreferrer">Amido resistente</a></p>
+    </details>
+    <details class="record">
+      <summary>Géis injetáveis e procedimentos</summary>
+      <p>O acompanhamento de preenchimento glúteo avaliou o contorno e o material introduzido. Para responder à hipótese do projeto, é preciso medir gordura nativa da região. A Anvisa publicou riscos associados ao uso de preenchedores fora das indicações autorizadas. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12719548/" target="_blank" rel="noopener noreferrer">Estudo de preenchimento</a> · <a href="https://www.gov.br/anvisa/pt-br/assuntos/fiscalizacao-e-monitoramento/informes-de-seguranca/copy_of_informe-de-seguranca-ggmon-no-03-2025-cosmetovigilancia" target="_blank" rel="noopener noreferrer">Informe da Anvisa</a></p>
     </details>
     <details class="record">
       <summary>Medidas, imagem e exames</summary>
