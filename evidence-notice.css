@@ -1,6 +1,6 @@
 /* Scientific and privacy information only. Use the private Aurora palette
  * rather than introducing a separate brand above the original app.
- * The complete non-dismissible warning and all three links stay visible. */
+ * Keep the full scientific notice and its links visible. */
 #adipolab-evidence-notice{
  --notice-bg:var(--private-canvas,#fff9f8);--notice-paper:var(--private-paper,#fff);
  --notice-ink:var(--fg,#30234e);--notice-muted:var(--fg-2,#655378);
@@ -17,11 +17,11 @@ html.dark #adipolab-evidence-notice{
 }
 #adipolab-evidence-notice *,#adipolab-evidence-notice *::before{box-sizing:border-box}
 #adipolab-evidence-notice .notice-layout{display:grid;gap:12px;max-inline-size:920px;margin-inline:auto;min-inline-size:0}
-#adipolab-evidence-notice .notice-session{display:flex;align-items:center;justify-content:space-between;gap:8px;min-inline-size:0}
+#adipolab-evidence-notice .notice-session{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-inline-size:0}
 #adipolab-evidence-notice .notice-session-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--notice-muted)}
 #adipolab-evidence-notice .notice-lock,#adipolab-evidence-notice .notice-return>span,#adipolab-evidence-notice .notice-chevron,#adipolab-evidence-notice .notice-action-icon,#adipolab-evidence-notice .evidence-notice-icon{display:inline-block;flex:none;background:currentColor;mask-position:center;mask-repeat:no-repeat;mask-size:contain}
 #adipolab-evidence-notice .notice-lock{inline-size:20px;block-size:20px;mask-image:url('/assets/phosphor/lock.svg');color:var(--notice-brand)}
-#adipolab-evidence-notice a.notice-return{display:flex;align-items:center;justify-content:center;gap:6px;min-block-size:44px;padding:6px 10px;border:1px solid var(--notice-line);border-radius:12px;color:var(--notice-brand);background:var(--notice-paper);font-size:13px;font-weight:600;text-decoration:none;white-space:normal}
+#adipolab-evidence-notice a:is(.notice-return,.notice-c0){display:flex;align-items:center;justify-content:center;gap:6px;min-block-size:44px;padding:6px 10px;border:1px solid var(--notice-line);border-radius:12px;color:var(--notice-brand);background:var(--notice-paper);font-size:13px;font-weight:600;text-decoration:none;white-space:normal}
 #adipolab-evidence-notice .notice-return>span{inline-size:16px;block-size:16px;mask-image:url('/assets/phosphor/chevron-right.svg')}
 #adipolab-evidence-notice .evidence-notice-heading{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:12px;padding:14px;background:var(--notice-warn-bg);color:var(--notice-warn);border:1px solid var(--notice-warn-edge);border-radius:16px}
 #adipolab-evidence-notice .evidence-notice-icon{inline-size:24px;block-size:24px;mask-image:url('/assets/phosphor/warning.svg')}

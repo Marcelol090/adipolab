@@ -4,24 +4,26 @@ O desfecho de interesse é a mudança no volume de gordura subcutânea do glúte
 
 ## Começar o C0
 
-1. Abra o [registro C0](../c0.html). Escolha uma região que consiga medir com conforto e registre duas leituras em centímetros na mesma sessão, retirando e recolocando a fita.
-2. Use o mesmo ponto anatômico, a mesma fita e, quando possível, o mesmo horário em outras sessões. Marque quando as condições da medição forem diferentes. O maior perímetro do quadril é uma referência de superfície. [SISVAN](https://bvsms.saude.gov.br/bvs/publicacoes/orientacoes_basicas_sisvan.pdf)
-3. Baixe o JSON para guardar a sessão. Na próxima, use **Abrir registro** para recuperar o histórico e adicione as novas leituras. Guarde o arquivo em uma pasta pessoal. O repositório usa dados fictícios no teste automatizado.
+1. Na área privada do aplicativo, abra **Registro C0**. O [HTML independente](../c0.html) também funciona no navegador a partir de um arquivo local. Se você tiver uma linha de base protegida, escolha o arquivo e digite a senha dele em **Arquivo protegido**. A data do relato e as medidas informadas ficam em um painel próprio.
+2. Escolha os pontos que consegue medir com conforto e faça duas leituras por ponto e sessão, retirando e recolocando a fita. Use o mesmo ponto anatômico, o mesmo instrumento e, se possível, o mesmo horário. Registre coxas direita e esquerda nos níveis proximal e médio. Mantenha quadril alto, lateral do quadril, bumbum e maior perímetro em campos distintos. [CDC · Manual de antropometria](https://www.cdc.gov/nchs/data/nhanes/nhanes_05_06/BM.pdf) · [SISVAN](https://bvsms.saude.gov.br/bvs/publicacoes/orientacoes_basicas_sisvan.pdf)
+3. Digite uma senha longa e use **Baixar cópia protegida** antes de fechar. Abra a cópia na próxima sessão e adicione as novas leituras. Guarde o arquivo e a senha separadamente. Arquivos antigos do C0 podem ser importados e salvos no formato criptografado. O teste automatizado usa dados fictícios.
 
-A diferença dentro de cada par ajuda a avaliar a técnica de medição. Circunferência é um desfecho de superfície. Para testar se o tecido adiposo mudou, a imagem precisa cobrir a região com segmentação e erro conhecidos. Pesquisa com pessoas no Brasil está sujeita à análise ética prévia. [Lei 14.874/2024, art. 6º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14874.htm)
+Uma medida informada é uma referência. Ela fica separada das duas leituras de uma sessão padronizada. Compare lados no mesmo nível anatômico e preserve o valor original ao repetir. A diferença dentro de cada par ajuda a avaliar a técnica. A circunferência registra a superfície. Para quantificar mudança no tecido adiposo, a imagem precisa cobrir a região com segmentação e erro conhecidos. Pesquisa com pessoas no Brasil está sujeita à análise ética prévia. [Lei 14.874/2024, art. 6º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14874.htm)
+
+O arquivo protegido usa AES-256-GCM com uma chave derivada por PBKDF2-HMAC-SHA-256. A senha do arquivo é independente do acesso ao aplicativo. O leitor usa a memória da aba e o arquivo escolhido, com conexões de rede bloqueadas pela política da página. Feche o registro ou a aba ao terminar.
 
 ## Sequência de pesquisa
 
 | Ciclo | Trabalho que pode avançar | Critério para avançar a conclusão |
 | --- | --- | --- |
-| C0 · Linha de base | Registro pessoal de duas leituras por região e sessão | Técnica repetível. Em pesquisa, estimar viés e mudança mínima detectável com pares coletados no mesmo método. |
-| C1 · Balanço e distribuição | Comparar estudos com gordura regional e total medidas | Contraste regional pré-especificado, população aplicável e incerteza. |
+| C0 · Linha de base | Preservar valores informados e registrar duas leituras por região nas novas sessões | Fixar referências anatômicas. Estimar viés e mudança mínima detectável com pares de uma mesma técnica. |
+| C1 · Balanço e distribuição | Acompanhar peso e perímetros descritivamente. Comparar estudos com medidas diretas de gordura regional e total. | Contraste regional pré-especificado, população aplicável e incerteza. |
 | C2 · Exposição local | Classificar estudos de creme, preenchedor, enxerto e matriz pelo tecido medido | Evidência independente de gordura nativa no depósito, comparador e segurança da exposição relevante. |
 | C3 · Identidade e renovação | Replicar HOXA10 como candidato glúteo e investigar a divergência de HOXA3 | Pareamento por doador, coorte independente e mensuração específica para glúteo e coxa. |
 | C4 · Matriz e fibrose | Cruzar marcadores de matriz com histologia da mesma região | Concordância por doador e depósito com definição explícita do desfecho. |
 | C5 · Metabolismo e segurança | Extrair desfechos metabólicos e eventos adversos por população e indicação | Aplicabilidade clínica da exposição e segurança avaliadas separadamente. |
-| C6 · Água e volume | Comparar medidas independentes de fluido, gordura e músculo | Uma mudança de volume pode ser atribuída apenas com dados do compartimento correspondente. |
-| C7 · Mensuração regional | Validar RM com separação água–gordura em regiões glútea e femoral, quando houver imagem adequada | Cobertura dos mesmos limites anatômicos, erro de segmentação e contraste abdominal e visceral. |
+| C6 · Água e volume | Registrar condições de medição e comparar medidas independentes de fluido, gordura e músculo | Atribuição a um compartimento depende de uma medida específica e validada para ele. |
+| C7 · Mensuração regional | Avaliar RM com separação água–gordura nos depósitos glúteo e femoral em estudos e dados de imagem adequados | Cobertura dos mesmos limites anatômicos, erro de segmentação e contraste abdominal e visceral. |
 | C8 · Multiômica | Testar ENV-09 em dados brutos comparáveis, por doador e por lote | .mzML, manifesto, brancos, QCs independentes e confirmação espectral compatível com o nível de identificação. |
 | C9 · Persistência | Reavaliar as mesmas regiões em visitas comparáveis. A condição histórica sem perda de peso pode ser analisada como estrato. | Mudança acima do erro e persistência em mais de uma visita, com perdas de seguimento e incerteza registradas. |
 
@@ -48,4 +50,4 @@ O rótulo da pioglitazona documenta risco de retenção de fluido e insuficiênc
 - Europe PMC. A consulta temática por título e resumo retornou 85 resultados indexados e a busca nominal por três ingredientes retornou zero. O total bruto inclui desenhos e desfechos diferentes. [Europe PMC](https://europepmc.org/RestfulWebService)
 - Brasil. O portal ReBEC abriu e as buscas públicas por “glúteo” e “gluteal” retornaram HTTP 404. A cobertura brasileira desta rodada vem de literatura indexada, ClinicalTrials.gov e do informe regulatório da Anvisa. A busca foi exploratória e usou fontes públicas. [ReBEC](https://ensaiosclinicos.gov.br/) · [Anvisa](https://www.gov.br/anvisa/pt-br/sistemas/sistema-de-consultas/)
 
-O teste do C0 no GitHub abre o formulário, valida um par fictício, verifica a diferença entre leituras, testa correção, exportação e reabertura do registro, inclusive por arquivo local. O resultado técnico demonstra que o registro funciona.
+O teste do C0 no GitHub valida a importação de uma linha de base fictícia, o registro de pares, a correção, a exportação criptografada e a reabertura, inclusive por arquivo local. Ele também verifica a rejeição de senha errada e de um arquivo alterado. A regressão da área privada verifica que o atalho para o C0 aparece após o desbloqueio.

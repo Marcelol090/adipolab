@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hilj+nnHDkfxGy4JRb4XPjxoTk4isI3f1+gTMHKdEKE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A1h6jo/DggounECUodznz8xqGiDG2Ppfz7LL8Nd925I='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
   <title>AdipoLab · Registro C0</title>
   <style>
@@ -73,17 +73,19 @@
       font: inherit;
     }
     input, select { width: 100%; min-width: 0; font-size: 1rem; }
+    input[type="file"] { font-size: .875rem; }
+    input[type="file"]::file-selector-button { max-width: 100%; }
     button { font-weight: 650; cursor: pointer; }
     button[type="submit"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
     button:disabled { opacity: .55; cursor: default; }
     button:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--accent); }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
-    #status { margin: 10px 0 0; color: var(--accent); }
-    #status[data-error="true"] { color: var(--error); }
+    #status, #vault-status { margin: 10px 0 0; color: var(--accent); }
+    #status[data-error="true"], #vault-status[data-error="true"] { color: var(--error); }
     details.record { border-top: 1px solid var(--border); margin-top: 8px; }
     details.record summary { padding: 9px 0; cursor: pointer; font-weight: 650; }
-    dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 3px 0 10px; font-size: .9rem; }
+    dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 10px; margin: 6px 0 10px; font-size: .9rem; }
     dd { margin: 0; font-variant-numeric: tabular-nums; }
     .history { margin-top: 12px; }
     @media (max-width: 520px) { .regions, .session { grid-template-columns: 1fr; } }
@@ -97,9 +99,35 @@
     <p>Use a mesma fita, o mesmo ponto e, quando possível, o mesmo horário. Retire e reposicione a fita entre as duas leituras.</p>
   </header>
 
+  <section class="panel" aria-labelledby="vault-title">
+    <h2 id="vault-title">Arquivo protegido</h2>
+    <p id="storage-note">O arquivo é aberto e criptografado neste navegador. Baixe uma cópia antes de fechar a aba e guarde a senha separadamente.</p>
+    <form id="vault-form" autocomplete="off">
+      <div class="session">
+        <label>Arquivo C0 <input id="local-file" type="file" accept=".json,application/json"></label>
+        <label>Senha do arquivo
+          <input id="vault-password" type="password" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="open" type="submit">Abrir arquivo</button>
+        <button id="download" type="button" disabled>Baixar cópia protegida</button>
+        <button id="lock" type="button" disabled>Fechar registro</button>
+      </div>
+    </form>
+    <p id="vault-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="baseline" class="panel" aria-labelledby="baseline-title" hidden>
+    <h2 id="baseline-title">Medidas informadas</h2>
+    <p id="baseline-source" class="hint"></p>
+    <dl id="baseline-values"></dl>
+    <p id="baseline-repeat" class="hint" hidden></p>
+  </section>
+
   <section class="panel" aria-labelledby="record-title">
     <h2 id="record-title">Registrar sessão</h2>
-    <p class="hint">Meça o quadril no ponto de maior circunferência, sem apertar. Nas coxas e na cintura, repita no ponto anatômico que conseguir identificar com segurança. Preencha apenas as regiões medidas. A fita registra a circunferência. O tipo de tecido exige outra medida.</p>
+    <p class="hint">Preencha apenas os pontos medidos. Use a fita horizontal, sem apertar. Marque a altura de cada leitura nas coxas e repita no mesmo nível de cada lado. Registre quadril alto, lateral do quadril, bumbum e maior perímetro do quadril como referências distintas.</p>
     <form id="session-form" autocomplete="off">
       <div class="session">
         <label>Data <input id="date" type="date" required></label>
@@ -122,12 +150,6 @@
 
   <section class="panel" aria-labelledby="history-title">
     <h2 id="history-title">Sessões registradas</h2>
-    <p id="storage-note">As medidas ficam nesta aba. Baixe o registro JSON antes de fechar e abra o arquivo aqui na próxima sessão.</p>
-    <div class="actions">
-      <button id="download" type="button" disabled>Baixar registro</button>
-      <button id="open" type="button">Abrir registro</button>
-      <input id="local-file" type="file" accept=".json,application/json" aria-label="Registro C0 em JSON" hidden>
-    </div>
     <p id="empty">Nenhuma sessão nesta aba.</p>
     <div id="history" class="history"></div>
   </section>
@@ -135,24 +157,46 @@
 <script>
 (() => {
   "use strict";
-  const schema = "adipolab.c0.v1";
+  const legacySchema = "adipolab.c0.v1";
+  const dataSchema = "adipolab.c0.v2";
+  const vaultSchema = "adipolab.c0.vault.v2";
+  const iterations = 600000;
+  const fileLimit = 4000000;
+  const dataLimit = 2900000;
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
   const sites = [
-    ["hip", "Quadril"],
-    ["leftThigh", "Coxa esquerda"],
-    ["rightThigh", "Coxa direita"],
-    ["waist", "Cintura"]
+    ["weight", "Peso", "kg"],
+    ["height", "Altura", "m"],
+    ["chest", "Peito", "cm"],
+    ["underbust", "Abaixo do peito", "cm"],
+    ["waist", "Cintura", "cm"],
+    ["highHip", "Quadril alto", "cm"],
+    ["lateralHip", "Lateral do quadril", "cm"],
+    ["buttocks", "Bumbum", "cm"],
+    ["hip", "Quadril · maior perímetro", "cm"],
+    ["upperThighRight", "Coxa de cima direita", "cm"],
+    ["upperThighLeft", "Coxa de cima esquerda", "cm"],
+    ["midThighRight", "Meia coxa direita", "cm"],
+    ["midThighLeft", "Meia coxa esquerda", "cm"],
+    ["leftThigh", "Coxa esquerda · nível sem registro", "cm", true],
+    ["rightThigh", "Coxa direita · nível sem registro", "cm", true]
   ];
+  const siteByKey = new Map(sites.map(site => [site[0], site]));
   const contexts = new Set(["usual", "different", "unknown"]);
   const element = (id) => document.getElementById(id);
   const form = element("session-form");
   const date = element("date");
   const context = element("context");
-  const download = element("download");
   const localFile = element("local-file");
+  const password = element("vault-password");
   const fields = new Map();
   const records = new Map();
   const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+  let baseline = null;
   let editing = null;
+  let busy = false;
+  let dirty = false;
 
   function today() {
     const now = new Date();
@@ -165,33 +209,43 @@
     return node;
   }
 
-  function showStatus(message, error = false) {
-    const status = element("status");
+  function feedback(id, message, error = false) {
+    const status = element(id);
     status.textContent = message;
     status.dataset.error = String(error);
+  }
+
+  function syncControls() {
+    const hasData = Boolean(baseline || records.size);
+    element("download").disabled = busy || !hasData;
+    element("lock").disabled = busy || !hasData;
+    for (const control of [element("open"), localFile, password]) control.disabled = busy;
+    form.inert = busy;
   }
 
   function displayDate(value) {
     return value.split("-").reverse().join("/");
   }
 
-  for (const [key, name] of sites) {
+  for (const [key, name, unit, legacy] of sites) {
     const group = make("fieldset");
+    group.hidden = Boolean(legacy);
     group.append(make("legend", name));
     const pair = make("div");
     pair.className = "pair";
-    fields.set(key, [1, 2].map((i) => {
-      const label = make("label", "Leitura " + i + " (cm)");
+    const inputs = [1, 2].map((i) => {
+      const label = make("label", "Leitura " + i + " (" + unit + ")");
       const input = make("input");
       input.id = key + "-" + i;
       input.type = "text";
       input.inputMode = "decimal";
       input.maxLength = 7;
-      input.setAttribute("aria-label", name + " · leitura " + i + " (cm)");
+      input.setAttribute("aria-label", name + " · leitura " + i + " (" + unit + ")");
       label.append(input);
       pair.append(label);
       return input;
-    }));
+    });
+    fields.set(key, { group, inputs });
     group.append(pair);
     element("regions").append(group);
   }
@@ -202,35 +256,56 @@
     return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
   }
 
-  function validReading(value) {
-    return typeof value === "number" && Number.isFinite(value) && value > 0 && value < 1000 &&
+  function validReading(value, unit) {
+    const limit = unit === "m" ? 3 : 1000;
+    return typeof value === "number" && Number.isFinite(value) && value > 0 && value < limit &&
       /^\d+(?:\.\d{1,2})?$/.test(String(value));
   }
 
+  function validFields(values) {
+    return values && typeof values === "object" && !Array.isArray(values) &&
+      Object.keys(values).length > 0 && Object.keys(values).every(key => siteByKey.has(key));
+  }
+
+  function validateBaseline(raw) {
+    if (raw === null) return null;
+    if (!raw || !validDate(raw.reportedOn) || !validFields(raw.values) ||
+        !Array.isArray(raw.repeat) || new Set(raw.repeat).size !== raw.repeat.length ||
+        !raw.repeat.every(key => typeof key === "string" && Object.hasOwn(raw.values, key))) {
+      throw new Error("O arquivo tem uma linha de base inválida.");
+    }
+    const values = {};
+    for (const [key, , unit] of sites) {
+      if (!Object.hasOwn(raw.values, key)) continue;
+      const value = raw.values[key];
+      if (!validReading(value, unit)) throw new Error("O arquivo tem uma medida de referência inválida.");
+      values[key] = value;
+    }
+    return { reportedOn: raw.reportedOn, values, repeat: sites.map(site => site[0]).filter(key => raw.repeat.includes(key)) };
+  }
+
   function validateRecord(raw) {
-    if (!raw || !validDate(raw.date) || !contexts.has(raw.context) ||
-        !raw.sites || typeof raw.sites !== "object" || Array.isArray(raw.sites)) return null;
+    if (!raw || !validDate(raw.date) || !contexts.has(raw.context) || !validFields(raw.sites)) return null;
     const measurements = {};
-    for (const [key] of sites) {
-      const pair = raw.sites[key];
+    for (const [key, , unit] of sites) {
       if (!Object.hasOwn(raw.sites, key)) continue;
-      if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(validReading)) return null;
+      const pair = raw.sites[key];
+      if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(value => validReading(value, unit))) return null;
       measurements[key] = pair;
     }
-    if (!Object.keys(measurements).length) return null;
     return { date: raw.date, context: raw.context, sites: measurements };
   }
 
   function readSession() {
     const measurements = {};
-    for (const [key, name] of sites) {
-      const raw = fields.get(key).map(input => input.value.trim());
+    for (const [key, name, unit] of sites) {
+      const raw = fields.get(key).inputs.map(input => input.value.trim());
       if (raw.every(value => value === "")) continue;
       if (!raw.every(value => /^\d{1,3}(?:[.,]\d{1,2})?$/.test(value))) {
-        throw new Error("Preencha as duas leituras em centímetros para " + name.toLowerCase() + ".");
+        throw new Error("Preencha as duas leituras de " + name.toLowerCase() + " (" + unit + ").");
       }
       const pair = raw.map(value => Number(value.replace(",", ".")));
-      if (!pair.every(validReading)) {
+      if (!pair.every(value => validReading(value, unit))) {
         throw new Error("Confira as duas leituras de " + name.toLowerCase() + ".");
       }
       measurements[key] = pair;
@@ -243,6 +318,7 @@
   function resetForm() {
     editing = null;
     form.reset();
+    for (const [key, , , legacy] of sites) fields.get(key).group.hidden = Boolean(legacy);
     date.value = today();
     date.readOnly = false;
     element("save").textContent = "Adicionar sessão";
@@ -254,13 +330,16 @@
     date.value = row.date;
     date.readOnly = true;
     context.value = row.context;
-    for (const [key, inputs] of fields) {
-      inputs.forEach((input, i) => { input.value = row.sites[key]?.[i] ?? ""; });
+    for (const [key, , , legacy] of sites) {
+      const { group, inputs } = fields.get(key);
+      const pair = row.sites[key];
+      group.hidden = Boolean(legacy && !pair);
+      inputs.forEach((input, i) => { input.value = pair?.[i] ?? ""; });
     }
     element("save").textContent = "Salvar correção";
     element("cancel").hidden = false;
-    showStatus("Editando a sessão de " + displayDate(row.date) + ".");
-    fields.get("hip")[0].focus();
+    feedback("status", "Editando a sessão de " + displayDate(row.date) + ".");
+    fields.get(Object.keys(row.sites)[0]).inputs[0].focus();
   }
 
   function orderedRecords() {
@@ -268,23 +347,39 @@
   }
 
   function render() {
+    element("baseline").hidden = !baseline;
+    const values = element("baseline-values");
+    values.replaceChildren();
+    element("baseline-source").textContent = baseline ?
+      "Valores informados em " + displayDate(baseline.reportedOn) + ". Uma leitura por ponto. Data e técnica da medição sem confirmação." : "";
+    const repeat = element("baseline-repeat");
+    repeat.hidden = !baseline?.repeat.length;
+    repeat.textContent = repeat.hidden ? "" :
+      "Prioridade de repetição · " + baseline.repeat.map(key => siteByKey.get(key)[1]).join(", ") + ".";
+    if (baseline) {
+      for (const [key, name, unit] of sites) {
+        if (Object.hasOwn(baseline.values, key)) {
+          values.append(make("dt", name), make("dd", number.format(baseline.values[key]) + " " + unit));
+        }
+      }
+    }
+
     const rows = orderedRecords();
     const history = element("history");
     history.replaceChildren();
     element("empty").hidden = rows.length > 0;
-    download.disabled = rows.length === 0;
     for (const [i, row] of rows.entries()) {
       const card = make("details");
       card.className = "record";
       card.open = i === 0;
       const labelledDate = displayDate(row.date);
       const data = make("dl");
-      for (const [key, name] of sites) {
+      for (const [key, name, unit] of sites) {
         const pair = row.sites[key];
         if (!pair) continue;
         const readings = pair.map(x => number.format(x)).join(" e ");
         const deviation = number.format(Math.abs(pair[0] - pair[1]));
-        data.append(make("dt", name), make("dd", readings + " cm · diferença de " + deviation + " cm"));
+        data.append(make("dt", name), make("dd", readings + " " + unit + " · diferença de " + deviation + " " + unit));
       }
       const edit = make("button", "Editar sessão");
       edit.type = "button";
@@ -293,76 +388,181 @@
       card.append(make("summary", labelledDate), data, edit);
       history.append(card);
     }
+    syncControls();
+  }
+
+  function toBase64(bytes) {
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 8192) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    }
+    return btoa(binary);
+  }
+
+  async function deriveKey(phrase, salt, usage) {
+    if (!globalThis.crypto?.subtle) throw new Error("Abra o registro em um navegador atual, por HTTPS ou com o arquivo HTML salvo no aparelho.");
+    const material = await crypto.subtle.importKey("raw", encoder.encode(phrase), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+      material, { name: "AES-GCM", length: 256 }, false, [usage]);
+  }
+
+  function cipherParams(iv) {
+    return { name: "AES-GCM", iv, additionalData: encoder.encode(vaultSchema), tagLength: 128 };
+  }
+
+  async function unseal(input, phrase) {
+    if (!phrase) throw new Error("Informe a senha do arquivo.");
+    let salt, iv, ciphertext;
+    try {
+      [salt, iv, ciphertext] = [input.salt, input.iv, input.ciphertext].map(value => {
+        if (typeof value !== "string") throw new Error();
+        return Uint8Array.from(atob(value), ch => ch.charCodeAt(0));
+      });
+      if (salt.length !== 16 || iv.length !== 12 || ciphertext.length <= 16 ||
+          ciphertext.length > dataLimit + 16) throw new Error();
+    } catch {
+      throw new Error("O arquivo protegido é inválido.");
+    }
+    const key = await deriveKey(phrase, salt, "decrypt");
+    try {
+      const bytes = await crypto.subtle.decrypt(cipherParams(iv), key, ciphertext);
+      return JSON.parse(decoder.decode(bytes));
+    } catch {
+      throw new Error("Senha incorreta ou arquivo alterado.");
+    }
+  }
+
+  function mergeFile(input) {
+    if (!input || ![dataSchema, legacySchema].includes(input.schema) || !Array.isArray(input.records)) {
+      throw new Error("Escolha um arquivo exportado pelo C0.");
+    }
+    const importedBaseline = input.schema === dataSchema ? validateBaseline(input.baseline) : null;
+    if (baseline && importedBaseline && JSON.stringify(baseline) !== JSON.stringify(importedBaseline)) {
+      throw new Error("Há duas linhas de base diferentes. Abra a outra cópia em uma aba separada.");
+    }
+    const checked = new Map();
+    for (const raw of input.records) {
+      const row = validateRecord(raw);
+      if (!row || checked.has(row.date)) throw new Error("O arquivo tem uma sessão inválida ou repetida.");
+      const existing = records.get(row.date);
+      if (existing && JSON.stringify(existing) !== JSON.stringify(row)) {
+        throw new Error("Há duas versões da sessão de " + displayDate(row.date) + ". Confira qual arquivo quer usar.");
+      }
+      checked.set(row.date, row);
+    }
+    dirty ||= Array.from(records.keys()).some(key => !checked.has(key)) || Boolean(baseline && !importedBaseline);
+    baseline ??= importedBaseline;
+    for (const [key, row] of checked) records.set(key, row);
+    render();
+  }
+
+  async function withVaultAction(action) {
+    if (busy) return;
+    busy = true;
+    syncControls();
+    feedback("vault-status", "Processando arquivo…");
+    try {
+      await action();
+    } catch (error) {
+      feedback("vault-status", error.message, true);
+    } finally {
+      busy = false;
+      syncControls();
+    }
   }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (busy) return;
     try {
       const row = readSession();
       if (!editing && records.has(row.date)) {
         throw new Error("Já existe uma sessão nesta data. Use Editar sessão no registro.");
       }
-      if (editing && row.date !== editing) throw new Error("Confira a data da sessão.");
       records.set(row.date, row);
+      dirty = true;
       resetForm();
       render();
-      showStatus("Sessão registrada. Baixe o arquivo para guardar.");
+      feedback("status", "Sessão registrada nesta aba. Baixe uma cópia protegida para guardar.");
     } catch (error) {
-      showStatus(error.message, true);
+      feedback("status", error.message, true);
     }
   });
 
   element("cancel").addEventListener("click", () => {
     resetForm();
-    showStatus("Edição cancelada.");
+    feedback("status", "Edição cancelada.");
   });
 
-  download.addEventListener("click", () => {
-    const data = JSON.stringify({ schema, records: orderedRecords() }, null, 2) + "\n";
-    const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
-    const link = make("a");
-    link.href = url;
-    link.download = "adipolab-c0-" + today() + ".json";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showStatus("Download do registro iniciado.");
-  });
-
-  element("open").addEventListener("click", () => localFile.click());
-  localFile.addEventListener("change", async () => {
-    const file = localFile.files[0];
-    if (!file) return;
-    try {
-      if (file.size > 4000000) throw new Error("O arquivo excede o tamanho aceito para este registro.");
+  element("vault-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    withVaultAction(async () => {
+      const file = localFile.files[0];
+      if (!file) throw new Error("Escolha o arquivo C0.");
+      if (file.size > fileLimit) throw new Error("O arquivo excede o tamanho aceito.");
       let input;
       try {
         input = JSON.parse(await file.text());
       } catch {
         throw new Error("Escolha um arquivo JSON exportado pelo C0.");
       }
-      if (!input || input.schema !== schema || !Array.isArray(input.records)) {
-        throw new Error("Escolha um arquivo JSON exportado pelo C0.");
+      if (input?.schema === vaultSchema) {
+        const data = await unseal(input, password.value);
+        if (data?.schema !== dataSchema) throw new Error("A versão interna deste arquivo é inválida.");
+        mergeFile(data);
+        feedback("vault-status", "Arquivo aberto neste aparelho. " + records.size + " sessão(ões) nesta aba.");
+      } else if (input?.schema === legacySchema) {
+        mergeFile(input);
+        dirty = true;
+        feedback("vault-status", "Arquivo antigo em texto legível. Baixe uma cópia protegida para guardar.");
+      } else {
+        throw new Error("Escolha um arquivo exportado pelo C0.");
       }
-      const checked = new Map();
-      for (const raw of input.records) {
-        const row = validateRecord(raw);
-        if (!row || checked.has(row.date)) throw new Error("O arquivo tem uma sessão inválida ou repetida.");
-        const existing = records.get(row.date);
-        if (existing && JSON.stringify(existing) !== JSON.stringify(row)) {
-          throw new Error("Há duas versões da sessão de " + displayDate(row.date) + ". Confira qual arquivo quer usar.");
-        }
-        checked.set(row.date, row);
-      }
-      for (const [key, row] of checked) records.set(key, row);
-      render();
-      showStatus("Registro aberto. " + records.size + " sessão(ões) nesta aba.");
-    } catch (error) {
-      showStatus(error.message, true);
-    } finally {
       localFile.value = "";
+      password.value = "";
+    });
+  });
+
+  element("download").addEventListener("click", () => {
+    if (password.value.length < 16) {
+      feedback("vault-status", "Para proteger a cópia, use uma senha com pelo menos 16 caracteres.", true);
+      password.focus();
+      return;
     }
+    withVaultAction(async () => {
+      const data = encoder.encode(JSON.stringify({ schema: dataSchema, baseline, records: orderedRecords() }));
+      if (data.length > dataLimit) throw new Error("O histórico excede o tamanho aceito para exportação.");
+      if (!globalThis.crypto?.subtle) throw new Error("Este navegador não está pronto para criptografar o arquivo.");
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(password.value, salt, "encrypt");
+      const bytes = new Uint8Array(await crypto.subtle.encrypt(cipherParams(iv), key, data));
+      const envelope = { schema: vaultSchema, salt: toBase64(salt), iv: toBase64(iv), ciphertext: toBase64(bytes) };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(envelope) + "\n"], { type: "application/json" }));
+      const link = make("a");
+      link.href = url;
+      link.download = "AdipoLab_C0_protegido.json";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      password.value = "";
+      dirty = false;
+      feedback("vault-status", "Download iniciado. Guarde o arquivo e a senha separadamente.");
+    });
+  });
+
+  element("lock").addEventListener("click", () => {
+    const hasDraft = Array.from(fields.values()).some(({ inputs }) => inputs.some(input => input.value !== ""));
+    if ((dirty || hasDraft) && !window.confirm("Fechar as medidas desta aba sem baixar as alterações?")) return;
+    baseline = null;
+    records.clear();
+    dirty = false;
+    element("vault-form").reset();
+    resetForm();
+    render();
+    feedback("status", "");
+    feedback("vault-status", "Registro fechado.");
   });
 
   resetForm();

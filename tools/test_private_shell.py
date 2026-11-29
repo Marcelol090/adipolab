@@ -37,6 +37,7 @@ try:
         for glyph in page.locator(".entry-links .header-symbol").all():
             assert glyph.evaluate("(i)=>getComputedStyle(i).maskImage.includes('phosphor/')")
         expect(page.locator("#adipolab-evidence-notice")).to_have_count(0)
+        expect(page.locator(".notice-c0")).to_have_count(0)
         # Only synthetic content and a synthetic key, never the user's key.
         iv=re.search(r'const iv=Uint8Array\.from\("([0-9a-f]+)"',original).group(1)
         encrypted=page.evaluate("""async (ivHex) => {
@@ -63,6 +64,14 @@ try:
         expect(page.locator("#adipolab-evidence-notice")).to_be_visible()
         expect(page.locator("#adipolab-evidence-notice a[href='/evidence.html']")).to_have_attribute("href","/evidence.html")
         expect(page.locator("#adipolab-evidence-notice a[href='/cycle-review.html']")).to_be_visible()
+        c0 = page.locator("#adipolab-evidence-notice a[href='/c0.html']")
+        expect(c0).to_be_visible()
+        expect(c0).to_have_attribute("rel", "noopener noreferrer")
+        with page.expect_popup() as opened:
+            c0.click()
+        expect(opened.value.locator("#vault-title")).to_have_text("Arquivo protegido")
+        expect(opened.value.locator("#baseline")).to_be_hidden()
+        opened.value.close()
         expect(page.locator("#key")).to_have_count(0)
         expect(page.locator("#adipolab-evidence-notice .evidence-notice-heading")).to_be_visible()
         expect(page.locator("#adipolab-evidence-notice .evidence-notice-links")).to_have_css("display","grid")

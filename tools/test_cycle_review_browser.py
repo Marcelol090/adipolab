@@ -1,4 +1,5 @@
 """Public cycle review UI regression; no private inputs or clinical data."""
+import base64
 import json
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -41,11 +42,65 @@ def check_c0(browser, url, width, scheme, offline=False):
     page.goto(url)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     expect(page.locator("#download")).to_be_disabled()
+    expect(page.locator("#baseline")).to_be_hidden()
+    password = page.locator("#vault-password")
+    file = page.locator("#local-file")
+    vault_status = page.locator("#vault-status")
+    phrase = "senha-de-teste-sintetica"
+
+    def choose(name, data):
+        file.set_input_files({"name": name, "mimeType": "application/json", "buffer": data})
+        page.locator("#open").click()
+
+    fixture = page.evaluate("""async (phrase) => {
+        const schema = "adipolab.c0.vault.v2";
+        const bytes = new TextEncoder();
+        const salt = new Uint8Array(16).fill(5);
+        const iv = new Uint8Array(12).fill(7);
+        const material = await crypto.subtle.importKey("raw", bytes.encode(phrase), "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey(
+            {name:"PBKDF2", salt, iterations:600000, hash:"SHA-256"},
+            material, {name:"AES-GCM", length:256}, false, ["encrypt"]
+        );
+        const values = {
+            weight: 84.1, height: 1.75, chest: 105, underbust: 89, waist: 81,
+            highHip: 106, lateralHip: 108, buttocks: 109, upperThighRight: 61,
+            upperThighLeft: 62, midThighRight: 52, midThighLeft: 56
+        };
+        const data = bytes.encode(JSON.stringify({
+            schema:"adipolab.c0.v2",
+            baseline: {reportedOn:"2000-01-02", values, repeat:["midThighRight","midThighLeft"]},
+            records:[]
+        }));
+        const encrypted = await crypto.subtle.encrypt(
+            {name:"AES-GCM", iv, additionalData:bytes.encode(schema)}, key, data
+        );
+        const encode = buffer => btoa(String.fromCharCode(...new Uint8Array(buffer)));
+        return {schema, salt:encode(salt), iv:encode(iv), ciphertext:encode(encrypted)};
+    }""", phrase)
+    password.fill("outro-codigo-de-teste")
+    choose("sintetico.json", json.dumps(fixture).encode())
+    expect(vault_status).to_contain_text("Senha incorreta ou arquivo alterado")
+    expect(page.locator("#baseline")).to_be_hidden()
+    expect(page.locator("#download")).to_be_disabled()
+    password.fill(phrase)
+    page.locator("#open").click()
+    expect(vault_status).to_contain_text("Arquivo aberto")
+    expect(password).to_have_value("")
+    expect(page.locator("#baseline-values dd")).to_have_count(12)
+    expect(page.locator("#baseline-values")).to_contain_text("1,75 m")
+    expect(page.locator("#baseline-values")).to_contain_text("Meia coxa direita52 cm")
+    expect(page.locator("#baseline-source")).to_contain_text("Uma leitura por ponto")
+    expect(page.locator("#empty")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
     page.locator("#date").fill("2000-02-29")
     page.locator("#hip-1").fill("60,25")
     page.locator("#save").click()
     expect(page.locator("#status")).to_contain_text("duas leituras")
     page.locator("#hip-2").fill("60.75")
+    page.locator("#midThighRight-1").fill("51,6")
+    page.locator("#midThighRight-2").fill("52")
     page.locator("#save").click()
     expect(page.locator("#history")).to_contain_text("diferença de 0,5 cm")
     expect(page.locator("details.record")).to_have_count(1)
@@ -53,33 +108,59 @@ def check_c0(browser, url, width, scheme, offline=False):
     page.locator("#hip-2").fill("60,50")
     page.get_by_role("button", name="Salvar correção").click()
     expect(page.locator("#history")).to_contain_text("diferença de 0,25 cm")
+    page.locator("#download").click()
+    expect(vault_status).to_contain_text("pelo menos 16")
+    password.fill(phrase)
     with page.expect_download() as download:
-        page.get_by_role("button", name="Baixar registro").click()
+        page.locator("#download").click()
     result = download.value.path().read_bytes()
-    assert json.loads(result) == {
-        "schema": "adipolab.c0.v1",
-        "records": [{"date": "2000-02-29", "context": "usual", "sites": {"hip": [60.25, 60.5]}}],
-    }
+    exported = json.loads(result)
+    assert set(exported) == {"schema", "salt", "iv", "ciphertext"}
+    assert exported["schema"] == fixture["schema"]
+    assert exported["salt"] != fixture["salt"] and exported["iv"] != fixture["iv"]
+    assert b"60.25" not in result and b"baseline" not in result and b"records" not in result
     if not offline:
         assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0")
+
     page.reload()
     expect(page.locator("#empty")).to_be_visible()
-    file = page.locator("#local-file")
-    file.set_input_files({"name": "sintetico.json", "mimeType": "application/json", "buffer": result})
+    expect(page.locator("#baseline")).to_be_hidden()
+    damaged = bytearray(base64.b64decode(exported["ciphertext"]))
+    damaged[-1] ^= 1
+    tampered = {**exported, "ciphertext": base64.b64encode(damaged).decode()}
+    password.fill(phrase)
+    choose("alterado.json", json.dumps(tampered).encode())
+    expect(vault_status).to_contain_text("Senha incorreta ou arquivo alterado")
+    expect(page.locator("#baseline")).to_be_hidden()
+    choose("sintetico.json", result)
     expect(page.locator("#history")).to_contain_text("29/02/2000")
+    expect(page.locator("#history")).to_contain_text("60,25 e 60,5")
+    expect(page.locator("#history")).to_contain_text("51,6 e 52")
+    expect(page.locator("#baseline-values dd")).to_have_count(12)
     if not offline:
-        conflict = json.loads(result)
-        conflict["records"][0]["sites"]["hip"][0] = 64
-        file.set_input_files({
-            "name": "conflito.json", "mimeType": "application/json",
-            "buffer": json.dumps(conflict).encode(),
-        })
-        expect(page.locator("#status")).to_contain_text("duas versões")
+        old = {"schema": "adipolab.c0.v1", "records": [
+            {"date": "2000-02-29", "context": "usual", "sites": {"hip": [64, 60.5]}}
+        ]}
+        choose("conflito.json", json.dumps(old).encode())
+        expect(vault_status).to_contain_text("duas versões")
         expect(page.locator("#history")).to_contain_text("60,25 e 60,5")
+        old["records"][0] = {"date": "2000-03-01", "context": "usual", "sites": {"leftThigh": [53, 54]}}
+        choose("registro-v1.json", json.dumps(old).encode())
+        expect(vault_status).to_contain_text("texto legível")
+        expect(page.locator("#history")).to_contain_text("Coxa esquerda · nível sem registro")
+        page.get_by_role("button", name="Editar sessão de 01/03/2000").click()
+        expect(page.locator("#leftThigh-1")).to_have_value("53")
+        page.locator("#cancel").click()
+        expect(page.locator("#leftThigh-1")).to_be_hidden()
+        page.once("dialog", lambda dialog: dialog.accept())
         assert page.evaluate("localStorage.length === 0 && sessionStorage.length === 0")
+    page.locator("#lock").click()
+    expect(page.locator("#history")).to_be_empty()
+    expect(page.locator("#baseline")).to_be_hidden()
+    expect(password).to_have_value("")
     assert not errors and not remote, (errors, remote)
     context.close()
-    print(f"PASS C0 synthetic measurements, local download and import: {width}px {scheme} offline={offline}")
+    print(f"PASS C0 synthetic baseline, wrong password, ciphertext tampering, exports and round trip: {width}px {scheme} offline={offline}")
 
 
 try:
