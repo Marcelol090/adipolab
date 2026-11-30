@@ -1,0 +1,24 @@
+name: MS2 library controls
+on:
+  pull_request:
+    paths: ['tools/depot_ms2.R', '.github/workflows/ms2-controls.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: ms2
+          create-args: >-
+            -c conda-forge -c bioconda bioconductor-metaboannotation bioconductor-spectra
+      - shell: micromamba-shell {0}
+        run: Rscript tools/depot_ms2.R
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ms2-reference-controls
+          path: ms2-library-matches.csv
