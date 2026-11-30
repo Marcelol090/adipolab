@@ -24,16 +24,16 @@ const cycleReview = [
   },
   {
     title: "Identidade e renovação celular",
-    description: "Investigar diferenças de expressão entre tecido glúteo e abdominal.",
+    description: "Contar os novos adipócitos em pares glúteo–abdômen ou coxa–abdômen da mesma doadora.",
     evidence: "HOXA10 foi maior no glúteo em 9 de 10 pares exploratórios. HOXA3 apresentou direção diferente da descrita em outra coorte.",
-    criterion: "Replicar em coorte independente, com pareamento por doadora, controle de múltiplos testes e análise própria para a coxa.",
+    criterion: "Usar o local documentado na coleta. HOXA10 complementa a conferência. O catálogo indica quais extratos foram testados em células humanas ou murinas.",
     source: "verified-audit"
   },
   {
     title: "Matriz extracelular e fibrose",
-    description: "Relacionar marcadores de remodelação com medidas independentes do tecido.",
+    description: "Testar se a matriz 3D acrescenta benefício à combinação molecular.",
     evidence: "FN1, COL6A3 e THBS1 permaneceram exploratórios no painel pareado.",
-    criterion: "Conferir histologia ou outra medida validada de fibrose no mesmo doador e depósito, com replicação.",
+    criterion: "Comparar matriz isolada, moléculas isoladas e combinação. Medir novos adipócitos, hipóxia e vascularização separadamente.",
     source: "verified-audit"
   },
   {
@@ -60,8 +60,8 @@ const cycleReview = [
   {
     title: "Multiômica e controle analítico",
     description: "Revisar etapas de XCMS, controles de qualidade e confiança na identificação molecular.",
-    evidence: "A auditoria no Neon abrange matrizes processadas. O acervo completo de aquisições brutas permanece pendente.",
-    criterion: "Confirmar dados brutos, amostras de controle, brancos e evidência espectral antes de interpretar identificações.",
+    evidence: "O teste PestMix encontrou 75 correspondências em 29 espectros de aquisição. Cada lote de extrato do laboratório exige verificação própria.",
+    criterion: "Conferir marcador com padrão, branco de processo, limite de detecção de DEHP e variabilidade dos controles.",
     source: "verified-audit"
   },
   {
@@ -72,3 +72,4 @@ const cycleReview = [
     source: "scientific-closure"
   }
 ];
+

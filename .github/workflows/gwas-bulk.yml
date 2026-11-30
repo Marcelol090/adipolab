@@ -1,0 +1,47 @@
+name: Independent GWAS bulk verification
+on:
+  pull_request:
+    paths: ['.github/workflows/gwas-bulk.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bulk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch full ontology-annotated release and approved genes
+        run: |
+          curl -fsSL --retry 3 --max-time 300 -o release.zip https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-associations_ontology-annotated-full.zip
+          curl -fsSL --retry 3 -o hgnc.tsv https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt
+          sha256sum release.zip hgnc.tsv > checksums.txt
+      - run: |
+          python - <<'PY'
+          import csv,io,re,zipfile,collections
+          with open("hgnc.tsv") as f:
+              coding={r["symbol"] for r in csv.DictReader(f,delimiter="\t") if r["status"]=="Approved" and r["locus_group"]=="protein-coding gene"}
+          traits={"EFO_0007788","OBA_1000025"}
+          variants=collections.defaultdict(set); genes=collections.defaultdict(set); counts=collections.Counter()
+          with zipfile.ZipFile("release.zip") as z, open("significant.csv","w") as out:
+              w=csv.writer(out);w.writerow(["trait","study","rsids","mapped_coding","p"])
+              for member in z.namelist():
+                  if member.startswith("__") or not member.endswith((".tsv",".txt")):continue
+                  with z.open(member) as stream:
+                      for row in csv.DictReader(io.TextIOWrapper(stream,encoding="utf-8-sig"),delimiter="\t"):
+                          for trait in traits.intersection(re.findall(r"(?:EFO|OBA)_\d+",row["MAPPED_TRAIT_URI"])):
+                              if not row["P-VALUE"] or float(row["P-VALUE"])>=5e-8:continue
+                              v=set(re.findall(r"\brs\d+\b",row["SNPS"]))
+                              g=coding.intersection(re.findall(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*",row["MAPPED_GENE"]))
+                              counts[trait]+=1;variants[trait].update(v);genes[trait].update(g)
+                              w.writerow([trait,row["STUDY ACCESSION"],"|".join(sorted(v)),"|".join(sorted(g)),row["P-VALUE"]])
+          assert all(counts[t]>0 for t in traits),counts
+          print("COUNTS",dict(counts))
+          print("SHARED GENES",sorted(set.intersection(*genes.values())))
+          print("SHARED RSIDS",sorted(set.intersection(*variants.values())))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-bulk-gwas
+          path: |
+            significant.csv
+            checksums.txt

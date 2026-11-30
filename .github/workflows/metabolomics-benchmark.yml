@@ -1,0 +1,27 @@
+name: XCMS and CAMERA public benchmark
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/metabolomics-benchmark.yml'
+      - 'tools/depot_ms1.R'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: metabolomics
+          create-args: >-
+            -c conda-forge -c bioconda bioconductor-camera=1.66.0 bioconductor-xcms=4.8.0 bioconductor-faahko
+      - shell: micromamba-shell {0}
+        run: |
+          Rscript --vanilla tools/depot_ms1.R
+      - uses: actions/upload-artifact@v4
+        with:
+          name: faahKO-camera-peaks
+          path: benchmark-peaks.csv

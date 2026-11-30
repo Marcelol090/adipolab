@@ -1,0 +1,18 @@
+name: Public GWAS trait comparison
+on:
+  pull_request:
+    paths: ['.github/workflows/gwas-comparison.yml', 'tools/gwas_coding_overlap.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export exact mapped traits from GWAS Catalog
+        run: python tools/gwas_coding_overlap.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gwas-exact-traits
+          path: '*.csv'

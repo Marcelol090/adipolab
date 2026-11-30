@@ -1,0 +1,15 @@
+source("tools/natural_depots/lot_rules.R")
+method <- data.frame(analyte=c("aglycone","DEHP"),kind=c("target","contaminant"),
+                     lod_area=2,loq_area=4,spike_expected_area=10)
+roles <- c("sample","process_blank","spike",rep("pooled_qc",3))
+x <- data.frame(analyte=rep(method$analyte,each=6),role=rep(roles,2),
+                area=c(10,0,10,9,10,11, 0,0,10,9,10,11),score=1)
+check <- function(x) lot_decision(x,method)
+stopifnot(all(check(x)$pass20))
+bad <- x;bad$area[7] <- 2;stopifnot(!check(bad)$pass20[2])
+bad <- x;bad$area[2] <- 2;stopifnot(!check(bad)$pass20[1])
+bad <- x;bad$score[1] <- .69;stopifnot(!check(bad)$pass20[1])
+bad <- x;bad$area[3] <- 3;stopifnot(!check(bad)$pass20[1])
+bad <- x;bad$area[4:6] <- c(7.5,10,12.5)
+stopifnot(!check(bad)$pass20[1],check(bad)$pass30[1])
+cat("6 synthetic lot scenarios passed\n")
