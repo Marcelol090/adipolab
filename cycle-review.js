@@ -78,6 +78,7 @@ function selectCycle(index) {
   document.getElementById("cycle-number").textContent = "C" + index;
   document.getElementById("record-cycle").textContent = "C" + index;
   document.getElementById("c0-record-link").hidden = index !== 0;
+  document.getElementById("natural-catalog").hidden = ![3, 4, 8].includes(index);
   document.getElementById("cycle-source").setAttribute("href", "./evidence.html#" + review.source);
 }
 
@@ -148,3 +149,4 @@ for (const button of railButtons) {
 rail.addEventListener("scroll", syncRail, {passive: true});
 new ResizeObserver(syncRail).observe(rail);
 syncRail();
+
