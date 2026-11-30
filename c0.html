@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DoL3cTEXoETfwSlYCWkZL8xGsUl82L9jmD1C18/la70='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lAO/UNHfXDTQAeu1joTbybACogm3JjUsA8qe8/uskqc='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
   <title>AdipoLab · Registro C0</title>
   <style>
@@ -356,6 +356,10 @@
 
   <section class="panel" aria-labelledby="research-title">
     <h2 id="research-title">Evidência para o C0</h2>
+    <details class="record"><summary>Medida pessoal, associação ou hipótese?</summary>
+      <p><strong>Medida pessoal.</strong> Registre o ponto anatômico, a data, as leituras e o contexto. Uma aplicação registrada documenta exposição.</p>
+      <p><strong>Associação populacional.</strong> Um gene mapeado em um GWAS indica uma relação estatística na amostra estudada. Tamanho mamário e gigantomastia são desfechos distintos.</p>
+      <p><strong>Hipótese de pesquisa.</strong> Para testar seletividade, o ganho absoluto glúteo ou femoral precisa superar um limiar definido antes da análise e superar a mudança no abdômen subcutâneo. Expressão basal e perímetro medem outros desfechos.</p></details>
     <details class="record"><summary>Como ler os resultados genéticos</summary>
       <p>O GWAS Catalog registra associações populacionais para razão cintura–quadril ajustada pelo IMC e tamanho mamário. Nenhum desses registros estabelece diagnóstico de gigantomastia, genótipo individual ou resposta a uma dieta. No diário, acompanhe o ponto anatômico e a data de cada medida.</p>
       <p><a href="https://www.ebi.ac.uk/gwas/efotraits/EFO_0007788" target="_blank" rel="noopener noreferrer">Razão cintura–quadril</a> · <a href="https://www.ebi.ac.uk/gwas/efotraits/OBA_1000025" target="_blank" rel="noopener noreferrer">Tamanho mamário</a></p></details>
@@ -556,6 +560,8 @@
       input.setAttribute("aria-describedby", "food-hint");
       input.placeholder = "Horário, alimentos, porções e bebidas";
     }
+    if (key === "topical") input.placeholder = "Ciclo (C0–C9), produto e veículo conforme rótulo, região, horário, reação da pele e data de suspensão";
+    if (key === "medication") input.placeholder = "Ciclo, nome, quantidade usada conforme rótulo ou prescrição, horário e tolerância";
     input.maxLength = noteLimit;
     noteFields.set(key, input);
     label.append(input);
