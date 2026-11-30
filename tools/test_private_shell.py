@@ -81,12 +81,19 @@ def check_mobile_workspace(browser):
     expect(page.locator(".topbar-inner")).to_be_hidden()
     expect(page.locator(".tabbar")).to_be_hidden()
     expect(page.locator("#topbarTitle")).to_have_text("Início")
-    for width in (320, 768, 1440):
+    for width in (320, 390, 768, 1440):
         with browser.new_context(viewport={"width": width, "height": 844}, is_mobile=width < 768,
                                  has_touch=width < 768, reduced_motion="reduce") as viewport_context:
             tab = viewport_context.new_page()
             open_workspace(tab)
             check_geometry(tab, width)
+            tab.locator("#private-nav [data-tab=estudo]").click()
+            for i in range(1,10):
+                tab.get_by_role("button",name=f"Avançar para C{i}",exact=True).click()
+                expect(tab.locator("#private-cycle-picker [aria-pressed=true]")).to_have_text(f"C{i}")
+            for i in range(9):
+                tab.get_by_role("button",name="Etapa anterior",exact=True).click()
+            expect(tab.locator("#private-cycle-picker [aria-pressed=true]")).to_have_text("C0")
     output = ROOT / "artifacts" / "private-reading"
     output.mkdir(parents=True, exist_ok=True)
     page.screenshot(path=str(output / "mobile-unlocked-home.png"), animations="disabled")
