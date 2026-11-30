@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5VLIZGPe1Bw3dhda5QgaKSkk9uv4+HM8SQ+83GQfhkM='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DoL3cTEXoETfwSlYCWkZL8xGsUl82L9jmD1C18/la70='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
   <title>AdipoLab · Registro C0</title>
   <style>
@@ -227,6 +227,13 @@
     .meal-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
     .meal-options button {min-height:44px;border:1px solid var(--border);background:var(--quiet);color:var(--text);font-weight:600}
     .meal-options button:hover,.meal-options button:focus-visible {background:var(--tint);border-color:var(--accent)}
+    .day-card {margin:16px 0;padding:16px;border-radius:18px;background:var(--tint);color:var(--text);box-shadow:var(--shadow)}
+    .day-card h3 {margin:2px 0;font-size:1.25rem}
+    .day-card p {margin:0 0 6px}
+    #day-caption {font-size:.83rem;font-weight:650;color:var(--accent)}
+    .day-card nav {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .day-card nav a {display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--input-line);border-radius:12px;background:var(--paper);color:var(--accent);font-weight:650;text-decoration:none}
+    .day-card nav a:hover,.day-card nav a:focus-visible {box-shadow:0 0 0 2px var(--accent)}
   </style>
 </head>
 <body>
@@ -292,12 +299,17 @@
     <section id="session-panel" class="panel" aria-labelledby="record-title">
       <div class="panel-heading"><span class="panel-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/></svg></span><h2 id="record-title">Nova sessão</h2></div>
       <p class="hint">Use a fita horizontal, sem comprimir. Mantenha quadril alto, lateral, bumbum e maior perímetro em campos distintos. Repita o mesmo nível em cada coxa.</p>
-      <a class="form-jump" href="#session-notes">Ir para alimentação e rotina</a>
+
       <details class="record" open><summary>Calendário do diário</summary>
         <div class="month-head"><button type="button" id="month-back" aria-label="Mês anterior">‹</button><strong id="month-name" aria-live="polite"></strong><button type="button" id="month-next" aria-label="Próximo mês">›</button></div>
         <div class="days" id="calendar-days" aria-label="Escolher data"></div>
         <p class="hint" id="month-count"></p>
       </details>
+      <section class="day-card" aria-labelledby="day-title">
+        <p id="day-caption"></p><h3 id="day-title">Seu registro do dia</h3>
+        <p id="day-summary" aria-live="polite"></p>
+        <nav aria-label="Ações do dia"><a href="#regions">Medir</a><a href="#session-notes">Anotar rotina</a><a href="#history-title">Revisar histórico</a></nav>
+      </section>
       <form id="session-form" autocomplete="off">
         <div class="session">
           <label>Data <input id="date" type="date" required></label>
@@ -344,6 +356,9 @@
 
   <section class="panel" aria-labelledby="research-title">
     <h2 id="research-title">Evidência para o C0</h2>
+    <details class="record"><summary>Como ler os resultados genéticos</summary>
+      <p>O GWAS Catalog registra associações populacionais para razão cintura–quadril ajustada pelo IMC e tamanho mamário. Nenhum desses registros estabelece diagnóstico de gigantomastia, genótipo individual ou resposta a uma dieta. No diário, acompanhe o ponto anatômico e a data de cada medida.</p>
+      <p><a href="https://www.ebi.ac.uk/gwas/efotraits/EFO_0007788" target="_blank" rel="noopener noreferrer">Razão cintura–quadril</a> · <a href="https://www.ebi.ac.uk/gwas/efotraits/OBA_1000025" target="_blank" rel="noopener noreferrer">Tamanho mamário</a></p></details>
     <details class="record" id="comparacao-depositos">
       <summary>Glúteo e abdômen · resultados pareados</summary>
       <p><strong>Expressão observada em 10 doadoras.</strong> No conjunto GSE47511, o sinal de PPARG foi maior no glúteo em 8 pares; o de HOXA10, em 9; o de HOXC13, em 5. Cada comparação usa as duas regiões da mesma doadora. O estudo de expressão não mede a resposta a um composto nem prevê centímetros.</p>
@@ -647,6 +662,11 @@
 
   let month = today().slice(0, 7);
   function showMonth() {
+    const selected = records.get(date.value);
+    element("day-caption").textContent = validDate(date.value) ? displayDate(date.value) : "Escolha uma data";
+    element("day-summary").textContent = selected ?
+      "Sessão salva · Pontos medidos: " + Object.keys(selected.sites).length + " · Anotações: " + Object.keys(selected.observations).length :
+      "Dia sem sessão salva. Você pode começar pela medida ou pela rotina.";
     const start = new Date(month + "-01T12:00:00");
     const label = start.toLocaleDateString("pt-BR", {month:"long", year:"numeric"});
     element("month-name").textContent = label;
