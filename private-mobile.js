@@ -95,10 +95,36 @@
     return item;
   });
 
-  function selectCycle(index) {
+  const cycleNavigation = document.createElement("nav");
+  cycleNavigation.className = "private-cycle-actions";
+  cycleNavigation.setAttribute("aria-label", "Percorrer etapas do estudo");
+  const previous = document.createElement("button");
+  const next = document.createElement("button");
+  let currentCycle = 0;
+  for (const button of [previous, next]) {
+    button.type = "button";
+    button.className = "private-primary";
+    cycleNavigation.append(button);
+  }
+  previous.textContent = "Etapa anterior";
+  previous.onclick = () => selectCycle(currentCycle - 1, true);
+  next.onclick = () => selectCycle(currentCycle + 1, true);
+  document.getElementById("private-cycle-detail").append(cycleNavigation);
+
+  function selectCycle(index, announce = false) {
+    if (index < 0 || index >= cycleReview.length) return;
+    currentCycle = index;
+    previous.hidden = index === 0;
+    next.hidden = index === cycleReview.length - 1;
+    next.textContent = "Avançar para C" + (index + 1);
     const cycle = cycleReview[index];
     cycleActions.forEach((button, position) => button.setAttribute("aria-pressed", String(position === index)));
     document.getElementById("private-cycle-name").textContent = cycle.title;
+    if (announce) {
+      const heading = document.getElementById("private-cycle-name");
+      focusElement(heading);
+      heading.scrollIntoView({block: "center"});
+    }
     document.getElementById("private-cycle-description").textContent = cycle.description;
     document.getElementById("private-cycle-evidence").textContent = cycle.evidence;
     document.getElementById("private-cycle-criterion").textContent = cycle.criterion;
