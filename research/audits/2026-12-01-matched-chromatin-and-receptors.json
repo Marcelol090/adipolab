@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-paired-chromatin-receptors-20261201",
+  "parent_audit": "adipolab-observed-differentiation-20261201",
+  "date": "2026-12-01",
+  "scope": "Published human anthropometry and immunohistochemistry, paired adipocyte RNA and quantitative chromatin coverage, held-out depot classification, and intervention endpoint audit.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "IGV 2.17.3 TDFReader + openpyxl + SciPy",
+      "status": "quantitative_paired_analysis_completed",
+      "result": {
+        "sources": [
+          {
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143448/soft/GSE143448_family.soft.gz",
+            "sha256": "40d8b811b54060b5aa6d0a5add2a2898dbd9ebe5ea639428a934876fed64d5b1"
+          },
+          {
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143448/suppl/GSE143448_ExonTPMUniqueGene_Id.xlsx",
+            "sha256": "3b0e65e7fbbd2b082da0d21e3daadfad6f2a47dc6effc95a29ddc0c7681a41c5"
+          },
+          {
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143449/soft/GSE143449_family.soft.gz",
+            "sha256": "8e1761c534045dca4f28ff22e7e68a9710f0cfc8e65d24a8b2a67e11a0307e60"
+          },
+          {
+            "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143449/suppl/filelist.txt",
+            "sha256": "0161b40500c8775d4763111b4009ab3bd341aeed9fec752617e67421058b69bb"
+          }
+        ],
+        "refGene_sha256": "28e7fe22cf1923a6887c7b60e6004c75987f810b8374d4d396021a34ac0410d1",
+        "hg19_annotations": {
+          "PGR": {
+            "transcript": "NM_000926",
+            "chromosome": "chr11",
+            "strand": "-",
+            "tss0": 101000543
+          },
+          "ESR1": {
+            "transcript": "NM_000125",
+            "chromosome": "chr6",
+            "strand": "+",
+            "tss0": 152128816
+          },
+          "PPARG": {
+            "transcript": "NM_015869",
+            "chromosome": "chr3",
+            "strand": "+",
+            "tss0": 12392915
+          },
+          "AR": {
+            "transcript": "NM_000044",
+            "chromosome": "chrX",
+            "strand": "+",
+            "tss0": 66763862
+          },
+          "INSR": {
+            "transcript": "NM_000208",
+            "chromosome": "chr19",
+            "strand": "-",
+            "tss0": 7294424
+          },
+          "LGR4": {
+            "transcript": "NM_018490",
+            "chromosome": "chr11",
+            "strand": "-",
+            "tss0": 27494336
+          }
+        },
+        "tdf_sha256": {
+          "GSM4259632_ATACseq_Sub1_ABD_rep1.bedgraph.tdf": "4ac74913045a6ae1e0f9238c1fea4ed8a2a6feb20e9b84959fbfd2289a80c949",
+          "GSM4259633_ATACseq_Sub1_ABD_rep2.bedgraph.tdf": "564493c486d351a5d9b9d39a443eadb872ab477732a1d0541f6977a4594511e7",
+          "GSM4259634_ATACseq_Sub1_GF_rep1.bedgraph.tdf": "9dbdc96936ddd24f25f2dc78c6e8a3fa0b16fb1f37414930d52e98174d877e32",
+          "GSM4259635_ATACseq_Sub1_GF_rep2.bedgraph.tdf": "eb14742175be0ad8fe0de223d4988ebc85f69102972bbe79bedea2f68eccb921",
+          "GSM4259636_ATACseq_Sub2_ABD_rep1.bedgraph.tdf": "12a7c13bce65fd8f8e649276e14c25370cc892fc7c79bcbedea52fac2005f82a",
+          "GSM4259637_ATACseq_Sub2_ABD_rep2.bedgraph.tdf": "a069768fb47a1a0c71b1503358c640532ae97bd69c0a89a650c096be71499acf",
+          "GSM4259638_ATACseq_Sub2_GF_rep1.bedgraph.tdf": "c39bfb414110380ce5474768b4d0f2c42986de1367b2ded32137cd1767b046d4",
+          "GSM4259639_ATACseq_Sub2_GF_rep2.bedgraph.tdf": "85c7a5f52af6af789d4663e772cba3379d500308cd33135d1d2823a3458310d2",
+          "GSM4259640_ATACseq_Sub3_ABD_rep1.bedgraph.tdf": "3b7b9c898dd54f7f954643c3d6fcdc7a03bd8127e936c7ec38294758152aa0c2",
+          "GSM4259641_ATACseq_Sub3_ABD_rep2.bedgraph.tdf": "d031f0e257efd5adabbf80290eef09aa60e71d3712e66e545eec5517dbeaa653",
+          "GSM4259642_ATACseq_Sub3_GF_rep1.bedgraph.tdf": "b4cdc8316728c5bc9ef3544f3c1922cc18f6b4107ac99390ac1860c3be102bb4",
+          "GSM4259643_ATACseq_Sub3_GF_rep2.bedgraph.tdf": "e530725d75cb5b46da8e94ede4b9028cc33a8fb2ab5f0ba19eb18d5a6aabecdd",
+          "GSM4259644_ATACseq_Sub4_ABD_rep1.bedgraph.tdf": "704c3df418ea9421a60e1528446980cae6ca7fdf08a6f46a9504b962499c9e8c",
+          "GSM4259645_ATACseq_Sub4_ABD_rep2.bedgraph.tdf": "0960cf0f1e6c3c215c0cd4f57007f2870d0fa733b84743f88ff0094c8ebe15a0",
+          "GSM4259646_ATACseq_Sub4_GF_rep1.bedgraph.tdf": "9c9fff1f525b850f3f4efd3366a3073eeb5f3d3d5c27cbaf203065372acacb19",
+          "GSM4259647_ATACseq_Sub4_GF_rep2.bedgraph.tdf": "777aef142fd5c6ab22f41bcb582c1d17617daab0879977f572b11c156507ec22",
+          "GSM4259648_ATACseq_Sub5_ABD_rep1.bedgraph.tdf": "1b3fb547835eb5a4ff602d6913be94ef0194c5e1df0b90b42dbdb2817b8e6863",
+          "GSM4259649_ATACseq_Sub5_ABD_rep2.bedgraph.tdf": "6871ef1da5b6ffef9a59a9d3f79f31bb93192861afb16fc1017704196067aac1",
+          "GSM4259650_ATACseq_Sub5_GF_rep1.bedgraph.tdf": "250bd6aa6d4b87b3b7fff388b39c576609aa6ad6dec07a9066491d6408983c33",
+          "GSM4259651_ATACseq_Sub5_GF_rep2.bedgraph.tdf": "43712b29a485667720bfcfaa17b716c862affc314a5f2f76de092119e48c4f2f",
+          "GSM4259652_ATACseq_Sub6_ABD_rep1.bedgraph.tdf": "49479d7000f8733bc2de1f70e76861ea5e1126d145c6b4a299fa39c35ab89868",
+          "GSM4259653_ATACseq_Sub6_ABD_rep2.bedgraph.tdf": "43c84ce015f13e725340873b5354e6acb54a9cccb9bb4d788459703eb244d69e",
+          "GSM4259654_ATACseq_Sub6_GF_rep1.bedgraph.tdf": "3c5619e8bdec8b4c84369f5fd58c90e400aac93a921455081a40fbee79e66359",
+          "GSM4259655_ATACseq_Sub6_GF_rep2.bedgraph.tdf": "b485be59b92b3bfbf860502a5847ddb3e9899eb4154b984d095dcb28f695ff46",
+          "GSM4259656_ATACseq_Sub7_ABD_rep1.bedgraph.tdf": "be17fd504edb6030101f1b7884cb7c530bfeac30ce34895ab2fe401fbf7aac20",
+          "GSM4259657_ATACseq_Sub7_ABD_rep2.bedgraph.tdf": "bbebae0713b0bce99b65fdd717b477c33bf4808557a842c4aa7a546c554ae907",
+          "GSM4259658_ATACseq_Sub7_GF_rep1.bedgraph.tdf": "0e0c24ba86cda43e739c6c6fff8a4c768febad75e8b8f5ad64d45f61317b0630",
+          "GSM4259659_ATACseq_Sub7_GF_rep2.bedgraph.tdf": "9de75b7ff626e005335dfbc2c80e6d6e34a8fa4ae009408dee4d5403c7689f56",
+          "GSM4259660_ATACseq_Sub8_ABD_rep1.bedgraph.tdf": "1414ed1e154a7535aa18702181e43057c4b572d5a2b0fa6f37c1d186e1888cdd",
+          "GSM4259661_ATACseq_Sub8_ABD_rep2.bedgraph.tdf": "d77c8d6a9cb4c124dde8ec4abc2f6937627839c03ce867062b15ffbf3c6e780c",
+          "GSM4259662_ATACseq_Sub8_GF_rep1.bedgraph.tdf": "abd8414355fb05cf5986bf0ecf682564f1621cbd068d815307c09f525ecb424c",
+          "GSM4259663_ATACseq_Sub8_GF_rep2.bedgraph.tdf": "b4b62e05b1ab331d4db9691d3843383f0e2626d8485d978f57cedfbfe3070949",
+          "GSM4259664_ATACseq_Sub9_ABD_rep1.bedgraph.tdf": "5228faee8975b31ac412d00518047c3038124a2765d2800c77e20cb4e1051a30",
+          "GSM4259665_ATACseq_Sub9_ABD_rep2.bedgraph.tdf": "cd5d1f0ac003ff562226a0657d1a885b1177091e99bb8796f733d4df55765a23",
+          "GSM4259666_ATACseq_Sub9_GF_rep1.bedgraph.tdf": "029900b8377081e8f91c644ccb4937500581c8482db9b0bcd747c3598951e2be",
+          "GSM4259667_ATACseq_Sub9_GF_rep2.bedgraph.tdf": "688cdafb3fefac58ff34e37b932e5e833816634ec948efa6126d70fc4dbf66ef",
+          "GSM4259668_ATACseq_Sub10_ABD_rep1.bedgraph.tdf": "a801d31f3e023847eb11ce89733c9821950a1973f0c41707191998244684e8fe",
+          "GSM4259669_ATACseq_Sub10_ABD_rep2.bedgraph.tdf": "2d1f6478ad7436a1981e248c0fb858c9543d408decafc25a2319bfa0eae5cc17",
+          "GSM4259670_ATACseq_Sub10_GF_rep1.bedgraph.tdf": "baa9bdc1c98ea4506907b2c306b5bf2ea0bf44bb630a9842a945b2db5e2f74c8",
+          "GSM4259671_ATACseq_Sub10_GF_rep2.bedgraph.tdf": "d23e7e1334521db51393b08e0d92435fa596dfd448fe01914072386017ac3165"
+        },
+        "tracks": 40,
+        "donors": 10,
+        "tissue_samples": 20,
+        "window_measurements": 480,
+        "min_covered_fraction": 0.32368,
+        "zero_coverage_windows": 0,
+        "permutations": 14400,
+        "results": [
+          {
+            "gene": "AR",
+            "radius_bp": 1000,
+            "spearman_rho_donor_deltas": -0.52727,
+            "exact_stratified_p": 0.15875,
+            "technical_repeat_spearman_over_20": 0.66917,
+            "median_apple_delta_log2p1": {
+              "ATAC": -0.10783,
+              "RNA": -0.09054
+            },
+            "holm_p_primary": 0.9525
+          },
+          {
+            "gene": "ESR1",
+            "radius_bp": 1000,
+            "spearman_rho_donor_deltas": -0.32121,
+            "exact_stratified_p": 0.3340972222222222,
+            "technical_repeat_spearman_over_20": 0.75789,
+            "median_apple_delta_log2p1": {
+              "ATAC": -0.16577,
+              "RNA": -0.00503
+            },
+            "holm_p_primary": 1
+          },
+          {
+            "gene": "PGR",
+            "radius_bp": 1000,
+            "spearman_rho_donor_deltas": 0.11515,
+            "exact_stratified_p": 0.7620833333333333,
+            "technical_repeat_spearman_over_20": 0.06767,
+            "median_apple_delta_log2p1": {
+              "ATAC": 0.07396,
+              "RNA": 0.11245
+            },
+            "holm_p_primary": 1
+          },
+          {
+            "gene": "LGR4",
+            "radius_bp": 1000,
+            "spearman_rho_donor_deltas": -0.51515,
+            "exact_stratified_p": 0.1740972222222222,
+            "technical_repeat_spearman_over_20": 0.81504,
+            "median_apple_delta_log2p1": {
+              "ATAC": 0.07915,
+              "RNA": -0.02588
+            },
+            "holm_p_primary": 0.9525
+          },
+          {
+            "gene": "PPARG",
+            "radius_bp": 1000,
+            "spearman_rho_donor_deltas": -0.21212,
+            "exact_stratified_p": 0.5736805555555555,
+            "technical_repeat_spearman_over_20": 0.71579,
+            "median_apple_delta_log2p1": {
+              "ATAC": 0.16742,
+              "RNA": -0.18107
+            },
+            "holm_p_primary": 1
+          },
+          {
+            "gene": "INSR",
+            "radius_bp": 1000,
+            "spearman_rho_donor_deltas": -0.10303,
+            "exact_stratified_p": 0.7578472222222222,
+            "technical_repeat_spearman_over_20": 0.56241,
+            "median_apple_delta_log2p1": {
+              "ATAC": -0.12877,
+              "RNA": 0.04281
+            },
+            "holm_p_primary": 1
+          },
+          {
+            "gene": "AR",
+            "radius_bp": 500,
+            "spearman_rho_donor_deltas": -0.30909,
+            "exact_stratified_p": 0.3927083333333333,
+            "technical_repeat_spearman_over_20": 0.70677,
+            "median_apple_delta_log2p1": {
+              "ATAC": -0.15719,
+              "RNA": -0.09054
+            }
+          },
+          {
+            "gene": "ESR1",
+            "radius_bp": 500,
+            "spearman_rho_donor_deltas": -0.0303,
+            "exact_stratified_p": 0.9425694444444445,
+            "technical_repeat_spearman_over_20": 0.68421,
+            "median_apple_delta_log2p1": {
+              "ATAC": -0.26937,
+              "RNA": -0.00503
+            }
+          },
+          {
+            "gene": "PGR",
+            "radius_bp": 500,
+            "spearman_rho_donor_deltas": 0.07879,
+            "exact_stratified_p": 0.8220138888888889,
+            "technical_repeat_spearman_over_20": 0.19549,
+            "median_apple_delta_log2p1": {
+              "ATAC": 0.15567,
+              "RNA": 0.11245
+            }
+          },
+          {
+            "gene": "LGR4",
+            "radius_bp": 500,
+            "spearman_rho_donor_deltas": -0.63636,
+            "exact_stratified_p": 0.09777777777777778,
+            "technical_repeat_spearman_over_20": 0.77143,
+            "median_apple_delta_log2p1": {
+              "ATAC": 0.16365,
+              "RNA": -0.02588
+            }
+          },
+          {
+            "gene": "PPARG",
+            "radius_bp": 500,
+            "spearman_rho_donor_deltas": 0.04242,
+            "exact_stratified_p": 0.9315972222222222,
+            "technical_repeat_spearman_over_20": 0.64211,
+            "median_apple_delta_log2p1": {
+              "ATAC": -0.12894,
+              "RNA": -0.18107
+            }
+          },
+          {
+            "gene": "INSR",
+            "radius_bp": 500,
+            "spearman_rho_donor_deltas": -0.07879,
+            "exact_stratified_p": 0.8170833333333334,
+            "technical_repeat_spearman_over_20": 0.53985,
+            "median_apple_delta_log2p1": {
+              "ATAC": -0.17602,
+              "RNA": 0.04281
+            }
+          }
+        ],
+        "method": "Single prespecified RefSeq TSS per gene. Primary +/-1000bp; +/-500bp descriptive sensitivity. Raw IGV bedGraph signal summed by base divided by full window size; absent intervals contribute zero. Average technical replicates within each donor and depot. Correlate within-donor GF minus ABD log2(1+signal) with same RNA TPM contrast. Two-sided RNA-label permutations within shape; Holm adjustment across six primary genes. No protein or intervention outcome."
+      }
+    },
+    {
+      "tool": "DIABLO / mixOmics",
+      "status": "donor_held_out_depot_classification_completed",
+      "result": {
+        "tool": "DIABLO using mixOmics block.splsda",
+        "version": "6.38.0",
+        "task": "depot classification only; fixed six genes per block, one component, no tuning",
+        "design_weight": 0.1,
+        "evaluation": "leave both samples from one donor out; 10 folds",
+        "rule": "sum of training-SD-scaled nearest-centroid margins from the two DIABLO block scores; ties to ABD",
+        "n": 20,
+        "correct": {
+          "integrated": 10,
+          "rna_only": 9,
+          "atac_only": 7
+        },
+        "correct_by_class": {
+          "integrated": {
+            "ABD": 7,
+            "GF": 3
+          },
+          "rna_only": {
+            "ABD": 4,
+            "GF": 5
+          },
+          "atac_only": {
+            "ABD": 5,
+            "GF": 2
+          }
+        },
+        "permutations": 39,
+        "perm_seed": 20261201,
+        "perm_null_correct": [
+          13,
+          7,
+          10,
+          12,
+          9,
+          11,
+          12,
+          12,
+          12,
+          7,
+          13,
+          9,
+          8,
+          7,
+          14,
+          8,
+          10,
+          12,
+          12,
+          7,
+          13,
+          10,
+          7,
+          7,
+          11,
+          9,
+          13,
+          5,
+          9,
+          10,
+          9,
+          8,
+          7,
+          8,
+          12,
+          7,
+          8,
+          11,
+          7
+        ],
+        "monte_carlo_p": 0.5,
+        "limits": "Small cohort, same source laboratory; no independent validation or formula outcome."
+      }
+    }
+  ],
+  "clinical_cohorts": [
+    {
+      "doi": "10.1515/jpem-2019-0534",
+      "cases": 30,
+      "controls": {
+        "female": 50,
+        "male": 50
+      },
+      "population": "adult women with juvenile-onset gigantomastia",
+      "measurements": "breast gland ER-alpha and PR immunohistochemistry; anthropometry including WHR",
+      "finding": "Higher WHR than female controls, including relative to BMI; no reported correlation of ER or PR expression with the studied ratios. Individual apple classification and gluteofemoral tissue phenotype not established by the accessible report."
+    },
+    {
+      "doi": "10.1210/endocr/bqae026",
+      "cases": 63,
+      "controls": 12,
+      "population": "juvenile or idiopathic macromastia, independent of the previous paper per authors",
+      "measurement": "androgen receptor, age-adjusted group mean H-scores (Table 3)",
+      "mammary_adipose": {
+        "case": 67.15,
+        "control": 139.18,
+        "p": 0.001
+      },
+      "mammary_gland": {
+        "case": 162.15,
+        "control": 251.74,
+        "p": 0.003
+      },
+      "caution": "Mean age 37.02 vs 62.60 years; residual age or hormonal-status confounding possible. Mammary measurements cannot establish the protein levels or function of a gluteal depot."
+    }
+  ],
+  "composition_evidence": [
+    {
+      "comparison": "Algal DHA oil versus 1:1 corn-soybean oil placebo",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3021440/",
+      "duration_months": 4.5,
+      "endpoint": "DHA as a percentage of tissue triglyceride fatty acids",
+      "gluteal": {
+        "active_n": 15,
+        "comparator_n": 10,
+        "active_before": 0.15,
+        "active_after": 0.28,
+        "comparator_before": 0.11,
+        "comparator_after": 0.07,
+        "p_between_changes": 0.001
+      },
+      "abdominal": {
+        "active_n": 13,
+        "comparator_n": 9,
+        "active_before": 0.16,
+        "active_after": 0.27,
+        "comparator_before": 0.13,
+        "comparator_after": 0.09,
+        "p_between_changes": 0.007
+      },
+      "role": "Human reference for fatty-acid incorporation; insufficient for selective increase in gluteofemoral volume."
+    },
+    {
+      "comparison": "Meal fatty acid tracer in female upper-body and lower-body obesity",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/?term=The+influence+of+sex+and+obesity+phenotype+on+meal+fatty+acid+metabolism+before+and+after+weight+loss",
+      "female_n": {
+        "upper_body": 9,
+        "lower_body": 8
+      },
+      "endpoint": "acute meal fatty acid storage per gram of tissue lipid",
+      "finding": "Gluteal relative to abdominal storage advantage observed in lower-body group. Not established in upper-body group. This is not a longitudinal volume outcome or a formal claim of interaction."
+    },
+    {
+      "comparison": "RSPO3 versus vehicle, previously reanalyzed",
+      "source": "https://doi.org/10.1038/s41467-020-16592-z",
+      "role": "Primary-cell reference for cultured lipid response; adding protein decreased gluteal lipid signal in 10/13 experiments from seven women under serum-free conditions."
+    },
+    {
+      "comparison": "pioglitazone versus placebo, external human benchmark",
+      "source": "https://doi.org/10.1007/s00125-020-05281-7",
+      "role": "Femoral new adipocyte fraction; no personalized recommendation or demonstrated selective gluteal volume gain."
+    },
+    {
+      "comparison": "AdipoLab multi-ingredient composition versus vehicle and constituent arms",
+      "role": "No observed paired regional mixture response, order-of-administration effect, muscle-independent volume endpoint or safety result for the target phenotype in the data reviewed."
+    }
+  ],
+  "eligibility": {
+    "unit": "participant with documented features in the same study, with tissue and assay retained",
+    "evidence_gap": "No verified cohort in this analysis linked gigantomastia, individual central distribution, direct gluteal protein measurements and response to an identified composition, with longitudinal fat-specific regional imaging. Breast phenotype is not an individual matching rule for gluteal receptors. No new human trial."
+  }
+}
