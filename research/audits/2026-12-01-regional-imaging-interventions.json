@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-regional-imaging-interventions-20261201",
+  "parent_audit": "adipolab-paired-chromatin-receptors-20261201",
+  "date": "2026-12-01",
+  "scope": "Human intervention studies with measured regional fat outcomes by DXA and CT. Targeted evidence audit.",
+  "release_status": "blocked_for_clinical_inference",
+  "studies": [
+    {
+      "id": "Paniagua-2007",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/17384344/",
+        "https://citeseerx.ist.psu.edu/document?doi=60d31795ef975b091df451736976565c54b4000a&repid=rep1&type=pdf"
+      ],
+      "design": "Randomized three-period isocaloric crossover, 28 days per period",
+      "population": {
+        "n": 11,
+        "women": 7,
+        "men": 4,
+        "eligibility": "Central adiposity and insulin resistance"
+      },
+      "method": "Regional DXA",
+      "endpoint": "Period-end leg fat mass, g",
+      "period_means_g": {
+        "carbohydrate": 7358,
+        "monounsaturated": 8036,
+        "saturated": 8517
+      },
+      "trunk_period_means_g": {
+        "carbohydrate": 16459,
+        "monounsaturated": 14842,
+        "saturated": 14313
+      },
+      "p_reported": "Omnibus ANOVA <0.05",
+      "interpretation": "Weight and total composition remained stable. Period-end contrasts cannot establish absolute gain from baseline or local subcutaneous expansion. Diet patterns differ across multiple components."
+    },
+    {
+      "id": "Walker-1996",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/8561068/"
+      ],
+      "design": "Randomized crossover",
+      "population": {
+        "n": 16,
+        "eligibility": "Type 2 diabetes"
+      },
+      "method": "Regional DXA",
+      "endpoint": "Upper-to-lower fat distribution and total fat change",
+      "total_fat_change_kg": {
+        "high_fiber_high_carbohydrate": -0.83,
+        "modified_fat_high_monounsaturated": -0.87
+      },
+      "interpretation": "Lower-body fat loss was disproportionate during the high-carbohydrate period. Upper and lower fat declined proportionately during the modified-fat period. Regional diet effect P<0.05."
+    },
+    {
+      "id": "Walker-1999",
+      "sources": [
+        "https://www.nature.com/articles/1600835"
+      ],
+      "design": "Randomized two-period crossover, 12 weeks per diet, no washout",
+      "population": {
+        "recruited": 34,
+        "completed": 30,
+        "analyzed": 21,
+        "eligibility": "Postmenopausal women with type 2 diabetes. Analysis restricted to adherent participants."
+      },
+      "method": "Regional DXA",
+      "endpoint": "Mean change in lower-body fat, kg",
+      "change_kg": {
+        "high_carbohydrate": -0.71,
+        "high_monounsaturated": -0.22
+      },
+      "diet_effect_p": 0.04,
+      "interpretation": "Lower-body fat declined on average in both periods. No selective growth or durability endpoint."
+    },
+    {
+      "id": "Shadid-Jensen-2003",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/14578253/",
+        "https://cris.maastrichtuniversity.nl/files/1634246/guid-2a63e8bf-cb81-412a-b45c-5e5c3435e218-ASSET1.0.pdf#page=136"
+      ],
+      "source_locator": "Reprint table 4.5.11",
+      "design": "20-week randomized parallel trial, active diet/exercise comparator",
+      "population": {
+        "n": 39,
+        "eligibility": "Men and premenopausal women with upper-body obesity and insulin resistance"
+      },
+      "method": "Regional DXA and abdominal CT",
+      "endpoint": "DXA leg and total fat mass, kg",
+      "fat_kg": {
+        "pioglitazone": {
+          "leg": [
+            13.8,
+            14.8
+          ],
+          "total": [
+            38,
+            39.3
+          ]
+        },
+        "diet_exercise": {
+          "leg": [
+            11.7,
+            8.7
+          ],
+          "total": [
+            35.8,
+            26.5
+          ]
+        }
+      },
+      "leg_between_arm_change_p": 0.0001,
+      "interpretation": "Leg fat increased on average in the drug arm along with total fat. Comparator underwent active weight loss. DXA leg mass cannot isolate gluteal subcutaneous tissue or predict a change in circumference."
+    },
+    {
+      "id": "McLaughlin-regional-CT",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9413023/"
+      ],
+      "source_locator": "Results and Figure 1",
+      "design": "12-week uncontrolled paired measurements with pioglitazone",
+      "population": {
+        "n": 12,
+        "women": 3,
+        "men": 9,
+        "eligibility": "Insulin resistance"
+      },
+      "method": "CT at mid-right thigh and L4-L5",
+      "endpoint": "Volume in imaged region, cubic cm, with published pre/post P values",
+      "outcomes": {
+        "femoral": {
+          "means": [
+            42,
+            52
+          ],
+          "p": "0.004"
+        },
+        "abdominal_subcutaneous": {
+          "means": [
+            129,
+            142
+          ],
+          "p": "<0.04"
+        },
+        "abdominal_visceral": {
+          "means": [
+            60,
+            53
+          ],
+          "p": "0.04"
+        }
+      },
+      "interpretation": "Femoral and abdominal subcutaneous fat increased together. Regional sampled volumes are not whole-depot volumes."
+    },
+    {
+      "id": "Older-adults-factorial-CT",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3091968/"
+      ],
+      "source_locator": "Table 2 female stratum",
+      "design": "16-week factorial randomized intervention during energy restriction, resistance training and pioglitazone factors",
+      "population": {
+        "women_in_table_by_drug_arm": [
+          19,
+          19
+        ],
+        "eligibility": "Older adults undergoing weight loss"
+      },
+      "method": "CT, 5 cm thigh segment",
+      "endpoint": "Adjusted change in thigh subcutaneous fat, cubic cm per 5 cm segment",
+      "change": {
+        "pioglitazone": -104,
+        "no_pioglitazone": -298
+      },
+      "reported_difference": 194,
+      "reported_95ci": [
+        75,
+        313
+      ],
+      "p": 0.002,
+      "thigh_muscle_adjusted_difference": {
+        "estimate": -21,
+        "ci": [
+          -46,
+          3
+        ],
+        "unit": "cubic cm per 5 cm segment"
+      },
+      "interpretation": "Less fat loss during energy restriction. Separate muscle estimates do not establish isolated expansion."
+    }
+  ],
+  "arithmetic_verification": {
+    "diet_period_end_mean_difference_g_MUFA_minus_CHO": 678,
+    "lower_body_diet_change_difference_kg_MUFA_minus_CHO": 0.49,
+    "drug_arm_leg_change_kg": 1,
+    "drug_arm_total_change_kg": 1.3,
+    "CT_change_cubic_cm": {
+      "femoral": 10,
+      "abdominal_subcutaneous": 13,
+      "abdominal_visceral": -7
+    },
+    "older_women_CT_contrast": 194
+  },
+  "limits": [
+    "Published aggregate means only. No donor-level or cross-cohort linkage, pooling or causal multi-omics analysis.",
+    "None of these six studies jointly identifies central adiposity, gigantomastia, a tissue receptor measurement, and post-intervention selective subcutaneous gluteofemoral gain.",
+    "No conversion from leg mass or sampled cubic centimetres to hip circumference. No personalized formulation or safety conclusion."
+  ]
+}
