@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-accessions-20261130-v12",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-soft-20261130-v11",
+  "scope": "Public GEO/SRA metadata linkage and assay label QC only; no candidate screening or intervention inference.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "NCBI SRA ESearch/Efetch Python",
+      "status": "passed",
+      "metrics": {
+        "missing_gsm": 9,
+        "search_count": 9,
+        "xml_packages": 9,
+        "unambiguous_mapped": 9,
+        "distinct_experiments": 9,
+        "distinct_biosamples": 9,
+        "distinct_runs": 18
+      },
+      "source": {
+        "esearch_checked_utc": "2026-12-01T01:11:54.950582+00:00",
+        "esearch_sha256": "66aeea864b8d0b7c670b2c8831e9a2c3acba03edfadd477ae7b236c91d20bacc",
+        "efetch_sha256": "ad32a859e61c11820bb3d1cf7b1de751d77e1e43205e307e99b9c1155863ee09"
+      },
+      "limitations": "Explicit SOFT links absent, recovered from SRA XML. Runs are not independent donors."
+    },
+    {
+      "tool": "Python accession reconciliation",
+      "status": "passed",
+      "metrics": {
+        "gsm": 313,
+        "biosample": 313,
+        "sra_experiment": 313,
+        "recovered_links": 9,
+        "unmapped": 0
+      },
+      "limitations": "No donor identity verification or raw sequence processing."
+    },
+    {
+      "tool": "Python assay-label concordance",
+      "status": "discrepancy_flagged",
+      "metrics": {
+        "series": "GSE224770",
+        "records": 172,
+        "discordant_title_antibody": 1,
+        "record": "GSM7031641",
+        "title_assay": "H3K27me4",
+        "characteristic_antibody": "H3K27me3",
+        "H3K27me3_title_based_complete_pairs": 9,
+        "H3K27me3_characteristic_based_depot_counts": {
+          "abd": 10,
+          "gf": 10
+        },
+        "ATAC_title_based_balanced_labels": 10,
+        "ATAC_records": 40
+      },
+      "limitations": "Preserve original metadata; exclude discordant record from assay-specific pairing until independently resolved. Do not silently relabel."
+    }
+  ],
+  "notes": [
+    "ST005210 quarantine unchanged.",
+    "No new expression or chromatin signal analysis, biological experiments or clinical formula."
+  ]
+}
