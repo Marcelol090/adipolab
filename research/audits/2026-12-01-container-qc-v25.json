@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-container-qc-20261201-v25",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-msdial-multimodal-20261130-v24",
+  "scope": "Generic synthetic data container serialization and aggregate instrument QC; no biological model or participant linkage.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "MultiAssayExperiment",
+      "version": "1.40.0",
+      "status": "pass_synthetic_roundtrip",
+      "metrics": {
+        "units": 3,
+        "assays": 2,
+        "mappings": 5,
+        "complete_units": 2,
+        "missing_second_modality": 1,
+        "exit": 0,
+        "summary_sha256": "fc096419186fa668b2af3ec998bafc5c0dec4ae9396f04bcb6148cc8197f5614"
+      }
+    },
+    {
+      "tool": "MuData",
+      "version": "0.4.1",
+      "status": "pass_synthetic_roundtrip",
+      "metrics": {
+        "anndata": "0.13.4",
+        "units": 3,
+        "modalities": 2,
+        "common_units": 2,
+        "missing_second_modality": 1,
+        "exit": 0,
+        "h5mu_sha256": "b25e39b2cfe7df30536061fb756d438b15503ed218159cfa15fa5e084cd531cd",
+        "summary_sha256": "f719b6a28b5d384788ee24f1b48be1ef3daa2af3720b1fac311ccb71b3284709"
+      },
+      "limitations": "Isolated Python environment; initial import before installation completed failed, retry passed."
+    },
+    {
+      "tool": "Aggregate container and instrumental QC",
+      "status": "pass",
+      "metrics": {
+        "aggregate_counts_match": true,
+        "instrument_stages": 9,
+        "netcdf_resolved": true,
+        "previous_report_sha256": "6637337981ba513bb64d22325bfc9161534b3b9e92e7fc7bced637e47fad4fe5",
+        "report_sha256": "1d699e0d433860026a1fbd2e79bc9259270df961392b83319399bf8e8c591343",
+        "exit": 0
+      },
+      "limitations": "Instrument report read, not rerun. No real participant mapping, statistical model or data-level fusion."
+    }
+  ],
+  "pending": [
+    "MOFA2/MEFISTO, mixOmics, Muon, image tools not tested",
+    "LCMS MS-DIAL analytical acceptance",
+    "LCIMMS and IMMS raw benchmark",
+    "GCMS quantitative validation",
+    "DIMS independent verification"
+  ],
+  "notes": [
+    "Synthetic arbitrary instrument labels only. No real or clinical data, candidate screening, formulation, model training, merge or deploy."
+  ]
+}
