@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-paired-depot-rna-20261201",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-general-software-qc-20261201-v34",
+  "scope": "Public aggregate baseline RNA, RNA–ATAC study-design linkage and XCMS–CAMERA feature reconciliation.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "Python + openpyxl",
+      "status": "completed_paired_baseline_expression",
+      "method": "Eight project genes. Within each series and shape: gluteofemoral minus abdominal log2(TPM+1), paired by the study subject label. Two-sided exact sign tests omit ties. Holm correction across all 32 comparisons. TPM >=1 in either paired sample is a descriptive sensitivity flag, not an exclusion threshold. Contrasts do not compare cell stages or shapes statistically.",
+      "result": [
+        {
+          "series": "GSE176603",
+          "cell_type": "preadipocytes",
+          "sources": [
+            {
+              "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE176nnn/GSE176603/suppl/GSE176603_ExonTPMUniqueGene_Id.xlsx",
+              "sha256": "e9623e5e4dc2d9b68eb26221c029229dc8547ac457e68729d68b1c9427312a44"
+            },
+            {
+              "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE176nnn/GSE176603/soft/GSE176603_family.soft.gz",
+              "sha256": "bf4dc3f137477725703ed5ff831bd2b7efba8a77f3a0f6dbf4df0a4182887b29"
+            }
+          ],
+          "matched_columns": 34,
+          "paired_by_shape": {
+            "pear": 7,
+            "apple": 10
+          },
+          "estimates": [
+            {
+              "gene": "PPARG",
+              "phenotype": "apple",
+              "pairs": 10,
+              "higher_gf": 2,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 10,
+              "lower_gf": 8,
+              "median_delta_log2_tpm1": -0.1704,
+              "exact_sign_p": 0.109375,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "PPARG",
+              "phenotype": "pear",
+              "pairs": 7,
+              "higher_gf": 4,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 7,
+              "lower_gf": 3,
+              "median_delta_log2_tpm1": 0.06903,
+              "exact_sign_p": 1.0,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "CEBPA",
+              "phenotype": "apple",
+              "pairs": 10,
+              "higher_gf": 9,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 6,
+              "lower_gf": 1,
+              "median_delta_log2_tpm1": 0.28028,
+              "exact_sign_p": 0.021484375,
+              "holm_p": 0.64453125
+            },
+            {
+              "gene": "CEBPA",
+              "phenotype": "pear",
+              "pairs": 7,
+              "higher_gf": 5,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 2,
+              "median_delta_log2_tpm1": 0.36219,
+              "exact_sign_p": 0.453125,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "ADIPOQ",
+              "phenotype": "apple",
+              "pairs": 10,
+              "higher_gf": 0,
+              "equal": 8,
+              "pairs_with_either_tpm_ge1": 0,
+              "lower_gf": 2,
+              "median_delta_log2_tpm1": 0.0,
+              "exact_sign_p": 0.5,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "ADIPOQ",
+              "phenotype": "pear",
+              "pairs": 7,
+              "higher_gf": 2,
+              "equal": 4,
+              "pairs_with_either_tpm_ge1": 0,
+              "lower_gf": 1,
+              "median_delta_log2_tpm1": 0.0,
+              "exact_sign_p": 1.0,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "LPL",
+              "phenotype": "apple",
+              "pairs": 10,
+              "higher_gf": 5,
+              "equal": 3,
+              "pairs_with_either_tpm_ge1": 3,
+              "lower_gf": 2,
+              "median_delta_log2_tpm1": 0.02868,
+              "exact_sign_p": 0.453125,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "LPL",
+              "phenotype": "pear",
+              "pairs": 7,
+              "higher_gf": 3,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 0,
+              "lower_gf": 4,
+              "median_delta_log2_tpm1": -0.09579,
+              "exact_sign_p": 1.0,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "KLF14",
+              "phenotype": "apple",
+              "pairs": 10,
+              "higher_gf": 3,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 1,
+              "lower_gf": 7,
+              "median_delta_log2_tpm1": -0.09752,
+              "exact_sign_p": 0.34375,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "KLF14",
+              "phenotype": "pear",
+              "pairs": 7,
+              "higher_gf": 0,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 1,
+              "lower_gf": 7,
+              "median_delta_log2_tpm1": -0.09072,
+              "exact_sign_p": 0.015625,
+              "holm_p": 0.484375
+            },
+            {
+              "gene": "HOXA10",
+              "phenotype": "apple",
+              "pairs": 10,
+              "higher_gf": 7,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 10,
+              "lower_gf": 3,
+              "median_delta_log2_tpm1": 0.10255,
+              "exact_sign_p": 0.34375,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "HOXA10",
+              "phenotype": "pear",
+              "pairs": 7,
+              "higher_gf": 5,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 7,
+              "lower_gf": 2,
+              "median_delta_log2_tpm1": 0.10016,
+              "exact_sign_p": 0.453125,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "HOXC13",
+              "phenotype": "apple",
+              "pairs": 10,
+              "higher_gf": 8,
+              "equal": 2,
+              "pairs_with_either_tpm_ge1": 0,
+              "lower_gf": 0,
+              "median_delta_log2_tpm1": 0.1129,
+              "exact_sign_p": 0.0078125,
+              "holm_p": 0.25
+            },
+            {
+              "gene": "HOXC13",
+              "phenotype": "pear",
+              "pairs": 7,
+              "higher_gf": 5,
+              "equal": 2,
+              "pairs_with_either_tpm_ge1": 0,
+              "lower_gf": 0,
+              "median_delta_log2_tpm1": 0.07715,
+              "exact_sign_p": 0.0625,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "RSPO3",
+              "phenotype": "apple",
+              "pairs": 10,
+              "higher_gf": 7,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 2,
+              "lower_gf": 3,
+              "median_delta_log2_tpm1": 0.08212,
+              "exact_sign_p": 0.34375,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "RSPO3",
+              "phenotype": "pear",
+              "pairs": 7,
+              "higher_gf": 6,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 2,
+              "lower_gf": 1,
+              "median_delta_log2_tpm1": 0.08241,
+              "exact_sign_p": 0.125,
+              "holm_p": 1.0
+            }
+          ]
+        },
+        {
+          "series": "GSE143448",
+          "cell_type": "adipocytes",
+          "sources": [
+            {
+              "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143448/suppl/GSE143448_ExonTPMUniqueGene_Id.xlsx",
+              "sha256": "3b0e65e7fbbd2b082da0d21e3daadfad6f2a47dc6effc95a29ddc0c7681a41c5"
+            },
+            {
+              "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143448/soft/GSE143448_family.soft.gz",
+              "sha256": "40d8b811b54060b5aa6d0a5add2a2898dbd9ebe5ea639428a934876fed64d5b1"
+            }
+          ],
+          "matched_columns": 20,
+          "paired_by_shape": {
+            "pear": 5,
+            "apple": 5
+          },
+          "estimates": [
+            {
+              "gene": "PPARG",
+              "phenotype": "apple",
+              "pairs": 5,
+              "higher_gf": 0,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 5,
+              "median_delta_log2_tpm1": -0.18107,
+              "exact_sign_p": 0.0625,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "PPARG",
+              "phenotype": "pear",
+              "pairs": 5,
+              "higher_gf": 2,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 3,
+              "median_delta_log2_tpm1": -0.05836,
+              "exact_sign_p": 1.0,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "CEBPA",
+              "phenotype": "apple",
+              "pairs": 5,
+              "higher_gf": 1,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 4,
+              "median_delta_log2_tpm1": -0.25376,
+              "exact_sign_p": 0.375,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "CEBPA",
+              "phenotype": "pear",
+              "pairs": 5,
+              "higher_gf": 3,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 2,
+              "median_delta_log2_tpm1": 0.3112,
+              "exact_sign_p": 1.0,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "ADIPOQ",
+              "phenotype": "apple",
+              "pairs": 5,
+              "higher_gf": 1,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 4,
+              "median_delta_log2_tpm1": -0.11237,
+              "exact_sign_p": 0.375,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "ADIPOQ",
+              "phenotype": "pear",
+              "pairs": 5,
+              "higher_gf": 3,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 2,
+              "median_delta_log2_tpm1": 0.0909,
+              "exact_sign_p": 1.0,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "LPL",
+              "phenotype": "apple",
+              "pairs": 5,
+              "higher_gf": 1,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 4,
+              "median_delta_log2_tpm1": -0.37058,
+              "exact_sign_p": 0.375,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "LPL",
+              "phenotype": "pear",
+              "pairs": 5,
+              "higher_gf": 3,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 2,
+              "median_delta_log2_tpm1": 0.16048,
+              "exact_sign_p": 1.0,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "KLF14",
+              "phenotype": "apple",
+              "pairs": 5,
+              "higher_gf": 3,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 2,
+              "median_delta_log2_tpm1": 0.0263,
+              "exact_sign_p": 1.0,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "KLF14",
+              "phenotype": "pear",
+              "pairs": 5,
+              "higher_gf": 3,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 2,
+              "median_delta_log2_tpm1": 0.27802,
+              "exact_sign_p": 1.0,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "HOXA10",
+              "phenotype": "apple",
+              "pairs": 5,
+              "higher_gf": 4,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 1,
+              "median_delta_log2_tpm1": 0.16369,
+              "exact_sign_p": 0.375,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "HOXA10",
+              "phenotype": "pear",
+              "pairs": 5,
+              "higher_gf": 3,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 2,
+              "median_delta_log2_tpm1": 0.28067,
+              "exact_sign_p": 1.0,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "HOXC13",
+              "phenotype": "apple",
+              "pairs": 5,
+              "higher_gf": 5,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 0,
+              "lower_gf": 0,
+              "median_delta_log2_tpm1": 0.6523,
+              "exact_sign_p": 0.0625,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "HOXC13",
+              "phenotype": "pear",
+              "pairs": 5,
+              "higher_gf": 5,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 1,
+              "lower_gf": 0,
+              "median_delta_log2_tpm1": 0.35416,
+              "exact_sign_p": 0.0625,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "RSPO3",
+              "phenotype": "apple",
+              "pairs": 5,
+              "higher_gf": 0,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 5,
+              "median_delta_log2_tpm1": -0.9161,
+              "exact_sign_p": 0.0625,
+              "holm_p": 1.0
+            },
+            {
+              "gene": "RSPO3",
+              "phenotype": "pear",
+              "pairs": 5,
+              "higher_gf": 0,
+              "equal": 0,
+              "pairs_with_either_tpm_ge1": 5,
+              "lower_gf": 5,
+              "median_delta_log2_tpm1": -1.04762,
+              "exact_sign_p": 0.0625,
+              "holm_p": 1.0
+            }
+          ]
+        }
+      ],
+      "comparisons": 32,
+      "holm_below_0_05": 0,
+      "smallest_holm_p": 0.25
+    },
+    {
+      "tool": "GEO SOFT",
+      "status": "completed_metadata_concordance",
+      "result": {
+        "series": "GSE143449",
+        "rna_series": "GSE143448",
+        "parent": "GSE143450",
+        "matched_donor_depot_labels": 20,
+        "atac_records": 40,
+        "source": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143449/soft/GSE143449_family.soft.gz",
+          "sha256": "8e1761c534045dca4f28ff22e7e68a9710f0cfc8e65d24a8b2a67e11a0307e60"
+        },
+        "status": "study label concordance only; TDF signal not quantified"
+      }
+    },
+    {
+      "tool": "Neon SQL over published Galaxy XCMS and CAMERA tutorial outputs",
+      "status": "completed_feature_join",
+      "metrics": {
+        "matched_once": 5100,
+        "only_camera": 0,
+        "only_xcms": 0,
+        "duplicate_keys": 0,
+        "joined_rows": 5100,
+        "pseudospectra": 319,
+        "isotope_nonblank": 417,
+        "adduct_nonblank": 0
+      },
+      "queries": [
+        "WITH x AS (SELECT feature_id,count(*) n FROM evidence.galaxy_xcms_aligned_metadata GROUP BY feature_id), c AS (SELECT feature_id,count(*) n FROM evidence.galaxy_camera_annotations GROUP BY feature_id) SELECT count(*) FILTER (WHERE x.n=1 AND c.n=1) matched_once,count(*) FILTER (WHERE x.n IS NULL) only_camera,count(*) FILTER (WHERE c.n IS NULL) only_xcms,count(*) FILTER (WHERE x.n>1 OR c.n>1) duplicate_keys FROM x FULL JOIN c USING(feature_id)",
+        "SELECT count(*) AS joined_rows,count(DISTINCT c.pcgroup) AS pseudospectra, count(*) FILTER(WHERE nullif(btrim(c.isotopes::text),'') is not null) AS isotope_nonblank, count(*) FILTER(WHERE nullif(btrim(c.adduct::text),'') is not null) AS adduct_nonblank,min(x.rt) AS min_rt,max(x.rt) AS max_rt FROM evidence.galaxy_xcms_aligned_metadata x JOIN evidence.galaxy_camera_annotations c USING(feature_id)"
+      ],
+      "limitations": "Processed tutorial outputs only. Pseudospectra and isotope annotations are not confirmed compound identities. This cohort was not joined to the RNA samples."
+    }
+  ],
+  "evidence_limits": {
+    "exposure": "Neither RNA dataset has an AdipoLab intervention, mixture, or vehicle arm. Compound response, mixtures, ordering, and synergism cannot be estimated.",
+    "phenotype": "Apple/pear is source phenotype. Gigantomastia and individual germline variants are not documented by these RNA labels. Distinct RNA series may overlap; no inter-series donor pooling.",
+    "regional_outcome": "No follow-up imaging or intervention-specific gluteofemoral fat, muscle, or fluid measurements. Basal RNA abundance does not measure new adipocyte formation.",
+    "existing_compound_screen": "Prior project v8 opinion reported no exact matches among nine investigated structures in the MSe candidate table from epicardial tissue. Seven had connectivity coverage in the selected reference index. Neither absence nor clinical response follows.",
+    "gigantomastia_publication": "PMID 23422199 reports breast miRNA/mRNA, with no verified linkage to these abdominal and gluteofemoral samples.",
+    "primary_sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/23422199/",
+      "https://pubmed.ncbi.nlm.nih.gov/33001232/",
+      "https://doi.org/10.1021/acsomega.2c06120",
+      "https://doi.org/10.1016/j.phymed.2010.03.001"
+    ]
+  },
+  "reproduce": "python research/scripts/paired_depot_rna.py CACHE_DIR; the rna and atac_design output sections match the respective results. SQL queries require the existing Neon evidence tables."
+}
