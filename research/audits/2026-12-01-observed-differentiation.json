@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-observed-differentiation-20261201",
+  "parent_audit": "adipolab-paired-depot-rna-20261201",
+  "date": "2026-12-01",
+  "scope": "Baseline receptor RNA, temporal single-view MEFISTO modelling, and reanalysis of published primary-cell lipid responses. Aggregate public data.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "MEFISTO via mofapy2",
+      "status": "completed_two_cpu_fits",
+      "data": {
+        "source": "GSE227819",
+        "input_sha256": "8a758e62bec003c980e88e46caf49248625199e2c980b23aed212998f059f0a7",
+        "mofapy2": "0.7.5",
+        "model": "one RNA view; exploratory fit of culture time; groups centered; no held-out efficacy endpoint",
+        "days": [
+          -2,
+          0,
+          1,
+          3,
+          9,
+          15
+        ],
+        "depots": [
+          "A",
+          "G"
+        ],
+        "genes": [
+          "PPARG",
+          "CEBPA",
+          "ADIPOQ",
+          "FABP4",
+          "PLIN1",
+          "LPL",
+          "LGR4",
+          "RSPO3",
+          "INSR",
+          "RXRA",
+          "FASN",
+          "SCD",
+          "DGAT1",
+          "DGAT2",
+          "LEP",
+          "LIPE"
+        ],
+        "seeds": [
+          23,
+          91
+        ],
+        "bulk_profiles_used": 36,
+        "model_rows": 12,
+        "replicates_per_time_and_depot": 3,
+        "omissions": "Extra proliferation labels and floating fraction omitted to balance bulk sampling.",
+        "abs_factor_correlations_between_seeds_after_matching": [
+          1,
+          1
+        ],
+        "factor_scores_ordered_by_depot_then_day": [
+          [
+            -2.07773,
+            -0.35694
+          ],
+          [
+            -2.01363,
+            -0.79696
+          ],
+          [
+            -0.64798,
+            1.42675
+          ],
+          [
+            1.31275,
+            -0.91922
+          ],
+          [
+            1.76039,
+            -0.21878
+          ],
+          [
+            1.66378,
+            0.8655
+          ],
+          [
+            -1.776,
+            0.38542
+          ],
+          [
+            -1.79765,
+            -0.41844
+          ],
+          [
+            -0.99177,
+            0.93926
+          ],
+          [
+            1.03623,
+            -1.60921
+          ],
+          [
+            1.87674,
+            -0.82161
+          ],
+          [
+            1.64941,
+            1.52514
+          ]
+        ],
+        "observed_day15_minus_day0_median_log2_expression_plus1": {
+          "A": {
+            "PPARG": 3.6653,
+            "CEBPA": 5.4372,
+            "ADIPOQ": 9.6549,
+            "FABP4": 10.7899,
+            "PLIN1": 7.299,
+            "LPL": 8.9993,
+            "LGR4": -1.7782,
+            "RSPO3": -0.1414,
+            "INSR": 0.8746,
+            "RXRA": 2.2826,
+            "FASN": 5.9353,
+            "SCD": 7.5321,
+            "DGAT1": 2.3599,
+            "DGAT2": 5.6156,
+            "LEP": 6.0525,
+            "LIPE": 4.9893
+          },
+          "G": {
+            "PPARG": 3.5149,
+            "CEBPA": 4.2111,
+            "ADIPOQ": 8.307,
+            "FABP4": 10.8547,
+            "PLIN1": 6.8768,
+            "LPL": 8.0325,
+            "LGR4": -1.8326,
+            "RSPO3": -0.5392,
+            "INSR": 0.5053,
+            "RXRA": 1.6421,
+            "FASN": 3.7649,
+            "SCD": 7.9692,
+            "DGAT1": 0.9762,
+            "DGAT2": 4.8684,
+            "LEP": 6.1501,
+            "LIPE": 3.6027
+          }
+        }
+      },
+      "limitations": "Replicates summarized before fitting. The two seeds are a numerical check, not external validation. The selected genes are an exploratory panel."
+    },
+    {
+      "tool": "GEO SOFT plus openpyxl",
+      "status": "completed_receptor_transcript_check",
+      "data": [
+        {
+          "series": "GSE176603",
+          "cell_type": "preadipocytes",
+          "sources": [
+            {
+              "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE176nnn/GSE176603/soft/GSE176603_family.soft.gz",
+              "sha256": "bf4dc3f137477725703ed5ff831bd2b7efba8a77f3a0f6dbf4df0a4182887b29"
+            },
+            {
+              "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE176nnn/GSE176603/suppl/GSE176603_ExonTPMUniqueGene_Id.xlsx",
+              "sha256": "e9623e5e4dc2d9b68eb26221c029229dc8547ac457e68729d68b1c9427312a44"
+            }
+          ],
+          "apple": {
+            "LGR4": {
+              "ABD": {
+                "n": 10,
+                "positive": 10,
+                "tpm_ge_1": 10,
+                "median_tpm": 77.5528
+              },
+              "GF": {
+                "n": 10,
+                "positive": 10,
+                "tpm_ge_1": 10,
+                "median_tpm": 82.3302
+              }
+            },
+            "INSR": {
+              "ABD": {
+                "n": 10,
+                "positive": 10,
+                "tpm_ge_1": 10,
+                "median_tpm": 12.9174
+              },
+              "GF": {
+                "n": 10,
+                "positive": 10,
+                "tpm_ge_1": 10,
+                "median_tpm": 13.2506
+              }
+            },
+            "PPARG": {
+              "ABD": {
+                "n": 10,
+                "positive": 10,
+                "tpm_ge_1": 10,
+                "median_tpm": 20.9059
+              },
+              "GF": {
+                "n": 10,
+                "positive": 10,
+                "tpm_ge_1": 10,
+                "median_tpm": 19.0763
+              }
+            }
+          }
+        },
+        {
+          "series": "GSE143448",
+          "cell_type": "adipocytes",
+          "sources": [
+            {
+              "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143448/soft/GSE143448_family.soft.gz",
+              "sha256": "40d8b811b54060b5aa6d0a5add2a2898dbd9ebe5ea639428a934876fed64d5b1"
+            },
+            {
+              "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE143nnn/GSE143448/suppl/GSE143448_ExonTPMUniqueGene_Id.xlsx",
+              "sha256": "3b0e65e7fbbd2b082da0d21e3daadfad6f2a47dc6effc95a29ddc0c7681a41c5"
+            }
+          ],
+          "apple": {
+            "LGR4": {
+              "ABD": {
+                "n": 5,
+                "positive": 5,
+                "tpm_ge_1": 5,
+                "median_tpm": 46.6291
+              },
+              "GF": {
+                "n": 5,
+                "positive": 5,
+                "tpm_ge_1": 5,
+                "median_tpm": 49.9347
+              }
+            },
+            "INSR": {
+              "ABD": {
+                "n": 5,
+                "positive": 5,
+                "tpm_ge_1": 5,
+                "median_tpm": 51.8327
+              },
+              "GF": {
+                "n": 5,
+                "positive": 5,
+                "tpm_ge_1": 5,
+                "median_tpm": 50.8077
+              }
+            },
+            "PPARG": {
+              "ABD": {
+                "n": 5,
+                "positive": 5,
+                "tpm_ge_1": 5,
+                "median_tpm": 413.124
+              },
+              "GF": {
+                "n": 5,
+                "positive": 5,
+                "tpm_ge_1": 5,
+                "median_tpm": 342.669
+              }
+            }
+          }
+        }
+      ],
+      "limitations": "Study-local paired data. RNA abundance cannot establish protein deficiency, receptor function, individual diagnosis or response."
+    },
+    {
+      "tool": "Openpyxl analysis of published source workbook",
+      "status": "completed_observed_lipid_scenarios",
+      "data": {
+        "source": "https://doi.org/10.1038/s41467-020-16592-z",
+        "sha256": "2336ba4eb9d96ab27c27d9f4cb527799f986313a924471dea900fb9096e53d3d",
+        "panels": {
+          "3i": {
+            "experiments": 5,
+            "female_donors": 1,
+            "abdominal_median": -11.0607,
+            "gluteal_median": 354.9296,
+            "median_within_experiment_gluteal_minus_abdominal_pp": 430.7508,
+            "negative_gluteal": 0,
+            "positive_gluteal": 5,
+            "definition": "Difference versus control on source percent-of-mean-control scale, per experiment."
+          },
+          "3l": {
+            "experiments": 13,
+            "female_donors": 7,
+            "abdominal_median": -1.1039,
+            "gluteal_median": -7.335,
+            "median_within_experiment_gluteal_minus_abdominal_pp": -6.0684,
+            "negative_gluteal": 10,
+            "positive_gluteal": 3,
+            "definition": "Source percent change relative to vehicle, per experiment."
+          },
+          "3m": {
+            "experiments": 2,
+            "wells_per_condition_and_experiment": 8,
+            "condition_minus_vehicle_pp_per_experiment": {
+              "lower": {
+                "abdominal": [
+                  -9.6703,
+                  -12.7756
+                ],
+                "gluteal": [
+                  -13.9736,
+                  -21.6907
+                ]
+              },
+              "higher": {
+                "abdominal": [
+                  -21.2076,
+                  -19.6755
+                ],
+                "gluteal": [
+                  -24.9339,
+                  -27.9228
+                ]
+              }
+            },
+            "unit": "Mean over wells in each arm, then subtract matched experiment vehicle; serum present."
+          }
+        },
+        "unit": "published experiment; repeated experiments do not add independent donors"
+      },
+      "limitations": "Differences are reported on the source lipid-assay scale. Repeated experiments are not independent human participants. No pooling across distinct culture settings."
+    }
+  ],
+  "human_benchmark": {
+    "source": "https://doi.org/10.1007/s00125-020-05281-7",
+    "n": 41,
+    "weeks": 16,
+    "comparison": "pioglitazone versus placebo difference in change in new adipocyte fraction, percentage points",
+    "femoral": {
+      "change": 3.3,
+      "sem": 1.6,
+      "p": 0.04
+    },
+    "abdominal": {
+      "change": 2,
+      "sem": 2.1,
+      "p": 0.32
+    },
+    "scope": "No hip-circumference or selective gluteofemoral volume effect established by these contrasts; separate regional p-values do not establish interaction."
+  },
+  "candidate_combinations": {
+    "status": "unestimated",
+    "reason": "These experiments lack AdipoLab-formula composition, sequence, direct receptor protein measurements for a specific person, and a labelled longitudinal regional fat-volume outcome. No supervised DIABLO prediction was fit."
+  }
+}
