@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-general-software-qc-20261201-v33",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-general-software-qc-20261201-v32",
+  "scope": "General-purpose software installation, import and synthetic file-format QC only; no human genetic or biological analysis.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "R and Python statistical interface availability",
+      "status": "pass_import_only",
+      "metrics": {
+        "MOFA2": "1.24.0",
+        "mixOmics": "6.38.0",
+        "mofapy2": "0.7.5",
+        "create_mofa_exported": true,
+        "get_default_mefisto_options_exported": true,
+        "block_splsda_exported": true,
+        "entry_point_callable": true,
+        "R_exit": 0,
+        "Python_exit": 0
+      },
+      "limitations": "No fitted models or R-Python execution validation."
+    },
+    {
+      "tool": "CellProfiler",
+      "version": "4.2.8",
+      "status": "short_path_retry_in_progress_at_observation",
+      "metrics": {
+        "previous_installer_exit": 5,
+        "previous_log_sha256": "a45ecba68f29b769cab581e8fdfd58657ef943f7e15745aaa510c28f8daa907f",
+        "previous_error": "MoveFile failed; code 3",
+        "new_destination": "%LOCALAPPDATA%/CP428"
+      },
+      "limitations": "Long destination path is plausible cause, not established until retry succeeds. No global policy change."
+    },
+    {
+      "tool": "TotalSegmentator",
+      "version": "2.18.0",
+      "status": "installed_import_pass",
+      "metrics": {
+        "install_exit": 0,
+        "pip_check_exit": 0,
+        "import_exit": 0,
+        "torch": "2.15.0+cpu",
+        "cuda_available": false,
+        "nnunetv2": "2.8.1"
+      },
+      "limitations": "No model weights or segmentation execution verified."
+    },
+    {
+      "tool": "SimpleITK and NiBabel file IO",
+      "status": "pass_synthetic_roundtrip",
+      "metrics": {
+        "SimpleITK": "2.5.8",
+        "nibabel": "5.5.0",
+        "values": 120,
+        "shape": [
+          4,
+          5,
+          6
+        ],
+        "affine_preserved": true,
+        "roundtrip_two_readers": true,
+        "exit": 0,
+        "report_sha256": "b5858340780466e41c3cba4fe95eef3ffa4bc2a0e08b4ea6b9f0e01682d418ba"
+      },
+      "limitations": "Artificial array, not medical segmentation validation."
+    }
+  ],
+  "notes": [
+    "No human genome acquisition, individual selection, biological fusion, formula, merge or deployment. New scripts executed via Desktop Commander."
+  ]
+}
