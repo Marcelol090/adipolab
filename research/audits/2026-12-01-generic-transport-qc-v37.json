@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-generic-transport-qc-20261201-v37",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-generic-integrity-qc-20261201-v36",
+  "scope": "Generic synthetic CSV and JSON transport regression only; no biological or clinical analysis.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "Python generic transport regression",
+      "status": "pass_synthetic_only",
+      "metrics": {
+        "test_methods": 12,
+        "failures": 0,
+        "errors": 0,
+        "permutations_exercised": 24,
+        "seeded_corruption_cases": 200,
+        "exit": 0,
+        "report_sha256": "3129199fedeac10f076ff60ffeed0664c816dd85aa7419fcfb59ba284fb2f562"
+      },
+      "limitations": "Four artificial records, deterministic seed, four corruption modes. Cases may repeat; not independent human observations. No production integration, biological modeling or validation."
+    }
+  ],
+  "notes": [
+    "Executed via Desktop Commander. No human data, clinical projection, intervention design, merge or deploy."
+  ]
+}

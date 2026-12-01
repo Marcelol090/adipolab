@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-assay-20261130-v13",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-accessions-20261130-v12",
+  "scope": "GEO/SRA public metadata validation and software regression controls only; no intervention or biological inference.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "Python NCBI source reconciliation",
+      "status": "provisional_documented_alias",
+      "metrics": {
+        "record": "GSM7031641",
+        "experiment": "SRX19304511",
+        "geo_title": "H3K27me4",
+        "sra_title": "H3K27me4",
+        "geo_antibody": "H3K27me3",
+        "sra_antibody": "H3K27me3",
+        "supplementary_filename": "GSM7031641_hs_Sub1_pear_glut_H3K27me3.bw",
+        "http_200": 4,
+        "original_metadata_preserved": true
+      },
+      "sources": {
+        "checked_utc": "2026-12-01T01:17:00.157866+00:00",
+        "sra_search_sha256": "e9be9e04ea7cf7851e94830d8fe11b5b2a9c3e8d88430300f62c45061574ca4f",
+        "sra_xml_sha256": "c419a4b39ea2037cabd31c8132968bc7e045ca22dc7ca5a31f7441ea35e18239",
+        "geo_full_sha256": "609cf421c0c6a692c98819a88c71a7335129ce9dce595dfab0fc0296a385caab",
+        "filelist_sha256": "3eb69ec7d2e832f3fd63c9263ae46d4a42c215e82ad2e889fdb5ca0520795e28"
+      },
+      "limitations": "Repositories may share submitter metadata. Provisional alias for documentary QC only; not experimental confirmation or correction of the original record."
+    },
+    {
+      "tool": "Python unittest",
+      "status": "passed",
+      "metrics": {
+        "tests": 9,
+        "passed": 9,
+        "failures": 0,
+        "errors": 0,
+        "real_data_tests": 2,
+        "synthetic_regression_controls": 7,
+        "records": 172,
+        "unique_design_keys": 172,
+        "balanced_label_assay_groups": 76,
+        "documented_exceptions": 1,
+        "per_assay_groups": {
+          "CTCF": 10,
+          "H3K27ac": 10,
+          "ATAC": 10,
+          "RNAPII": 10,
+          "H3K4me2": 10,
+          "H3K27me3": 10,
+          "H3K4me3": 10,
+          "H3K9me3": 6
+        }
+      },
+      "limitations": "Pairing by metadata labels, not verified biological donor identity. No BigWig signal processing. Tests and raw metadata retained locally; published artifact is aggregate audit only."
+    }
+  ],
+  "notes": [
+    "ST005210 quarantine unchanged.",
+    "No new expression analysis, drug screening, biological tests, clinical formula, merge or deploy."
+  ]
+}

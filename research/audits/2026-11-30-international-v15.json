@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-international-20261130-v15",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-international-20261130-v14",
+  "scope": "External software fixture interoperability and missingness diagnostics only; no candidate screening or clinical inference.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "GNPS official reference fixtures",
+      "status": "completed_with_discrepancies",
+      "source": "https://github.com/CCMS-UCSD/GNPS_Workflows/tree/master/feature-based-molecular-networking/test/reference_input_file_for_formatter",
+      "metrics": {
+        "files_downloaded": 13,
+        "MS_DIAL": {
+          "table_rows": 842,
+          "spectra": 842,
+          "fragment_rows": 20719,
+          "invalid_fragment_rows": 0,
+          "matched_scans": 842,
+          "max_abs_mz_diff": 0.00006000000007588824
+        },
+        "MetaboScape": {
+          "table_rows": 2502,
+          "spectra": 2502,
+          "fragment_rows": 26819,
+          "invalid_fragment_rows": 0,
+          "matched_scans": 2502,
+          "scans_feature_id_equal": 2502,
+          "mass_diff_le_0_01": 0,
+          "mass_diff_median": 1.007280000000037,
+          "mass_diff_max": 1090.7904300000002
+        },
+        "Agilent": {
+          "table_rows": 85,
+          "spectra": 85,
+          "fragment_rows": 5077,
+          "invalid_fragment_rows": 1,
+          "scans_present": 0,
+          "distinct_titles": 85,
+          "exact_title_id_matches": 0
+        }
+      },
+      "limitations": "Direct mass field equivalence not established for MetaboScape; potential mass conventions differ. No inference of incorrect instrument data. No GNPS workflow or instrument acquisition executed. MZmine and XCMS fixtures downloaded but not quantitatively tested in this round."
+    },
+    {
+      "tool": "Python MetaboLights MAF QC",
+      "status": "blocked_empty_quantitative_fields",
+      "source": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14459/",
+      "metrics": {
+        "NEG": {
+          "rows": 1555,
+          "columns": 95,
+          "positions": 147725,
+          "finite": 0,
+          "empty": 147725
+        },
+        "POS": {
+          "rows": 1339,
+          "columns": 95,
+          "positions": 127205,
+          "finite": 0,
+          "empty": 127205
+        },
+        "declared_reference_mix_columns_per_mode": 7,
+        "experimental_columns_per_mode": 88,
+        "rsd_median": null
+      },
+      "limitations": "MAF cells empty; no RSD or correction estimates possible. Seven QC-prefixed sample names labelled reference compound mix in ISA metadata, not confirmed pooled QC. Other study files not examined."
+    },
+    {
+      "tool": "MetaboLights Aletheia source accessibility",
+      "status": "blocked_http_404",
+      "source": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14744/",
+      "metrics": {
+        "http": 404
+      },
+      "limitations": "No data recovered from this endpoint; not evidence of nonexistence."
+    }
+  ],
+  "notes": [
+    "Official fixture data and diagnostic scripts retained locally; only aggregates published. ST005210 quarantine unchanged.",
+    "No physical lab experiments, manufacturer collaboration, clinical formula, merge or deploy."
+  ]
+}

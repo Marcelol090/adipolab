@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-msdial-multimodal-20261130-v23",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-msdial-multimodal-20261130-v22",
+  "scope": "Unified software quality coverage and public procedure blank testing only; no biological inference or chemical candidate screening.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "MS-DIAL multimodal coverage consolidator",
+      "status": "passed_software_gates",
+      "metrics": {
+        "templates": 5,
+        "template_keys": 423,
+        "independent_raw_input_audits": 2,
+        "quantitative_pass": 0,
+        "cross_modal_eligible": 0,
+        "regression_passed": 4,
+        "report_sha256": "28aa75be646dd126ba827dcc637a0410cf2b326e98615351caefcf1904ab0b5c"
+      },
+      "limitations": "Five templates regenerated; prior local reports read and hashed, not all modes processed. Fusion blocked."
+    },
+    {
+      "tool": "Zenodo DI-MS official demo archive",
+      "status": "verified",
+      "source": "https://zenodo.org/records/10952446",
+      "metrics": {
+        "archive_bytes": 33762100,
+        "md5": "c184befe13afdf57fb911a82617c50f1",
+        "sha256": "4ab06f88db14afcafe6e3e227e36ca7a1a1130b801273410da40a89a7b7c6fc9",
+        "entries": 30,
+        "blank_entries": 6
+      },
+      "limitations": "Only one procedure blank pair extracted and processed; no biological sample analysis."
+    },
+    {
+      "tool": "MS-DIAL DI-MS procedure blank",
+      "status": "export_structure_pass_quantitative_blocked",
+      "metrics": {
+        "exit": 0,
+        "outputs": 5,
+        "peak_rows": 27,
+        "columns": 35,
+        "consistent_rows": 27,
+        "collision_energy_warnings": 27,
+        "report_sha256": "04352d99d32486b082d2dfaac1a394dfb2decddc0d93dbb54c8240fa568b19a0",
+        "structural_check_sha256": "e95626d4c3fdf76965147cd83c6e124baa9a1080e8b23f9b7310e3639c49bf57"
+      },
+      "limitations": "Blank software output only. No independent vendor-reader comparison, no identification, no quantitative acceptance."
+    }
+  ],
+  "final_coverage": {
+    "templates": 5,
+    "independent_raw_input_audits": 2,
+    "raw_processing_attempts_by_modality": 3,
+    "nonempty_peak_export_modalities": 1,
+    "quantitative_pass": 0,
+    "cross_modal_eligible": 0
+  },
+  "pending": [
+    "GCMS netCDF native dependency",
+    "LCMS scan index and retention time semantics",
+    "DIMS collision-energy and independent reader verification",
+    "LCIMMS and IMMS appropriate reference inputs",
+    "MSI imaging project",
+    "shared sample IDs and compatible measurement units"
+  ],
+  "notes": [
+    "No biological projections, formulation, participant data, merge or deployment. All four new scripts executed remotely."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-general-software-qc-20261201-v34",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-general-software-qc-20261201-v33",
+  "scope": "General-purpose software installation and dependency inventory only; no biological or intervention analysis.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "CellProfiler",
+      "version": "4.2.8",
+      "status": "installed_cli_version_pass",
+      "metrics": {
+        "installer_exit": 0,
+        "version_exit": 0,
+        "exe_bytes": 20831469,
+        "log_sha256": "04e758ea040da7e9ad4f6ed9e48a1ce0fe81a6ddff66a3c1fe23f8ed6fb213c1",
+        "installer_result_sha256": "e4bb080ac225a3c9b9d5e5f02e30cf20099f0d3ceb18373acd13f3b659090762"
+      },
+      "limitations": "Short user-local installation path; no microscopy pipeline validation."
+    },
+    {
+      "tool": "Python dependency inventory",
+      "status": "pass_declared_dependencies_only",
+      "metrics": {
+        "environments": 5,
+        "passed": 5,
+        "package_entries_by_environment": [
+          28,
+          109,
+          58,
+          13,
+          117
+        ],
+        "pip_check_exits": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "report_sha256": "66359dd51682b489acf62a79fd9420b6fb13dfd148e2e00f69ddff26975ac1e0",
+        "exit": 0
+      },
+      "limitations": "Counts include duplicated packages across isolated environments; dependency checks do not prove numerical or clinical correctness."
+    }
+  ],
+  "notes": [
+    "New inventory script executed via Desktop Commander. No real human data, model fitting, quantitative fusion, intervention design, merge or deployment."
+  ]
+}

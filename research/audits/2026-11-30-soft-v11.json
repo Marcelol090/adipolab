@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-soft-20261130-v11",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-provenance-20261130-v10",
+  "scope": "GEO SOFT metadata-only provenance, record linkage and design consistency. No compound screening or intervention predictions.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "Python GEO SOFT retrieval",
+      "status": "pass",
+      "metrics": {
+        "files": 5,
+        "gsms": 313,
+        "esummary_gsm_and_title_matches": 313
+      },
+      "sources": [
+        {
+          "id": "GSE223313",
+          "bytes": 3389,
+          "sha256": "088bb86ddf7d13dfe464aff5742aec1dec31bffbb02ed940d665e5219969fb33"
+        },
+        {
+          "id": "GSE176603",
+          "bytes": 4353,
+          "sha256": "bf4dc3f137477725703ed5ff831bd2b7efba8a77f3a0f6dbf4df0a4182887b29"
+        },
+        {
+          "id": "GSE176020",
+          "bytes": 8171,
+          "sha256": "2763050835e8c51e3b7dbbbdc66e00e750aa7868e562b35e81098ab8e945a760"
+        },
+        {
+          "id": "GSE224770",
+          "bytes": 12106,
+          "sha256": "5e34b88554cf1fcfd5c4a290f975147af44de9e27e2e2bddcf4ce04b28685a39"
+        },
+        {
+          "id": "GSE224777",
+          "bytes": 6308,
+          "sha256": "3c57899cb05753459bb570a8b63b3a440ae8bc88324ad914adf54af8c5fbed3b"
+        }
+      ]
+    },
+    {
+      "tool": "Python relation audit",
+      "status": "pass_with_missing_links",
+      "metrics": {
+        "biosample_links": 304,
+        "sra_experiment_links": 304,
+        "missing_explicit_links": 9,
+        "cross_series_pairs": 10,
+        "cross_series_biosample_overlap": 0,
+        "cross_series_sra_overlap": 0,
+        "missing_series": "GSE176020",
+        "missing_platform": "GPL18573",
+        "missing_depot_counts": {
+          "gluteal": 8,
+          "abdominal": 1
+        }
+      },
+      "limitations": "Missing links in SOFT are not evidence of absent raw data; distinct accessions are not distinct donors."
+    },
+    {
+      "tool": "Python design consistency",
+      "status": "pass_with_scope_limits",
+      "metrics": {
+        "depot_counts": {
+          "GSE223313": {
+            "abdominal": 24,
+            "gluteal_or_gf": 0
+          },
+          "GSE176603": {
+            "abdominal": 17,
+            "gluteal_or_gf": 17
+          },
+          "GSE176020": {
+            "abdominal": 15,
+            "gluteal_or_gf": 28
+          },
+          "GSE224770": {
+            "abdominal": 86,
+            "gluteal_or_gf": 86
+          },
+          "GSE224777": {
+            "abdominal": 20,
+            "gluteal_or_gf": 20
+          }
+        },
+        "title_characteristic_discordances": {
+          "GSE176603": 0,
+          "GSE224770": 0,
+          "GSE224777": 0
+        },
+        "GSE176020_platform_counts": {
+          "GPL18573": 34,
+          "GPL24676": 9
+        },
+        "GSE224770_assay_counts_per_depot": {
+          "CTCF": 10,
+          "H3K27ac": 10,
+          "H3K27me3": 10,
+          "H3K4me2": 10,
+          "H3K4me3": 10,
+          "H3K9me3": 6,
+          "RNAPII": 10,
+          "none": 20
+        }
+      },
+      "limitations": "Counts are experimental records. GSE223313 exclusively abdominal. No cross-cohort donor linkage verified. No expression or chromatin signals reprocessed."
+    }
+  ],
+  "notes": [
+    "Only aggregate metadata published. ST005210 quarantine unchanged.",
+    "No clinical validation; no merge or deploy."
+  ]
+}

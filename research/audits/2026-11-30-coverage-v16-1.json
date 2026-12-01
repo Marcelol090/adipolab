@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-coverage-20261130-v16-1",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-coverage-20261130-v16",
+  "scope": "Public bundled raw software fixture and runner integration, not biological or clinical inference.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "XCMS/CAMERA",
+      "status": "single_file_raw_fixture_pass",
+      "fixture": "MM14.mzML bundled in CAMERA",
+      "input_bytes": 2802944,
+      "xcms_detected_peaks": 126,
+      "camera_export_rows": 126,
+      "pseudospectra": 14,
+      "isotopes_reported": 32,
+      "exit": 0,
+      "method_scope": "centWave, FWHM, isotope and possible adduct annotation; no multisample alignment or EIC correlation",
+      "limitations": "Software demonstration, not independent biological validation."
+    },
+    {
+      "tool": "R dependency correction",
+      "status": "pass",
+      "snow": "0.4.4",
+      "execution": "BiocParallel SerialParam plus explicit R_LIBS",
+      "prior_failure": "parallel worker did not locate snow"
+    },
+    {
+      "tool": "runner integration",
+      "status": "syntax_check_pass",
+      "runner": "adipolab_coverage_v16_1.py",
+      "limitations": "Full revised runner not rerun; standalone raw fixture actually executed."
+    }
+  ],
+  "notes": [
+    "Supersedes only the pending raw fixture result in v16.",
+    "Remaining blocked: multi-sample raw QC, external QCRSC, MZmine batch, MS-DIAL raw, SIRIUS annotation, GNPS2 remote, ST005210 quarantine, clinical validation.",
+    "No clinical formulation, merge or deployment."
+  ]
+}

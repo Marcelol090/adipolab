@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-toolchain-20261130-v8",
+  "date": "2026-11-30",
+  "scope": "Analytical and documentary audit of public datasets; not clinical or biological intervention validation.",
+  "release_status": "blocked_for_clinical_inference",
+  "source_datasets": [
+    {
+      "id": "ST005210",
+      "tissue": "human epicardial adipose; not gluteofemoral",
+      "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST005210"
+    },
+    {
+      "id": "GSE176603",
+      "paired_labels": 17,
+      "samples": 34,
+      "feature_rows": 23511,
+      "counts": 799374,
+      "scope": "observational RNA-seq; gene identity and covariate review incomplete"
+    },
+    {
+      "id": "GSE224770",
+      "gsm_reconciled": 172,
+      "archive_bytes": 53579417600
+    },
+    {
+      "id": "GSE224777",
+      "gsm_reconciled": 40,
+      "archive_bytes": 36820971520
+    },
+    {
+      "id": "PXD018314",
+      "inventory_entries": 69,
+      "swath_acquisitions": 15,
+      "complete_triplet_labels": 5,
+      "quantitative_matrix_recovered": false
+    }
+  ],
+  "tests": [
+    {
+      "tool": "XCMS",
+      "version": "4.12.0",
+      "status": "completed_historical",
+      "metrics": {
+        "NEG": 4518,
+        "POS": 6571,
+        "total": 11089,
+        "acquisitions_per_polarity": 62,
+        "qc_per_polarity": 9,
+        "sample_acquisitions_per_polarity": 47,
+        "filled_positions": 687518,
+        "original_missing": 358985,
+        "positive_fills": 350418,
+        "zero_fills": 8567,
+        "strict_qc_screen_without_flags": 1555,
+        "additional_dratio_screen_le50": 1527
+      },
+      "limitations": "Four observed NEG cells changed after fill; trace unresolved. Signals not unique metabolites."
+    },
+    {
+      "tool": "CAMERA",
+      "version": "1.70.0",
+      "status": "completed_coordinate_audit",
+      "metrics": {
+        "NEG": {
+          "rows": 4518,
+          "pseudospectra": 973,
+          "isotope_annotation_rows": 1141,
+          "adduct_annotation_rows": 1539,
+          "both": 247,
+          "mz_max_abs_diff": 0,
+          "rt_max_abs_diff": 0,
+          "sha256": "e715a915d19c5efe239ffdaec50003311cc33e0986ccc26f9596e4ca5a1f507b"
+        },
+        "POS": {
+          "rows": 6571,
+          "pseudospectra": 2181,
+          "isotope_annotation_rows": 2345,
+          "adduct_annotation_rows": 1791,
+          "both": 497,
+          "mz_max_abs_diff": 0,
+          "rt_max_abs_diff": 0,
+          "sha256": "6285c0d4148b5396a0f9c60e1803de603df2dcf9ffa133ed2c40cd04aa648478"
+        }
+      },
+      "limitations": "grouped xcmsSet; FWHM, isotope, cross-sample correlation and adduct annotation; EIC correlation disabled. Annotation hypotheses, not confirmed compound identity."
+    },
+    {
+      "tool": "matchms",
+      "version": "0.34.0",
+      "status": "completed_analytical_controls",
+      "metrics": {
+        "spectra": 6829,
+        "fragment_rows": 94522,
+        "identity_tests_pass": 128,
+        "identity_tests_total": 128,
+        "malformed": 0,
+        "exact_cross_precursor_redundancy_groups": 548,
+        "flagged_spectra": 2106,
+        "groups_same_rt": 501
+      },
+      "limitations": "Identity controls are software checks, not chemical validation."
+    },
+    {
+      "tool": "MassBank",
+      "status": "completed_redundancy_audit",
+      "metrics": {
+        "hits": 418,
+        "query_spectra": 74,
+        "flagged_hits": 304,
+        "flagged_queries": 47,
+        "high_score_queries": 28,
+        "high_score_flagged": 19
+      },
+      "limitations": "Exploratory matches, no validated FDR or authentic standards; no clinical inference."
+    },
+    {
+      "tool": "pmp",
+      "version": "1.26.0",
+      "status": "completed_rsd_and_holdout",
+      "metrics": {
+        "rsd_lt20": {
+          "NEG": 4175,
+          "POS": 6048,
+          "total": 10223,
+          "identical_ids": true
+        },
+        "qcrsc_holdout": {
+          "NEG": {
+            "n": 1926,
+            "finite": 1926,
+            "rmse_median_before": 0.0513925288529963,
+            "rmse_median_after": 0.0526661139925094,
+            "improved": 949,
+            "worsened": 977
+          },
+          "POS": {
+            "n": 2791,
+            "finite": 2791,
+            "rmse_median_before": 0.0739779460301062,
+            "rmse_median_after": 0.0783357883035002,
+            "improved": 1307,
+            "worsened": 1484
+          }
+        }
+      },
+      "limitations": "Six QC training and three interior held-out QC observations; deterministic single split; originally positive in all nine QC required; median error increased in both polarities. No universal correction applied."
+    },
+    {
+      "tool": "notame",
+      "version": "1.4.0",
+      "status": "completed_quality_metrics",
+      "metrics": {
+        "NEG": {
+          "signals": 4518,
+          "finite_rsd": 4460,
+          "finite_dratio": 4478
+        },
+        "POS": {
+          "signals": 6571,
+          "finite_rsd": 6569,
+          "finite_dratio": 6571
+        },
+        "max_abs_difference_finite_rsd": 0,
+        "max_abs_difference_finite_dratio": 0
+      },
+      "limitations": "QC and study acquisitions only; missing or undefined metrics are not approvals; drift correction not executed."
+    },
+    {
+      "tool": "MS-DIAL",
+      "version": "5.5.261105",
+      "status": "failed_analytical_acceptance",
+      "metrics": {
+        "aif_centroid_attempts": 2,
+        "exit_codes": [
+          0,
+          0
+        ],
+        "exported_peaks": 0,
+        "exported_msms": 0,
+        "profile_control": "timeout_90s"
+      },
+      "limitations": "CLI functional; no valid deconvolution outputs."
+    },
+    {
+      "tool": "MZmine",
+      "version": "4.11.15",
+      "status": "cli_verified_batch_pending",
+      "metrics": {
+        "archive_bytes": 596693275,
+        "archive_sha256": "6c2772f7f151f666373be1ae26c2e8eccf4c10ce43466dbe925d30e5a7accf83",
+        "help_exit": 0
+      }
+    },
+    {
+      "tool": "SIRIUS",
+      "version": "6.5.4",
+      "status": "blocked_authentication",
+      "metrics": {
+        "archive_bytes": 524880545,
+        "archive_sha256": "2c5c1930dfc933da77662abba102eb722ddc6226f43712962499c2e024242905",
+        "cli_exit": 0,
+        "demo_project_created": false
+      },
+      "limitations": "Official demo logged login error despite exit zero."
+    },
+    {
+      "tool": "MS2DeepScore",
+      "version": "2.11.1",
+      "status": "imports_verified_model_unconfirmed",
+      "metrics": {
+        "torch": "2.15.0+cpu",
+        "onnxruntime": "1.32.0",
+        "import_exit": 0,
+        "model_doi": "10.5281/zenodo.17826815",
+        "model_expected_bytes": 416126840
+      },
+      "limitations": "No verified download completion or inference."
+    },
+    {
+      "tool": "GNPS2 FBMN",
+      "status": "blocked_feature_mapping",
+      "metrics": {
+        "mgf_missing_scans": 6829
+      },
+      "limitations": "No reconciled feature-to-spectrum mapping; no upload or workflow execution."
+    }
+  ],
+  "notes": [
+    "No personal data, raw spectra, clinical prescriptions or private filesystem paths published.",
+    "Source run artifacts retained locally; this is an aggregate audit snapshot, not full reproducibility package.",
+    "No clinical formula validated; no biological assays performed."
+  ]
+}

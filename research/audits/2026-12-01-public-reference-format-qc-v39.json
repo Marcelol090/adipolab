@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-public-reference-format-qc-20261201-v39",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-public-reference-io-qc-20261201-v38",
+  "scope": "Generic VCF format software checks using a public educational reference and artificial nonhuman format fixtures only.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "VCFPy",
+      "version": "0.14.2",
+      "status": "pass_structural_only",
+      "metrics": {
+        "source_sha256": "5f64f819420f4bc1d99896b9a16f4c7ce57312030d6f1ae4e53bc9366ab3e749",
+        "matched_records": 10376,
+        "compared_fields": [
+          "CHROM",
+          "POS",
+          "REF"
+        ],
+        "sample_columns": 5,
+        "warning_types": {},
+        "exit": 0,
+        "report_sha256": "0f03639dfadf4b3858050c56222b3a3f4ac4d60eb20239e3767767cedac2df30"
+      },
+      "limitations": "No individual genotype call analysis, alternate allele comparison, phenotype selection, or biological inference."
+    },
+    {
+      "tool": "VCFPy artificial format controls",
+      "status": "pass_synthetic_only",
+      "metrics": {
+        "cases": 4,
+        "passed": 4,
+        "expected_rejections": 3,
+        "exit": 0,
+        "report_sha256": "0ed15101ec3b52cfa77bfd1125967deea5500ba1d039150d2367e91e47c5dad6"
+      },
+      "limitations": "Four simple format fixtures only, not comprehensive parser conformance."
+    }
+  ],
+  "notes": [
+    "No raw genetic records or identifiers uploaded. No model fitting, individual prediction, intervention design, formula, merge or deploy."
+  ]
+}

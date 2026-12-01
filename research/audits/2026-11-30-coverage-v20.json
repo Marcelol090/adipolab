@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-coverage-20261130-v20",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-coverage-20261130-v19",
+  "scope": "Unrelated public software fixture controls only; no candidate screening or biological inference.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "MS-DIAL height sensitivity",
+      "status": "analytical_acceptance_failed_both",
+      "metrics": {
+        "thresholds": [
+          1000,
+          100
+        ],
+        "peak_rows": [
+          0,
+          0
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "report_sha256": "c27b5297fad9b326c2333d57a03178c97aac9ccf07629f45a082e50cc7928ff8"
+      }
+    },
+    {
+      "tool": "mzR independent input validation",
+      "status": "pass",
+      "metrics": {
+        "ms1_scans": 87,
+        "centroids": 179318,
+        "invalid_centroids": 0,
+        "rt_min_sec": 434.632,
+        "rt_max_sec": 539.208,
+        "monotonic": true,
+        "scan_max_median": 2766882,
+        "scan_max_max": 138992608,
+        "scans_ge1000": 87,
+        "scans_ge100": 87,
+        "exit": 0
+      },
+      "limitations": "Signal maxima do not prove adequate chromatographic peak shapes."
+    },
+    {
+      "tool": "MS-DIAL width sensitivity",
+      "status": "analytical_acceptance_failed_both",
+      "metrics": {
+        "widths": [
+          5,
+          3
+        ],
+        "peak_rows": [
+          0,
+          0
+        ],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "parameter_key_list_confirms_applied": true,
+        "report_sha256": "e6eeecfccfbf798bf7ac2278ffd6b0725428832b240d537cb0cb13050de85206"
+      },
+      "limitations": "Key report indicates parameters applied; no confirmed root cause of empty output."
+    },
+    {
+      "tool": "XCMS duplicate positive control",
+      "status": "pass_software_control_only",
+      "metrics": {
+        "byte_identical_input_copies": 2,
+        "peaks_A": 126,
+        "peaks_B": 126,
+        "groups": 126,
+        "shared_positive_groups": 126,
+        "max_abs_area_difference": 0,
+        "independent_acquisitions": false,
+        "exit": 0
+      },
+      "limitations": "Identical copies are not experimental replicates; no retention-time alignment or biological validation."
+    }
+  ],
+  "pending": [
+    "independent technical replicate grouping and alignment",
+    "external QCRSC beyond batch 1",
+    "MZmine authentication and batch",
+    "MS-DIAL root cause",
+    "SIRIUS authentication",
+    "GNPS2 remote",
+    "ST005210 quarantine",
+    "clinical validation"
+  ],
+  "notes": [
+    "Earlier remote read timed out; renewed MS-DIAL test executed in fresh directories. Python pyteomics missing in checked environments; replaced input inspection with mzR successfully.",
+    "No formulation, personal data, merge or deployment."
+  ]
+}

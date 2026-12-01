@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-generic-qc-20261201-v26",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-container-qc-20261201-v25",
+  "scope": "Generic synthetic software validation and native library recheck only; no biological analysis or participant linkage.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "Generic Python regression",
+      "status": "pass",
+      "metrics": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "report_sha256": "b5201b5a660a9d9b460e8eb02a94a64d5547143a22373ba57e984ecc6ee8e985"
+      },
+      "limitations": "Artificial identifiers and geometry only. A supplied verified flag is not proof of identity. SciPy/NumPy controls do not validate SpatialData, CellProfiler or TotalSegmentator."
+    },
+    {
+      "tool": "Unified software runner",
+      "status": "pass",
+      "metrics": {
+        "fresh_containers": 2,
+        "fresh_generic_regression": 1,
+        "native_library_recheck": 1,
+        "stages_passed": 4,
+        "exit": 0,
+        "report_sha256": "33feb91896b24ff19333696cf7532d3260355407c99c98db13fc5de3409af2b8",
+        "historical_instrumental_report_sha256": "6637337981ba513bb64d22325bfc9161534b3b9e92e7fc7bced637e47fad4fe5",
+        "historical_instrumental_stages": 9
+      },
+      "limitations": "Instrument processing not rerun. NetCDF loaded and version verified; no additional native fix."
+    }
+  ],
+  "pending": [
+    "LCMS MS-DIAL quantitative acceptance",
+    "LCIMMS and IMMS raw benchmarks",
+    "GCMS quantitative validation",
+    "DIMS independent verification",
+    "Muon, MOFA2/MEFISTO, mixOmics, SpatialData, TotalSegmentator and CellProfiler untested"
+  ],
+  "notes": [
+    "No model training, real participant data, clinical projections, formulation, merge or deploy. Both new scripts executed via Desktop Commander."
+  ]
+}

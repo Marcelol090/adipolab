@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-msdial-multimodal-20261130-v22",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-msdial-multimodal-20261130-v21",
+  "scope": "Unrelated public reference dataset, multimodal software QC and raw-format integrity only.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "R mzR and Python XML metadata",
+      "status": "eic_quantitative_acceptance_blocked",
+      "metrics": {
+        "ms1_scans": 87,
+        "positive_msdial": 87,
+        "positive_mzR": 87,
+        "reported_tolerance_da": 1,
+        "raw_rt_unit": "second",
+        "raw_rt_min": 434.632,
+        "raw_rt_max": 539.208,
+        "raw_index_matches_exported_scanid": 6,
+        "xml_report_sha256": "7fcb537737944c6d51a11a43e8aa78359ec2cc34f6eb75795a59c0e4d30afb48"
+      },
+      "limitations": "Order-based comparisons are diagnostic only; ScanId semantics not established. No claim of exact root cause of LCMS peak detection failure."
+    },
+    {
+      "tool": "Zenodo GCMS tutorial download",
+      "status": "verified",
+      "source": "https://zenodo.org/records/10604540",
+      "metrics": {
+        "file": "Alkane_2.cdf",
+        "bytes": 104023348,
+        "md5": "fc33a8d3072db88a0d5569e82d3412f9",
+        "sha256": "35af97a68d99fcb72d09d571bbe9771c51d476f185258bf08319afd6b8f3f67c",
+        "direct_download_verified": true,
+        "range_download_verified": true,
+        "range_blocks": 13
+      },
+      "limitations": "Two transports of one file, not independent acquisitions."
+    },
+    {
+      "tool": "SciPy ANDI-MS netCDF reader",
+      "status": "pass_input_integrity",
+      "metrics": {
+        "scans": 17262,
+        "mass_intensity_pairs": 12791142,
+        "finite_times": 17262,
+        "finite_masses": 12791142,
+        "finite_intensities": 12791142,
+        "negative_intensities": 0,
+        "nonpositive_masses": 0,
+        "time_min": 237,
+        "time_max": 810.0652,
+        "monotonic_time": true,
+        "point_counts_match": true,
+        "report_sha256": "85e8053c2ff77730ae5fff48eb1abb07a6fb1d66b3c609da84bbf922d9ad9f55"
+      },
+      "limitations": "Raw numerical integrity only, not peak detection or chemical identification."
+    },
+    {
+      "tool": "MS-DIAL GCMS nominal-mass tutorial",
+      "status": "blocked_missing_netcdf_native_dependency",
+      "metrics": {
+        "exit": 1,
+        "outputs": 0,
+        "peak_rows": 0,
+        "log_sha256": "0632298895e782a90c4e24ca4b18a84f8fee27478d1e33ec84a46a50944ba8d3",
+        "report_sha256": "c0e84160a8580b4cdf84d37c1429acccd3c56beaaf865f860f1d46217e73beec",
+        "native_error": "0x8007007E",
+        "limited_dependency_search": "no netcdf DLL located"
+      },
+      "limitations": "No native dependency installed in this round. Official Unidata documentation identifies Windows DLL and dependency PATH requirement."
+    }
+  ],
+  "pending": [
+    "GC-MS native dependency and analytical acceptance",
+    "LC-MS reader index/time semantics",
+    "LC-IM-MS, DI-MS, IM-MS raw benchmark",
+    "MZmine and SIRIUS authentication",
+    "GNPS2 remote",
+    "independent technical replicates",
+    "clinical validation"
+  ],
+  "notes": [
+    "All new scripts executed via Desktop Commander. No candidate screening, personal data, formulation, merge or deployment."
+  ]
+}

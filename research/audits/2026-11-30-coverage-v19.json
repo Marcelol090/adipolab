@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-coverage-20261130-v19",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-coverage-20261130-v18",
+  "scope": "Public unrelated software fixtures; instrument software coverage and failure diagnostics only.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "Bioconductor msdata/MZmine reference acquisition",
+      "status": "verified",
+      "metrics": {
+        "files": 6,
+        "git_blob_checks": 6,
+        "MM14_sha256": "f8e347799852c19dbf52b3e8e4b10523915fc49908c41554f7416596845f0fd4",
+        "MM8_sha256": "6bbe5aed4aa800f9d8b46d125760f832d7f5f38ef455251dff265fc208e16ad0",
+        "DOM_a_sha256": "1630bc9f5dbb16f81108b84e568d33ccc86951a8ba26575dc1c3f59325fb937a",
+        "DOM_b_sha256": "19915b6537caafd009c4964fdc5044e54d4da6e0e76577c685071ef912ab4c5d",
+        "batch_sha256": "3f1ecfe51c368ec48f1e6e441d214ffb76dfae1eef70b8153326534576f92754"
+      },
+      "sources": [
+        "https://github.com/bioc/msdata",
+        "https://github.com/mzmine/mzmine"
+      ]
+    },
+    {
+      "tool": "XCMS/CAMERA multisample",
+      "status": "executed_but_pairing_not_validated",
+      "metrics": {
+        "files": 2,
+        "peaks": 134,
+        "file1_peaks": 126,
+        "file2_peaks": 8,
+        "groups": 134,
+        "positions": 268,
+        "missing_before": 134,
+        "finite_after": 268,
+        "zeros_after": 134,
+        "camera_rows": 134,
+        "paired_observed_groups": 0,
+        "pseudospectra": 16,
+        "isotopes_reported": 34,
+        "exit": 0
+      },
+      "limitations": "No observed common groups; no useful positive fill, RT alignment not performed, no donor or biological inference."
+    },
+    {
+      "tool": "MZmine local batch",
+      "status": "blocked_authentication",
+      "metrics": {
+        "original_version": "3.9.0",
+        "installed_version": "4.11.15",
+        "local_steps": 6,
+        "exit": 1,
+        "accepted": false,
+        "batch_sha256": "6469ec357071c24a3de1fe7e9758efb65634fe40b3b877a4bd56cfaf67a0c717",
+        "log_sha256": "4896b6cac89501ec89ab52d1697ca3233a1fb32115d68fc6eecb47bd47fdfaed"
+      },
+      "limitations": "Authentication required before compatibility or processing can be established. No submission or bypass."
+    },
+    {
+      "tool": "MS-DIAL positive centroid fixture",
+      "status": "failed_analytical_acceptance",
+      "metrics": {
+        "MS1_scans": 87,
+        "MS2_scans": 434,
+        "peak_rows": 0,
+        "exit": 0,
+        "accepted": false,
+        "log_sha256": "34449db50610dba4ca74691b0199d47f2b5b88bd9f9fbefd93d2d1cc642fd891"
+      },
+      "limitations": "No library annotation. DDA configuration used; actual acquisition scheme not independently confirmed. Height sensitivity retry requested, result unconfirmed due remote read pending."
+    }
+  ],
+  "pending": [
+    "shared-feature multirun validation",
+    "external QCRSC beyond batch 1",
+    "MZmine authentication and batch",
+    "MS-DIAL raw",
+    "SIRIUS authentication",
+    "GNPS2 remote",
+    "ST005210 quarantine",
+    "clinical validation"
+  ],
+  "notes": [
+    "No active formulation, participant data, merge or deployment."
+  ]
+}

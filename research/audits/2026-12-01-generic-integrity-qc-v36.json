@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-generic-integrity-qc-20261201-v36",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-general-software-qc-20261201-v34",
+  "scope": "Generic synthetic report integrity checks and software version verification only.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "Python report integrity regression",
+      "status": "pass_synthetic_only",
+      "metrics": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "exit": 0,
+        "report_sha256": "3f2a7037da1a70e760352a680ce520e0afe87a8c808f1a719b0d7cc3864de93c"
+      },
+      "limitations": "Synthetic JSON schema only; not wired to production or biological data. Hash comparison requires a trusted reference."
+    },
+    {
+      "tool": "CellProfiler",
+      "version": "4.2.8",
+      "status": "cli_version_pass",
+      "metrics": {
+        "exit": 0
+      },
+      "limitations": "Version query only, no microscopy pipeline run."
+    }
+  ],
+  "notes": [
+    "No human data, model fitting, biological projection, intervention design, merge or deploy."
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-coverage-20261130-v18",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-coverage-20261130-v17",
+  "scope": "Public independent analytical QC benchmark and GNPS official fixture interoperability; no biological or intervention inference.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "pmp QCRSC external dataset MTBLS79",
+      "status": "completed_single_batch_exhaustive_interior_splits",
+      "source": "https://www.ebi.ac.uk/metabolights/MTBLS79",
+      "metrics": {
+        "dataset_features": 2488,
+        "columns": 172,
+        "finite_positive": 409714,
+        "qc_counts_per_batch": [
+          7,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          4
+        ],
+        "batch_tested": 1,
+        "eligible_features": 2267,
+        "training_per_split": 5,
+        "heldout_per_split": 2,
+        "splits": 10,
+        "split_median_improved": 10,
+        "feature_split_evaluations": 22670,
+        "improved": 14001,
+        "worse": 8669,
+        "equal": 0,
+        "median_split_relative_improvement_pct": 18.90708228930525,
+        "min_split_relative_improvement_pct": 0.47235432840907443,
+        "max_split_relative_improvement_pct": 38.10461367901386,
+        "initial_split": {
+          "before": 0.109152819826675,
+          "after": 0.0905269485955484,
+          "improved": 1447,
+          "worse": 820
+        },
+        "output_sha256": "c975342d1c019dbed7a320fa2a92e2045b97ba8ae14540fbd05ec25e0c94c318",
+        "exit": 0
+      },
+      "limitations": "Data bundled by pmp; column order as specified by package vignette. Same seven controls reused across splits, not independent replicates. Error centered by training medians, not absolute calibration. Other seven batches lack seven QC observations; no cross-batch generalization. No automatic correction selected."
+    },
+    {
+      "tool": "GNPS fixture transport",
+      "status": "diagnostics_completed_linkage_not_accepted",
+      "source": "https://github.com/CCMS-UCSD/GNPS_Workflows/tree/master/feature-based-molecular-networking",
+      "metrics": {
+        "Agilent": {
+          "rows": 85,
+          "spectra": 85,
+          "block_errors": 0,
+          "invalid_fragment_rows": 1,
+          "positional_mass_within_0_01": 85,
+          "positional_mass_max_difference": 0.004236699999978555,
+          "rt_difference_median_min": 0.07558333333333245,
+          "rt_difference_max_min": 1.23365,
+          "accepted": false,
+          "formatter_blob": "1a06d73ab4aa697af35132c4fa7bc916b86b510a",
+          "source_review_nested_begin_marker_risk": true
+        },
+        "MetaboScape": {
+          "rows": 2502,
+          "spectra": 2502,
+          "mass_difference_within_0_01": 0,
+          "mass_difference_median": 1.007280000000037,
+          "rt_difference_within_0_01_min": 0,
+          "rt_difference_max_min": 1122.5,
+          "formatter_blob": "9f60f1834e50845032f772322a50f53dbb519e55",
+          "mass_semantics_resolved": false
+        },
+        "output_sha256": "e52604d3efa1c109092df14956f1384e5b7fc689ced54b6b28cc82b278d7ee40"
+      },
+      "limitations": "Code review plus local fixture diagnostics, not upstream formatter execution or GNPS submission. Retention-time units may differ; no unsupported mass or retention-time conversion assumed."
+    },
+    {
+      "tool": "Python aggregate report validation",
+      "status": "passed",
+      "metrics": {
+        "exit": 0,
+        "report_sha256": "18eff85e56e95b8531117389891e4cc57c598a286d7f27f200d6162b3a9992e9"
+      }
+    }
+  ],
+  "pending": [
+    "external validation beyond batch 1",
+    "multisample raw processing",
+    "MZmine batch",
+    "MS-DIAL raw",
+    "SIRIUS authentication",
+    "GNPS2 submission",
+    "ST005210 quarantine",
+    "clinical validation"
+  ],
+  "notes": [
+    "No composition, personal information, raw spectra, merge or deployment. All new local scripts executed on Desktop Commander."
+  ]
+}
