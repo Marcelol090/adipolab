@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-msdial-multimodal-20261130-v24",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-msdial-multimodal-20261130-v23",
+  "scope": "Unified public unrelated software quality controls and native dependency resolution only.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "NetCDF-C native dependency",
+      "status": "resolved_for_GCMS_fixture",
+      "source": "https://downloads.unidata.ucar.edu/netcdf-c/4.10.1/netCDF4.10.1-NC3-64.exe",
+      "metrics": {
+        "installer_bytes": 7816699,
+        "installer_sha256": "a1694e4c213a94cbd27fdaa21c26be7c3b4b0f51c5032327930b30b66b9e9f8e",
+        "dll_bytes": 1055232,
+        "dll_sha256": "b1784d49d91bab0cf3e093c97e399df34bdaab74af25c6ce3a789f04437012db",
+        "native_version": "4.10.1",
+        "nc_open": 0,
+        "scan_dimension": 17262,
+        "nc_close": 0
+      },
+      "limitations": "Python TLS failed; Windows curl HTTPS succeeded without disabling verification. Authenticode unavailable, installer checksum calculated locally, not independently published. Extracted using 7-Zip MSI administrative image after corrected quoting; no global PATH modification."
+    },
+    {
+      "tool": "Unified XCMS/CAMERA/MS-DIAL shared LCMS fixture",
+      "status": "partial",
+      "metrics": {
+        "fixture": "MM14.mzML",
+        "input_sha256": "f8e347799852c19dbf52b3e8e4b10523915fc49908c41554f7416596845f0fd4",
+        "xcms_peaks": 126,
+        "camera_rows": 126,
+        "msdial_peak_rows": 0,
+        "xcms_camera_exit": 0,
+        "msdial_exit": 0,
+        "templates": 5,
+        "template_keys": 423,
+        "dims_blank_structure_recheck": 0,
+        "runner_stages": 8,
+        "report_sha256": "e448d985a5a2e270f09f36a7b7310233132c1004edf360ef612d4f77bce821e6"
+      },
+      "limitations": "CAMERA annotations depend on XCMS. No cross-platform concordance claim. DI-MS check reuses existing blank output, not fresh raw run."
+    },
+    {
+      "tool": "MS-DIAL GCMS public nominal-mass fixture",
+      "status": "pass_native_and_structure_only",
+      "metrics": {
+        "exit": 0,
+        "missing_netcdf_error": false,
+        "outputs": 3,
+        "mdscan_lines": 64,
+        "mdscan_columns": 24,
+        "mdalign_lines": 67,
+        "mdalign_columns": 36,
+        "mzTab_SMF": 62,
+        "mzTab_SML": 62,
+        "report_sha256": "f87d3335e36fdc100624309a92ae1f62bbb0b43140094cfb1ddabbb1d49eec50",
+        "structural_sha256": "60c52a7563f543cfe31afe44bcfd522d98cad0b7f81ac783dcb9b401a79c7e54"
+      },
+      "limitations": "First automated counter checked LCMS mdpeak extension; GCMS structural recheck recognized mdscan/mzTab. No standards-based quantitative accuracy or chemical identification demonstrated."
+    },
+    {
+      "tool": "Unified report validation",
+      "status": "passed",
+      "metrics": {
+        "stages": 9,
+        "report_sha256": "6637337981ba513bb64d22325bfc9161534b3b9e92e7fc7bced637e47fad4fe5",
+        "exit": 0,
+        "quantitative_fusion_eligible": 0
+      }
+    }
+  ],
+  "pending": [
+    "LCMS MS-DIAL empty export and reader semantics",
+    "GCMS quantitative calibration",
+    "DIMS collision energy/independent reader",
+    "LCIMMS and IMMS raw fixtures",
+    "MSI project",
+    "cross-modal sample/unit correspondence",
+    "MZmine and SIRIUS authentication"
+  ],
+  "notes": [
+    "All new scripts executed via Desktop Commander. No biological projections, candidate screening, personal data, formulation, merge or deployment."
+  ]
+}
