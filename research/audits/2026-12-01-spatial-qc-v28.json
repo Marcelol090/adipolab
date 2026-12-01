@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-spatial-qc-20261201-v28",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-generic-qc-20261201-v26",
+  "scope": "Generic synthetic spatial serialization and environment integrity only; no biological analysis or participant linkage.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "SpatialData",
+      "version": "0.9.0",
+      "status": "pass_synthetic_roundtrip",
+      "metrics": {
+        "points": 3,
+        "label_objects": 2,
+        "label_areas_px": [
+          16,
+          15
+        ],
+        "transform_preserved": true,
+        "roundtrip": true,
+        "exit": 0,
+        "report_sha256": "72f0c8c5525e2b69ae47161e396abce87ffd1d50d67e49025e09871730fe3851"
+      },
+      "limitations": "Artificial geometry only. Nonfatal OME-Zarr label parent warning; no clinical segmentation or biological registration validated."
+    },
+    {
+      "tool": "Environment validation",
+      "status": "pass",
+      "metrics": {
+        "multimodal_packages": 27,
+        "spatial_packages": 108,
+        "pip_check_exits": [
+          0,
+          0
+        ],
+        "freeze_exits": [
+          0,
+          0
+        ],
+        "requirements_multimodal_sha256": "031147a62dfcffdd7ab508b201d530f71b40c83dec90a87ba6fd6755b69fb26f",
+        "requirements_spatial_sha256": "de83e039c9d6bcd509fbb2544eadacaff04335bf85bd5c018b96b8ab50862d57",
+        "report_sha256": "663658dd5e2355514be5b25c7c6548a9a4c9fa5f10def13afdf0ebd3c592ab34",
+        "exit": 0
+      }
+    }
+  ],
+  "notes": [
+    "No human genotype downloads or participant matching. Previous instrumental report not rerun. No clinical model, candidate selection, formula, merge or deploy."
+  ]
+}
