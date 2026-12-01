@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-general-software-qc-20261201-v31",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-spatial-qc-20261201-v28",
+  "scope": "General scientific software installation and synthetic serialization quality control only; no human genetic or clinical analysis.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "Muon",
+      "version": "0.2.2",
+      "status": "pass_synthetic_roundtrip",
+      "metrics": {
+        "scanpy": "1.12.6",
+        "mudata": "0.4.1",
+        "anndata": "0.13.4",
+        "units": 3,
+        "modalities": 2,
+        "duplicate_name_warnings": 0,
+        "other_warning_count": 18,
+        "exit": 0,
+        "report_sha256": "4aa171896fac267263292d8cbe1737b65cedb59fb21798113be15d69342c3480"
+      },
+      "limitations": "Synthetic serialization only; other warnings not classified. No statistical fit."
+    },
+    {
+      "tool": "R namespace compatibility",
+      "status": "pass_import_only",
+      "metrics": {
+        "R": "4.6.2",
+        "Bioconductor": "3.24",
+        "MOFA2": "1.24.0",
+        "mixOmics": "6.38.0",
+        "xcms": "4.12.0",
+        "CAMERA": "1.70.0",
+        "install_exit": 0,
+        "import_exit": 0
+      },
+      "limitations": "Separate R library. No model fitting or fresh instrument processing."
+    },
+    {
+      "tool": "CellProfiler",
+      "version": "4.2.8",
+      "status": "official_installer_downloaded_install_not_confirmed",
+      "metrics": {
+        "bytes": 396530923,
+        "sha256": "362a210289b0e6c7cfaf995ac014dd228c30aa02aa94ca26566eb147cfffe12b"
+      },
+      "limitations": "Locally computed hash; no upstream digest available from release metadata. Inno installation initiated, completion not verified."
+    },
+    {
+      "tool": "mofapy2 and TotalSegmentator",
+      "status": "install_attempts_in_progress_at_observation",
+      "limitations": "No final package or execution acceptance. No weights, inference or model training confirmed."
+    }
+  ],
+  "notes": [
+    "General-purpose software only. No individual genomes downloaded, participant selection, intervention optimization, biological fusion, formula, merge or deployment."
+  ]
+}
