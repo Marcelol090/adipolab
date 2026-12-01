@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-international-20261130-v14",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-assay-20261130-v13",
+  "scope": "Independent external analytical benchmark and international source accessibility; aggregate data-quality testing only; no biological or intervention inference.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "Python/NumPy MetaboLights ISA/MAF audit",
+      "status": "completed",
+      "source": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS718/",
+      "metrics": {
+        "matrices": 3,
+        "rows": 5545,
+        "positions": 1560472,
+        "finite": 1145522,
+        "missing_nonfinite": 414950,
+        "negative": 0,
+        "zero": 31331,
+        "modes": [
+          {
+            "mode": "HPOS",
+            "rows": 2767,
+            "cols": 322,
+            "positions": 890974,
+            "finite": 476024,
+            "missing": 414950,
+            "zero": 28976,
+            "assay_rows": 541,
+            "linked_quant_columns": 322,
+            "declared_qc_columns": 0,
+            "chromatography": "HILIC",
+            "sha256": "018a487a551986a16cc2a32bc9a64a078baff7296fe6249321dbc5d21f6376fd"
+          },
+          {
+            "mode": "LNEG",
+            "rows": 521,
+            "cols": 241,
+            "positions": 125561,
+            "finite": 125561,
+            "missing": 0,
+            "zero": 93,
+            "assay_rows": 360,
+            "linked_quant_columns": 241,
+            "declared_qc_columns": 0,
+            "chromatography": "reverse phase",
+            "sha256": "c55fa7be6ee0d662df84b08573027396d4d5064448f78af52cce26374917aeb6"
+          },
+          {
+            "mode": "LPOS",
+            "rows": 2257,
+            "cols": 241,
+            "positions": 543937,
+            "finite": 543937,
+            "missing": 0,
+            "zero": 2262,
+            "assay_rows": 361,
+            "linked_quant_columns": 241,
+            "declared_qc_columns": 0,
+            "chromatography": "reverse phase",
+            "sha256": "c7d39898c38c201d4efc6a4b749441599c75ce454fc193f5bd3267cbd8b03a0d"
+          }
+        ]
+      },
+      "limitations": "All quantitative columns map to ISA sample and assay names; all are declared experimental samples. No QC columns in the MAF tables. HPOS filename says reverse-phase while linked assay specifies HILIC; preserve discrepancy. Features across modes are not necessarily distinct compounds."
+    },
+    {
+      "tool": "R independent matrix verification",
+      "status": "passed",
+      "metrics": {
+        "matrices": 3,
+        "matching_counts": true,
+        "exit": 0,
+        "HPOS_all_finite_rows": 0,
+        "HPOS_all_missing_rows": 0,
+        "HPOS_all_finite_columns": 0,
+        "HPOS_all_missing_columns": 0
+      }
+    },
+    {
+      "tool": "Python HPOS missingness patterns",
+      "status": "structural_missingness_flagged",
+      "metrics": {
+        "distinct_row_patterns": 2,
+        "discovery": {
+          "columns": 242,
+          "fully_observed_rows": 1572,
+          "fully_missing_rows": 1195,
+          "finite": 380424
+        },
+        "validation": {
+          "columns": 80,
+          "fully_observed_rows": 1195,
+          "fully_missing_rows": 1572,
+          "finite": 95600
+        }
+      },
+      "limitations": "No row observed in both cohorts; no automatic across-cohort imputation or pooling justified. No feature-level or sample-level values published."
+    },
+    {
+      "tool": "International access checks",
+      "status": "partial",
+      "metrics": {
+        "MetaboLights_directory_http": 200,
+        "GNPS_documentation_http": 200,
+        "MassBank_Japan_landing_http": 200,
+        "NIST_publication_http": 200,
+        "PRIDE_project_api": "timeout",
+        "MassIVE_reference_files": "3 HTTPS attempts timed out"
+      },
+      "limitations": "Portal access is not laboratory testing, collaboration or quantitative validation. No GNPS workflow executed. NIST reference material not physically acquired or measured."
+    }
+  ],
+  "notes": [
+    "External benchmark only; ST005210 quarantine unchanged.",
+    "No personal records, sample-level data, raw spectra or candidate ranking published.",
+    "No clinical formula or clinical validation; no merge or deployment."
+  ]
+}
