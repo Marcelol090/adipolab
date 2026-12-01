@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-coverage-20261130-v17",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-coverage-20261130-v16-1",
+  "scope": "Software quality controls, synthetic QCRSC scale diagnostic, no biological or clinical inference.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "v16.1 executor",
+      "status": "completed_with_declared_blocks",
+      "metrics": {
+        "pass": 8,
+        "blocked": 7,
+        "failed": 0,
+        "runner_exit": 2,
+        "report_sha256": "ee451711fda2be3537698b558d3869b9a86e4f02232fba1f4316b9e275681d75",
+        "raw_camera_fixture": "pass"
+      }
+    },
+    {
+      "tool": "pmp QCRSC",
+      "status": "synthetic_drift_recovery_with_scale_dependence",
+      "metrics": {
+        "features": 40,
+        "training": 11,
+        "reserved": 4,
+        "before": 0.194822210260236,
+        "after": 0.00884308947511235,
+        "improved": 40,
+        "max_log_factor_change": 0.124095592109793,
+        "max_centered_factor_change": 4.02455846426619e-16,
+        "source_sha256": "500b3960954594f08b8195ca8411de1f7fcb9412117dc923055967172b1450c6"
+      },
+      "limitations": "Known simulated drift only. Package source uses QC-only fit and all-column median for scale; perturbation of held-out values changes scale but not centered correction shape in this test. No external benchmark validation."
+    },
+    {
+      "tool": "Python consolidated acceptance",
+      "status": "pass",
+      "metrics": {
+        "exit": 0,
+        "report_sha256": "70a551c6e10e9285ee7989457bfc9a5b4820de136af3f3b18f8acc36b62419f2"
+      }
+    }
+  ],
+  "blocked": [
+    "external QCRSC benchmark",
+    "MZmine batch",
+    "MS-DIAL raw",
+    "SIRIUS annotation authentication",
+    "GNPS2 remote",
+    "ST005210 quarantine",
+    "clinical validation"
+  ],
+  "notes": [
+    "No active formulation, clinical release, raw participant data, merge or deploy."
+  ]
+}
