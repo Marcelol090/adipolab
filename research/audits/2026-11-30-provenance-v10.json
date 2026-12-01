@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-provenance-20261130-v10",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-toolchain-20261130-v9",
+  "scope": "Public GEO metadata-only provenance and experimental-unit audit. No compound-level or intervention predictions.",
+  "release_status": "blocked_for_clinical_inference",
+  "source": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200223313%2C200176603%2C200176020%2C200224770%2C200224777&retmode=json",
+    "http": 200,
+    "checked_utc": "2026-12-01T01:00:12.083323+00:00",
+    "sha256": "c1e6cad0b850e705bdfa661854f425591e939060ebbd4cbcac5e855623148f3f"
+  },
+  "tests": [
+    {
+      "tool": "Python/NCBI ESummary",
+      "status": "passed_metadata_reconciliation",
+      "metrics": {
+        "series_requested": 5,
+        "series_returned": 5,
+        "gsm_total": 313,
+        "distinct_gsm": 313,
+        "within_series_duplicate_gsm": 0,
+        "cross_series_pair_comparisons": 10,
+        "cross_series_shared_gsm": 0,
+        "counts": {
+          "GSE223313": 24,
+          "GSE176603": 34,
+          "GSE176020": 43,
+          "GSE224770": 172,
+          "GSE224777": 40
+        }
+      },
+      "limitations": "Different GSM identifiers do not establish different donors."
+    },
+    {
+      "tool": "Python sample-title design audit",
+      "status": "passed_with_limitations",
+      "metrics": {
+        "GSE223313": {
+          "sample_label_groups": 4,
+          "records_per_label_group": 6,
+          "independent_donors_from_titles": null
+        },
+        "GSE176603": {
+          "paired_labels": 17,
+          "apple": 10,
+          "pear": 7
+        },
+        "GSE176020": {
+          "gsm": 43
+        },
+        "GSE224770": {
+          "numeric_subject_labels": 10,
+          "paired_depot_labels": 10,
+          "phenotype_ambiguous_labels": 0
+        }
+      },
+      "limitations": "Titles identify sample groups, not independently verified participants. No direct valerenic acid exposure documented in the five series designs reviewed."
+    },
+    {
+      "tool": "Python HiChIP composite key audit",
+      "status": "numeric_key_failed_composite_key_passed",
+      "metrics": {
+        "GSE224777": {
+          "gsm": 40,
+          "numeric_subject_labels": 10,
+          "phenotype_ambiguous_numeric_labels": 10,
+          "composite_phenotype_subject_labels": 20,
+          "complete_depot_pairs": 20,
+          "duplicate_within_composite_depot": 0
+        },
+        "cross_series_donor_identity_verified": false
+      },
+      "limitations": "Composite labels are not global donor identifiers; cross-study pairing prohibited until cohort linkage independently verified."
+    }
+  ],
+  "notes": [
+    "No participant identifiers, raw data or compound-level results published. ST005210 quarantine unchanged.",
+    "Historical candidate reports are not evidence of exposure or efficacy. Clinical validation and direct exposure evidence remain unestablished.",
+    "No expression matrices reprocessed in this round."
+  ]
+}
