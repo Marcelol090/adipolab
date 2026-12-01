@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-msdial-multimodal-20261130-v21",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-coverage-20261130-v20",
+  "scope": "MS-DIAL multimodal software capabilities and unrelated public fixture reader controls only.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "MS-DIAL 5.5.261105 templates",
+      "status": "pass_template_generation_only",
+      "metrics": {
+        "lcms": 108,
+        "gcms": 64,
+        "lcimms": 99,
+        "dims": 68,
+        "imms": 84,
+        "all_exit_zero": true,
+        "unique_keys_within_template": true,
+        "manifest_sha256": "5301628d79dd2738b8bdf413c6bc61290479d0265d25a37f3c77f8254ffd931c"
+      },
+      "limitations": "No raw processing validated for GCMS, LCIMMS, DIMS or IMMS. Help for eic, rtcorrection, normalize, imagegen exit0; msn help exits 3762504530 with missing input exception."
+    },
+    {
+      "tool": "Zenodo official demo inventory",
+      "status": "metadata_recovered",
+      "metrics": {
+        "console_demo_record": "18336159",
+        "console_demo_zip_bytes": 1853572755,
+        "gcms_record": "10604540",
+        "gcms_cdf_files": 3
+      },
+      "limitations": "Metadata only, archives not downloaded."
+    },
+    {
+      "tool": "MS-DIAL EIC public fixture",
+      "status": "output_generated_acceptance_blocked",
+      "metrics": {
+        "fixture": "DOM_a.mzML",
+        "target_mz": 200,
+        "requested_tolerance": 0.01,
+        "exported_tolerance": 1,
+        "dda_rows": 87,
+        "none_rows": 87,
+        "identical_output_sha256": "dea478cd01feacf0e668b427cb1f749f6c3f75863fcd122219dda5405b0c1019",
+        "report_sha256": "85d4b7e9d10ee79968f65486e83e36bdc86a136f09b4b00a30388f277a008f49"
+      },
+      "limitations": "Arbitrary software probe not chemical identification. R acceptance rejected tolerance mismatch; RT values also appear inconsistent with prior mzR input audit, units not reconciled. No claim of upstream bug without verifying syntax."
+    },
+    {
+      "tool": "EIC syntax controls",
+      "status": "diagnostic_executed",
+      "metrics": {
+        "pair_tokens_exit": 1,
+        "pair_colon_exit": 1,
+        "repeated_target_exit": 0,
+        "repeated_target_tolerance": 1,
+        "rt_first": 77.0833333333333,
+        "rt_last": 8986.8,
+        "report_sha256": "a4af566283dd54295f1232cc88e5557627ed3955c13674857676c28f93ce197e"
+      },
+      "limitations": "No validated method for requesting 0.01 Da in installed CLI."
+    }
+  ],
+  "notes": [
+    "First inventory script failed console encoding; corrected v2 executed exit0. Independent R comparison exited1 as expected on tolerance mismatch. Source lookup for tagged MainProcess path returned 404.",
+    "No formula, biological inference, raw participant data, merge or deploy."
+  ]
+}
