@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-coverage-20261130-v16",
+  "date": "2026-11-30",
+  "parent_audit": "adipolab-international-20261130-v15",
+  "scope": "Independent software quality controls and non-interventional evidence readiness; no clinical formula or screening.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "stage": "R_package_and_synthetic_controls",
+      "status": "pass",
+      "exit": 0,
+      "log_sha256": "476547b961879197ef3ec6adf2e93bbdfbd4801b35073fe7c27739c677f23a22",
+      "scope": "pmp RSD and notame RSD/D-ratio synthetic numerical controls; XCMS and CAMERA namespace only"
+    },
+    {
+      "stage": "MS2DeepScore_official_demo",
+      "status": "pass",
+      "exit": 0,
+      "log_sha256": "de670f9e53566b0e4e8da344007b91953f0c53a91e93ad5e2fd4e124e3a40aba",
+      "scope": "public developer demo, fresh report and numerical acceptance"
+    },
+    {
+      "stage": "MZmine_CLI",
+      "status": "pass",
+      "exit": 0,
+      "scope": "help only"
+    },
+    {
+      "stage": "SIRIUS_CLI",
+      "status": "pass",
+      "exit": 0,
+      "scope": "version only"
+    },
+    {
+      "stage": "MSDIAL_CLI",
+      "status": "pass",
+      "exit": 0,
+      "scope": "help only"
+    },
+    {
+      "stage": "MZmine3_fixture_transport",
+      "status": "pass",
+      "rows": 39,
+      "max_mz_delta": 0,
+      "max_rt_delta": 0
+    },
+    {
+      "stage": "XCMS_CAMERA_fixture_structure",
+      "status": "pass",
+      "xcms_rows": 1050,
+      "camera_rows": 402,
+      "scope": "schema and finite coordinates only"
+    }
+  ],
+  "runner": {
+    "name": "adipolab_coverage_v16.py",
+    "exit": 2,
+    "passed": 7,
+    "blocked": 8
+  },
+  "additional_raw_fixture": {
+    "name": "CAMERA MM14.mzML",
+    "bytes": 2802944,
+    "first_attempt": "missing snow",
+    "snow_version": "0.4.4",
+    "retry": "worker namespace unavailable",
+    "serial_retry": "started; output unconfirmed at registration"
+  },
+  "blocked": [
+    "XCMS_CAMERA_raw_public",
+    "pmp_QCRSC_external",
+    "MZmine_batch",
+    "MSDIAL_raw",
+    "SIRIUS_annotation",
+    "GNPS2_remote",
+    "ST005210_quarantine",
+    "clinical_formula"
+  ],
+  "research_spec": {
+    "id": "AdipoLab-R0",
+    "type": "non-interventional observational research specification",
+    "composition": null,
+    "human_use": false,
+    "clinical_validation": false,
+    "required_evidence": [
+      "verified data provenance",
+      "independent analytical reproducibility",
+      "direct biological and safety evidence",
+      "appropriate ethical and regulatory review"
+    ]
+  },
+  "notes": [
+    "No compound-level output, personal information or raw spectra published.",
+    "No merge or deploy."
+  ]
+}
