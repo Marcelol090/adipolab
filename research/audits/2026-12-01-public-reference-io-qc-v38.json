@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-public-reference-io-qc-20261201-v38",
+  "date": "2026-12-01",
+  "parent_audit": "adipolab-generic-transport-qc-20261201-v37",
+  "scope": "Public educational genomic reference file structural IO quality control only; no phenotype selection, genotype association or biological inference.",
+  "release_status": "blocked_for_clinical_inference",
+  "tests": [
+    {
+      "tool": "Python gzip and R base readLines/count.fields",
+      "status": "pass_structural_only",
+      "metrics": {
+        "source": "Bioconductor/VariantAnnotation educational chr22.vcf.gz from 1000 Genomes",
+        "source_url": "https://api.github.com/repos/Bioconductor/VariantAnnotation/contents/inst/extdata/chr22.vcf.gz",
+        "source_bytes": 561408,
+        "source_sha256": "5f64f819420f4bc1d99896b9a16f4c7ce57312030d6f1ae4e53bc9366ab3e749",
+        "git_blob_verified": true,
+        "records_python": 10376,
+        "records_R": 10376,
+        "sample_columns_python": 5,
+        "sample_columns_R": 5,
+        "columns_python": 14,
+        "columns_R": 14,
+        "python_exit": 0,
+        "R_exit": 0
+      },
+      "limitations": "Structural parsing only, no genotype call correctness or completeness evaluated. No clinical phenotypes established. No sample identifiers or variant calls exported."
+    }
+  ],
+  "notes": [
+    "Public reference selected for software QC rather than body characteristics. No cross-cohort linkage, individual predictions, model fitting, clinical intervention or formula. No raw records uploaded."
+  ]
+}
