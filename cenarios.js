@@ -192,6 +192,55 @@
       if(request===version) el('notice').textContent='Não foi possível carregar o pacote. '+err.message;
     }
   }
+
+  // This suite checks the three integration controls. None is a human intervention study.
+  function reviewModelAudit(report) {
+    const cases = ['Projeto', 'Par completo fictício', 'Par incompleto fictício'];
+    const arms = ['GF_exposto', 'GF_controle', 'ABD_exposto', 'ABD_controle'];
+    if (!Array.isArray(report?.testes) || report.testes.length !== cases.length) {
+      throw new Error('São necessários os três casos do teste de integração.');
+    }
+    return cases.map((name, index) => {
+      const test = report.testes.find(item => item?.nome === name);
+      if (!test?.entrada) throw new Error('Caso ausente: ' + name);
+      const values = arms.map(key => test.entrada[key]);
+      const complete = values.every(Number.isFinite);
+      if (index === 0 && (!test.entrada.perfil_CellGemma || !test.entrada.evidencia || values.some(v => v !== undefined))) {
+        throw new Error('Dados do caso Projeto incompatíveis.');
+      }
+      if (index > 0 && (!values.every(v => v === null || Number.isFinite(v)) || complete !== (index === 1))) {
+        throw new Error('Condições incompatíveis em ' + name + '.');
+      }
+      const contrast = complete ? (values[0] - values[1]) - (values[2] - values[3]) : null;
+      if (complete && !Number.isFinite(contrast)) throw new Error('Contraste fora do intervalo numérico.');
+      const answer = test.parsed;
+      const ok = test.fim_natural === true && answer?.estimable === complete &&
+        answer.contrast === contrast && answer.clinical_efficacy_shown === false;
+      return {name, ok, contrast};
+    });
+  }
+
+  const auditFile = el('audit-file');
+  let auditVersion = 0;
+  if (auditFile) auditFile.onchange = async () => {
+    const id = ++auditVersion;
+    const file = auditFile.files[0];
+    const result = el('audit-result');
+    result.textContent = '';
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw new Error('O limite para o relatório é 1 MiB.');
+      const rows = reviewModelAudit(JSON.parse(await file.text()));
+      if (id !== auditVersion) return;
+      const failed = rows.filter(row => !row.ok);
+      result.textContent = (rows.length - failed.length) + ' de 3 respostas conferem.' +
+        (failed.length ? ' Resposta rejeitada em ' + failed.map(row => row.name).join(', ') + '.' : '') +
+        ' O resultado se refere apenas aos controles de integração.';
+    } catch (error) {
+      if (id === auditVersion) result.textContent = 'Auditoria inválida. ' + error.message;
+    }
+  };
+
   el('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)openPackage(f);};
   for(const id of ['scenario','month','metric'])el(id).onchange=renderMonth;
   el('day').onchange=renderDay;
