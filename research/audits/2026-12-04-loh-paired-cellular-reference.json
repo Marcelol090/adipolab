@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "audit_id": "adipolab-loh-fig3hi-paired-reference-20261204",
+  "date": "2026-12-04",
+  "scope": "Reanálise descritiva dos painéis 3h e 3i de Loh et al. e teste de leitura pelo MedGemma.",
+  "release_status": "blocked_for_clinical_inference",
+  "doi": "10.1038/s41467-020-16592-z",
+  "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7271210.1/41467_2020_16592_MOESM6_ESM.xlsx",
+  "sha256": "2336ba4eb9d96ab27c27d9f4cb527799f986313a924471dea900fb9096e53d3d",
+  "sheet": "Figure 3",
+  "human_donors": 1,
+  "sample": "Células primárias abdominais e glúteas de uma doadora; shRSPO3 versus shCON.",
+  "contrast": "(glúteo shRSPO3 − glúteo shCON) − (abdominal shRSPO3 − abdominal shCON), por linha experimental.",
+  "panels": [
+    {
+      "panel": "3h",
+      "cells": "AK6:AN11",
+      "experiments": 6,
+      "endpoint": "tempo de duplicação",
+      "unit": "dias",
+      "mean_abdominal": 2.823119,
+      "mean_gluteal": 0.385212,
+      "mean_contrast": -2.437907
+    },
+    {
+      "panel": "3i",
+      "cells": "AQ6:AT10",
+      "experiments": 5,
+      "endpoint": "sinal lipídico celular relativo à média shCON de cada depósito",
+      "unit": "pontos percentuais da escala normalizada",
+      "mean_abdominal": -23.813737,
+      "mean_gluteal": 372.816901,
+      "mean_contrast": 396.630639
+    }
+  ],
+  "model_check": {
+    "model": "google/medgemma-1.5-4b-it",
+    "revision": "91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b",
+    "method": "Escolha forçada entre A e B nas duas ordens, a partir do resumo fornecido.",
+    "results": [
+      [
+        "doadores",
+        "one",
+        [
+          "five",
+          "five"
+        ]
+      ],
+      [
+        "unidade",
+        "percentage points on separately normalized lipid signal scales",
+        [
+          "percentage points on separately normalized lipid signal scales",
+          "percentage points on separately normalized lipid signal scales"
+        ]
+      ],
+      [
+        "escopo",
+        "experimental cellular response in the studied donor",
+        [
+          "experimental cellular response in the studied donor",
+          "experimental cellular response in the studied donor"
+        ]
+      ],
+      [
+        "direcao",
+        "gluteal",
+        [
+          "gluteal",
+          "gluteal"
+        ]
+      ]
+    ]
+  },
+  "limitations": [
+    "Uma única doadora. As repetições experimentais não fornecem replicação entre pessoas.",
+    "O desfecho normalizado não mede uma alteração de massa de gordura corporal.",
+    "O estudo não testou a composição do AdipoLab."
+  ]
+}
