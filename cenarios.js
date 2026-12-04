@@ -93,6 +93,7 @@
       const stamp=new Date(Date.UTC(year,m-1,day)).toISOString().slice(0,10);
       check(c && m>=1 && m<=12 && day>=1 && r.data===stamp && Number(stamp.slice(5,7))===m && !c.days.has(r.data));
       check(Object.keys(fields).every(k=>Object.hasOwn(r,k)) && ['preenchido','sem registro'].includes(r.diario));
+      check(r.diario !== 'sem registro' || Object.keys(fields).every(k => !r[k]));
       c.days.set(stamp,r);
     }
     for(const c of cases.values()) {
@@ -100,6 +101,15 @@
       for(const m of c.months) {
         const days=[...c.days.values()].filter(d=>d.ciclo===m.ciclo);
         check(days.length===new Date(Date.UTC(year,Number(m.ciclo),0)).getUTCDate() && days.length===Number(m.dias) && days.filter(d=>d.diario==='preenchido').length===Number(m.dias_registrados));
+      }
+      const registered = [...c.days.values()].filter(r => r.diario === 'preenchido').length;
+      check(Number(c.annual.dias_registrados) === registered);
+      for (const [k] of metrics) {
+        const start = number(c.annual[k+'_inicial']);
+        const end = number(c.annual[k+'_final']);
+        const last = number(c.months[11][k]);
+        check(last === null || last === end);
+        check(Math.abs(end - start - number(c.annual['delta_'+k])) < 0.000001);
       }
       for(const [k] of metrics) check(['_inicial','_final'].every(s=>Number.isFinite(number(c.annual[k+s]))) && Number.isFinite(number(c.annual['delta_'+k])));
     }
@@ -166,6 +176,10 @@
     const progress=document.createElement('progress');progress.max=days.length;progress.value=Number(m.dias_registrados);progress.setAttribute('aria-label','Dias com diário preenchido');
     const events=days.filter(r=>r.intercorrencia && r.intercorrencia!=='nenhuma relatada');
     el('coverage').replaceChildren(node('strong',m.dias_registrados+' / '+days.length),node('span','dias com diário preenchido'),progress,node('p',days.length-Number(m.dias_registrados)+' dias sem registro · '+events.length+' intercorrências registradas'));
+    const paused = days.filter(r => r.participacao === 'pausa fictícia').length;
+    const unknown = metrics.filter(([key]) => number(m[key]) === null).length;
+    const medicine = days.filter(r => r.medicamento === 'uso relatado').length;
+    el('coverage').append(node('p', paused+' dias de pausa simulada · '+unknown+' medidas ausentes · '+medicine+' dias com uso de medicamento relatado'));
     for(const event of events){const b=document.createElement('button');b.className='event-link';b.textContent='Consultar dia '+event.dia_do_ciclo;b.onclick=()=>{el('day').value=event.data;renderDay();el('day').focus();};el('coverage').append(b);}
     const {values,unit}=metricValues();
     el('chart-summary').textContent='Medida inicial: '+display(values[0],unit)+' · '+titles[i]+': '+display(values[i+1],unit);
@@ -187,9 +201,14 @@
       el('compare').replaceChildren(table(['Cenário',...metrics.map(m=>m[1])],[...data.cases.values()].map(c=>[c.annual.descricao,...metrics.map(([k,,unit])=>display(c.annual['delta_'+k],unit,true))])));
       const a=data.audit;
       el('method').textContent='A análise multimodal reuniu RNA e metilação de '+a.doadoras.length+' doadoras em '+a.genes.length+' genes. Nas '+a.permutacoes+' associações possíveis entre perfis e trajetórias, a correlação com o quadril variou de '+format.format(a.correlacao_min)+' a '+format.format(a.correlacao_max)+'.';
-      el('notice').textContent='Simulação carregada.';renderMonth();
+      el('notice').textContent='Simulação carregada.';renderMonth();if(el('future-cycle'))showContinuation();
     } catch(err) {
-      if(request===version) el('notice').textContent='Não foi possível carregar o pacote. '+err.message;
+      if(request===version) {
+        data = null;
+        el('workspace').hidden = true;
+        el('package-name').textContent = 'Carregar cenários';
+        el('notice').textContent = 'Não foi possível carregar o pacote. '+err.message;
+      }
     }
   }
 
@@ -246,6 +265,19 @@
   el('day').onchange=renderDay;
   new ResizeObserver(draw).observe(el('chart'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+  function showContinuation() {
+    if (!data) return;
+    const input = el('future-cycle');
+    const cycle = Number(input.value);
+    if (!input.validity.valid || !Number.isSafeInteger(cycle) || cycle < 13) {
+      el('future-period').textContent = 'Informe um ciclo inteiro de 13 a 1200.';
+      return;
+    }
+    const date = new Date(Date.UTC(data.year,cycle-1,1));
+    const period = new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(date);
+    el('future-period').textContent = 'Ciclo '+cycle+' · '+period+' · sem observações neste pacote anual.';
+  }
+  el('future-cycle')?.addEventListener('input',showContinuation);
   const bundled=document.getElementById('local-package');
   if(bundled)openPackage(new Blob([Uint8Array.from(atob(bundled.textContent.trim()),c=>c.charCodeAt(0))]));
 })();
