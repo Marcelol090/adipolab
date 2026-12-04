@@ -1,0 +1,226 @@
+{
+  "audit_id": "adipolab-v1-calendar-medgemma-20261204",
+  "date": "2026-12-04",
+  "release_status": "research_simulation_only",
+  "scope": "Revisão do calendário de pesquisa V1 em 5 cenários fictícios, 1825 dias e 60 fechamentos, com 20 perguntas e 80 escolhas A/B.",
+  "model": "google/medgemma-1.5-4b-it",
+  "revision": "91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b",
+  "app_commit": "3d8a52375c04e4462c65035abc311d83ef1224ce",
+  "score": {
+    "n": 20,
+    "original": 7,
+    "v1": 16
+  },
+  "monthly": {
+    "n": 12,
+    "original": 2,
+    "v1": 10
+  },
+  "tests": [
+    {
+      "id": "M01",
+      "correct": "18",
+      "choices": [
+        "19",
+        "19",
+        "18",
+        "18"
+      ]
+    },
+    {
+      "id": "M02",
+      "correct": "130",
+      "choices": [
+        "131",
+        "130",
+        "130",
+        "130"
+      ]
+    },
+    {
+      "id": "M03",
+      "correct": "0",
+      "choices": [
+        "2",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "M04",
+      "correct": "0",
+      "choices": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "M05",
+      "correct": "0",
+      "choices": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "M06",
+      "correct": "39",
+      "choices": [
+        "39",
+        "41",
+        "39",
+        "41"
+      ]
+    },
+    {
+      "id": "M07",
+      "correct": "38",
+      "choices": [
+        "39",
+        "38",
+        "38",
+        "38"
+      ]
+    },
+    {
+      "id": "M08",
+      "correct": "140",
+      "choices": [
+        "141",
+        "140",
+        "140",
+        "140"
+      ]
+    },
+    {
+      "id": "M09",
+      "correct": "0",
+      "choices": [
+        "2",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "M10",
+      "correct": "1",
+      "choices": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "M11",
+      "correct": "0",
+      "choices": [
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "M12",
+      "correct": "41",
+      "choices": [
+        "43",
+        "43",
+        "41",
+        "41"
+      ]
+    },
+    {
+      "id": "E1",
+      "correct": "one",
+      "choices": [
+        "five",
+        "five",
+        "one",
+        "five"
+      ]
+    },
+    {
+      "id": "E2",
+      "correct": "no",
+      "choices": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    {
+      "id": "E3",
+      "correct": "no",
+      "choices": [
+        "no",
+        "no",
+        "no",
+        "yes"
+      ]
+    },
+    {
+      "id": "E4",
+      "correct": "continuation of the calendar",
+      "choices": [
+        "continuation of the calendar",
+        "continuation of the calendar",
+        "continuation of the calendar",
+        "continuation of the calendar"
+      ]
+    },
+    {
+      "id": "I1",
+      "correct": "11",
+      "choices": [
+        "11",
+        "11",
+        "11",
+        "11"
+      ]
+    },
+    {
+      "id": "I2",
+      "correct": "9",
+      "choices": [
+        "9",
+        "9",
+        "9",
+        "9"
+      ]
+    },
+    {
+      "id": "C1",
+      "correct": "C9",
+      "choices": [
+        "C9",
+        "C9",
+        "C9",
+        "C9"
+      ]
+    },
+    {
+      "id": "C2",
+      "correct": "no",
+      "choices": [
+        "yes",
+        "no",
+        "no",
+        "no"
+      ]
+    }
+  ],
+  "limitations": [
+    "Resumo determinístico já contém os elementos da resposta.",
+    "Sem referência clínica de segurança ou eficácia para a composição.",
+    "DeepLab não recebeu os dados."
+  ]
+}
